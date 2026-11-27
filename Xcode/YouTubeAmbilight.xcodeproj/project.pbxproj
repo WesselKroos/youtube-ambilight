@@ -8,10 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		957725A3306AC9AF0037AD45 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957725A2306AC9AF0037AD45 /* AppDelegate.swift */; };
-		957725A7306AC9AF0037AD45 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 957725A5306AC9AF0037AD45 /* Main.html */; };
 		957725A9306AC9AF0037AD45 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 957725A8306AC9AF0037AD45 /* Icon.png */; };
-		957725AB306AC9AF0037AD45 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 957725AA306AC9AF0037AD45 /* Style.css */; };
-		957725AD306AC9AF0037AD45 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 957725AC306AC9AF0037AD45 /* Script.js */; };
 		957725AF306AC9AF0037AD45 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957725AE306AC9AF0037AD45 /* ViewController.swift */; };
 		957725B2306AC9AF0037AD45 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 957725B0306AC9AF0037AD45 /* Main.storyboard */; };
 		957725B4306AC9B00037AD45 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 957725B3306AC9B00037AD45 /* Assets.xcassets */; };
@@ -49,10 +46,7 @@
 /* Begin PBXFileReference section */
 		9577259F306AC9AF0037AD45 /* YouTubeAmbilight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YouTubeAmbilight.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		957725A2306AC9AF0037AD45 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		957725A6306AC9AF0037AD45 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
 		957725A8306AC9AF0037AD45 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
-		957725AA306AC9AF0037AD45 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
-		957725AC306AC9AF0037AD45 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
 		957725AE306AC9AF0037AD45 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		957725B1306AC9AF0037AD45 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		957725B3306AC9B00037AD45 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -115,10 +109,7 @@
 		957725A4306AC9AF0037AD45 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				957725A5306AC9AF0037AD45 /* Main.html */,
 				957725A8306AC9AF0037AD45 /* Icon.png */,
-				957725AA306AC9AF0037AD45 /* Style.css */,
-				957725AC306AC9AF0037AD45 /* Script.js */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -227,10 +218,7 @@
 			files = (
 				957725A9306AC9AF0037AD45 /* Icon.png in Resources */,
 				957725B2306AC9AF0037AD45 /* Main.storyboard in Resources */,
-				957725AD306AC9AF0037AD45 /* Script.js in Resources */,
-				957725A7306AC9AF0037AD45 /* Main.html in Resources */,
 				957725B4306AC9B00037AD45 /* Assets.xcassets in Resources */,
-				957725AB306AC9AF0037AD45 /* Style.css in Resources */,
 			);
 		};
 		957725B8306AC9B00037AD45 /* Resources */ = {
@@ -270,14 +258,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		957725A5306AC9AF0037AD45 /* Main.html */ = {
-			isa = PBXVariantGroup;
-			children = (
-				957725A6306AC9AF0037AD45 /* Base */,
-			);
-			name = Main.html;
-			sourceTree = "<group>";
-		};
 		957725B0306AC9AF0037AD45 /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (

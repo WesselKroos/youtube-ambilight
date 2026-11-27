@@ -106,26 +106,36 @@ class ViewController: NSViewController {
     }
 
     @objc private func openPreferencesClicked() {
+        // Opens Safari's Extensions preferences pane on this extension's page.
+        // Works inside the App Sandbox and needs no Accessibility/Automation permissions.
         SFSafariApplication.showPreferencesForExtension(withIdentifier: extensionBundleIdentifier) { [weak self] error in
-            if error != nil {
-                DispatchQueue.main.async {
-                    if let script = NSAppleScript(source: "tell application \"Safari\" to activate\ntell application \"System Events\" to tell process \"Safari\" to keystroke \",\" using command down") {
-                        script.executeAndReturnError(nil)
-                    }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+
+                if let error = error {
+                    self.presentPreferencesError(error)
+                } else {
+                    self.updateExtensionStatus()
                 }
             }
         }
+    }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            // Also open Safari and press Cmd+, via AppleScript if Safari is frontmost
-            let scriptSource = """
-            tell application "Safari"
-                activate
-            end tell
+    private func presentPreferencesError(_ error: Error) {
+        let alert = NSAlert()
+        alert.messageText = "Unable to open Safari Extensions settings"
+        alert.informativeText = """
+            \(error.localizedDescription)
+
+            Open Safari, choose Safari > Settings… (⌘,), and select the Extensions tab to enable YouTube Ambilight.
             """
-            if let script = NSAppleScript(source: scriptSource) {
-                script.executeAndReturnError(nil)
-            }
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "OK")
+
+        if let window = view.window {
+            alert.beginSheetModal(for: window)
+        } else {
+            alert.runModal()
         }
     }
 

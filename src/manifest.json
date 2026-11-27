@@ -36,9 +36,7 @@
       ],
       "exclude_matches": [
         "*://*.youtube.com/live_chat*",
-        "*://youtube.com/live_chat*",
-        "*://*.youtube.com/embed/*",
-        "*://youtube.com/embed/*"
+        "*://*.youtube.com/embed/*"
       ],
       "js": [
         "scripts/content.js"
@@ -62,8 +60,7 @@
         "*://youtube.com/live_chat*"
       ],
       "exclude_matches": [
-        "*://*.youtube.com/live_chat?is_popout=1*",
-        "*://youtube.com/live_chat?is_popout=1*"
+        "*://*.youtube.com/live_chat?is_popout=1*"
       ],
       "css": [
         "styles/live-chat.css"
