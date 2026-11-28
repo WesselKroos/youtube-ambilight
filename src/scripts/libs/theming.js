@@ -101,7 +101,7 @@ export default class Theming {
       attributeFilter: ['dark'],
     });
 
-    if (isEmbedPageUrl()) return;
+    if (isEmbedPageUrl) return;
 
     this.initLiveChat(); // Depends on this.youtubeTheme set in initListeners
   }
@@ -211,7 +211,7 @@ export default class Theming {
   async toggleDarkTheme() {
     const wasDark = this.isDarkTheme();
     await this.updateDocumentTheme(!wasDark);
-    if (!isEmbedPageUrl()) {
+    if (!isEmbedPageUrl) {
       this.updateLiveChatTheme();
     }
 

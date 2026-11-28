@@ -1459,7 +1459,7 @@ html[data-ambientlight-enabled] {
     display: block;
     width: 1px;
     height: 1px;
-    background: #00000001;
+    background: linear-gradient(to right, transparent 0%);
     contain: strict;
     will-change: transform;
     animation: ambientlight-chromium-bug-video-jitter-workaround linear 60s infinite;

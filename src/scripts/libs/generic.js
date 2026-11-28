@@ -399,7 +399,7 @@ export const supportsColorMix = () => {
 
 const getPathname = () => globalThis.location?.pathname ?? '';
 
-export const isEmbedPageUrl = (pathname = getPathname()) => pathname.startsWith('/embed/');
+export const isEmbedPageUrl = getPathname().startsWith('/embed/');
 
 export const isWatchPageUrl = (() => {
   const watchUrls = ['/watch', '/live/'];
@@ -408,7 +408,7 @@ export const isWatchPageUrl = (() => {
     for (const watchUrl of watchUrls) {
       if (pathname.startsWith(watchUrl)) return true;
     }
-    return isEmbedPageUrl(pathname);
+    return pathname.startsWith('/embed/');
   };
 })();
 
