@@ -855,6 +855,21 @@ Click on the questionmark for more and updated information about these artifacts
     ],
   },
   {
+    name: 'theme.FULLSCREEN',
+    label: 'Appearance (in fullscreen)',
+    type: 'list',
+    manualinput: false,
+    default: 1,
+    min: -1,
+    max: 1,
+    step: 1,
+    snapPoints: [
+      { value: -1, label: 'Light' },
+      { value: 0, label: 'Default' },
+      { value: 1, label: 'Dark' },
+    ],
+  },
+  {
     name: 'enabled',
     label: 'Enabled',
     type: 'checkbox',

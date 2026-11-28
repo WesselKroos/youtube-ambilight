@@ -917,7 +917,7 @@ But if this happens frequently, here are some possible causes:
             this.set(setting.name, value);
             valueElem.textContent = this.getSettingListDisplayText(setting);
 
-            if (setting.name === 'theme') {
+            if (setting.name === 'theme' || setting.name.startsWith('theme.')) {
               this.ambientlight.theming.updateTheme(true);
               return;
             }
@@ -1529,7 +1529,7 @@ But if this happens frequently, here are some possible causes:
     if (setting.name === 'frameFading') {
       return this.frameFadingValueToDuration(value);
     }
-    if (setting.name === 'theme' || setting.name === 'enableInViews') {
+    if (setting.name === 'theme' || setting.name.startsWith('theme.') || setting.name === 'enableInViews') {
       const snapPoint = setting.snapPoints.find(
         (point) => point.value === value
       );
@@ -1758,8 +1758,12 @@ But if this happens frequently, here are some possible causes:
       visible: () => this.ambientlight.view === VIEW_THEATER,
     },
     {
-      names: [`videoScale.${VIEW_FULLSCREEN}`],
+      names: [`videoScale.${VIEW_FULLSCREEN}`, `theme.${VIEW_FULLSCREEN}`],
       visible: () => this.ambientlight.view === VIEW_FULLSCREEN,
+    },
+    {
+      names: [`theme`],
+      visible: () => this.ambientlight.view !== VIEW_FULLSCREEN,
     },
   ];
   updateVisibility() {
