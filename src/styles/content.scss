@@ -1668,6 +1668,10 @@ html[data-ambientlight-enabled] {
   }
 }
 
+.html5-video-player:has(.ytpa-ambientlight-settings-menu.is-visible) .ytp-fullscreen-quick-actions {
+  display: none;
+}
+
 .ytpa-ambientlight-settings-menu {
   @include scrollbar-dark-thin();
   contain: content;

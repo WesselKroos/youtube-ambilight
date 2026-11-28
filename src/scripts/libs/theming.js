@@ -125,15 +125,19 @@ export default class Theming {
 
   isDarkTheme = () => document.documentElement.getAttribute('dark') != null;
 
+  get theme() {
+    return this.settings[`theme.${this.ambientlight.view}`] ?? this.settings.theme;
+  }
+
   shouldBeDarkTheme = (enabledAndVisible) => {
     const enabled =
       enabledAndVisible === undefined
         ? !this.settings.enabled || this.ambientlight.isHidden
         : !enabledAndVisible;
     const toTheme =
-      enabled || this.settings.theme === THEME_DEFAULT
+      enabled || this.theme === THEME_DEFAULT
         ? this.youtubeTheme
-        : this.settings.theme;
+        : this.theme;
     return toTheme === THEME_DARK;
   };
 
@@ -146,7 +150,7 @@ export default class Theming {
     async function updateTheme(fromSettings = false) {
       if (
         this.updatingTheme ||
-        (!fromSettings && this.settings.theme === THEME_DEFAULT) ||
+        (!fromSettings && this.theme === THEME_DEFAULT) ||
         !this.shouldToggleTheme()
       )
         return;
