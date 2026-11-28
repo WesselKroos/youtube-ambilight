@@ -337,11 +337,6 @@ html[data-ambientlight-enabled] {
     }
   }
 
-  #content.ytd-app {
-    position: relative; /* Fixes ambientlight auto height */
-    z-index: 0; /* Fixes ambientlight behind the ytd-app z-index */
-  }
-
   /* Override incorrect default description colors when switching between themes */
 
   ytd-subscription-notification-toggle-button-renderer-next .yt-spec-button-shape-next__icon svg path[fill] {
@@ -1381,15 +1376,16 @@ html[data-ambientlight-enabled] {
   }
 
   .ambientlight__container {
-    z-index: -1; // Fixes glitching in some video's in the small view in Firefox
+    z-index: 0; // Fixes glitching in some video's in the small view in Firefox
     top: 0;
     left: 0;
-    min-height: 100svh;
+    height: 100svh;
     display: block;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
     pointer-events: none;
     user-select: none;
-    contain: strict;
+    contain: size style layout;
     // will-change: transform; // Improves resizing performance, but reduces cpu rendering performance
 
     &::before {
