@@ -15,8 +15,6 @@ import {
   watchSelectors,
   isEmbedPageUrl,
   isNetworkError,
-  VIEW_DISABLED,
-  VIEW_DETACHED,
   VIEW_SMALL,
   VIEW_THEATER,
   VIEW_FULLSCREEN,
@@ -1659,17 +1657,13 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   }
 
   getView = () => {
-    if (!this.settings.enabled) return VIEW_DISABLED;
-
-    if (!document.contains(this.videoPlayerElem)) return VIEW_DETACHED;
-
     if (
       document.fullscreenElement ||
-      this.videoPlayerElem.classList.contains('ytp-fullscreen')
+      this.videoPlayerElem?.classList?.contains('ytp-fullscreen')
     )
       return VIEW_FULLSCREEN;
 
-    if (this.videoPlayerElem.classList.contains('ytp-player-minimized'))
+    if (this.videoPlayerElem?.classList?.contains('ytp-player-minimized'))
       return VIEW_POPUP;
 
     if (
