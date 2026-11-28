@@ -162,11 +162,8 @@ export class WebGLContext {
     if (!this.ctx) {
       this.ctxOptions = {
         failIfMajorPerformanceCaveat: false,
-        preserveDrawingBuffer: false, // Allows the browser to swap the visible- and drawbuffers, which is faster
-        // alpha: false, // Decreases performance on some platforms
         depth: false,
         antialias: false,
-        desynchronized: true,
         ...this.options,
       };
       this.webGLVersion = 2;
@@ -796,7 +793,17 @@ export class WebGLContext {
     }
 
     if (resolutionChanged) {
-      this.checkForDrawErrors(src, srcX, srcY, srcWidth, srcHeight, destX, destY, destWidth, destHeight);
+      this.checkForDrawErrors(
+        src,
+        srcX,
+        srcY,
+        srcWidth,
+        srcHeight,
+        destX,
+        destY,
+        destWidth,
+        destHeight,
+      );
     }
 
     if (this.settings.showResolutions)
@@ -804,7 +811,17 @@ export class WebGLContext {
   };
 
   drawErrors = [];
-  checkForDrawErrors = (src, srcX, srcY, srcWidth, srcHeight, destX, destY, destWidth, destHeight) => {
+  checkForDrawErrors = (
+    src,
+    srcX,
+    srcY,
+    srcWidth,
+    srcHeight,
+    destX,
+    destY,
+    destWidth,
+    destHeight,
+  ) => {
     // Only do this once for the first texture. Because getError takes 0.3 to 20ms
     const webGLError = this.ctx.getError();
 
@@ -826,29 +843,33 @@ export class WebGLContext {
           width: srcWidth,
           height: srcHeight,
           name: src?.constructor?.name,
-          ...(src?.localName === 'video' ? {
-            currentTime: src.currentTime,
-            duration: src.duration,
-            ended: src.ended,
-            videoWidth: src.videoWidth,
-            videoHeight: src.videoHeight,
-            readyState: readyStateToString(src.readyState),
-            networkState: networkStateToString(src.networkState),
-          } : {}),
-          ...(src?.localName === 'img' ? {
-            currentSrc: !!src.currentSrc,
-            complete: src.complete,
-            naturalWidth: src.naturalWidth,
-            naturalHeight: src.naturalHeight,
-            'img.width': src.width,
-            'img.height': src.height,
-          } : {})
+          ...(src?.localName === 'video'
+            ? {
+                currentTime: src.currentTime,
+                duration: src.duration,
+                ended: src.ended,
+                videoWidth: src.videoWidth,
+                videoHeight: src.videoHeight,
+                readyState: readyStateToString(src.readyState),
+                networkState: networkStateToString(src.networkState),
+              }
+            : {}),
+          ...(src?.localName === 'img'
+            ? {
+                currentSrc: !!src.currentSrc,
+                complete: src.complete,
+                naturalWidth: src.naturalWidth,
+                naturalHeight: src.naturalHeight,
+                'img.width': src.width,
+                'img.height': src.height,
+              }
+            : {}),
         },
         dest: {
           x: destX,
           y: destY,
           width: destWidth,
-          height: destHeight
+          height: destHeight,
         },
         canvas: {
           width: this.canvas?.width,
@@ -857,14 +878,14 @@ export class WebGLContext {
           drawingBufferHeight: this.ctx?.drawingBufferHeight,
           viewport: this.viewport,
         },
-        'document.visibilityState': document.visibilityState
+        'document.visibilityState': document.visibilityState,
       },
     );
     error.name = 'WebGLDrawError';
 
     // Reset cpu-memory cached texture data
     this.viewport = undefined;
-    
+
     this.drawErrors.push(error);
     if (this.drawErrors.length < 3) {
       console.warn(error);

@@ -1457,10 +1457,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     videoOverlayElem.classList.add('ambientlight__video-overlay');
     this.videoOverlay = {
       elem: videoOverlayElem,
-      ctx: videoOverlayElem.getContext('2d', {
-        ...ctxOptions,
-        alpha: true,
-      }),
+      ctx: videoOverlayElem.getContext('2d', ctxOptions),
       isHiddenChangeTimestamp: 0,
     };
   }
@@ -1478,6 +1475,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       elem: previousProjectorsBufferElem,
       ctx: previousProjectorsBufferElem.getContext('2d', ctxOptions),
     };
+    this.previousProjectorBuffer.ctx.imageSmoothingEnabled = false;
 
     const blendedProjectorsBufferElem = new Canvas(
       this.projectorBuffer.elem.width,
@@ -1491,6 +1489,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       elem: blendedProjectorsBufferElem,
       ctx: blendedProjectorsBufferElem.getContext('2d', ctxOptions),
     };
+    this.blendedProjectorBuffer.ctx.imageSmoothingEnabled = false;
   }
 
   initVideoOverlayWithFrameBlending() {
@@ -1519,6 +1518,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       elem: previousVideoOverlayBufferElem,
       ctx: previousVideoOverlayBufferElem.getContext('2d', ctxOptions),
     };
+    this.previousVideoOverlayBuffer.ctx.imageSmoothingEnabled = false;
   }
 
   async resetSettingsIfNeeded() {

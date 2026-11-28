@@ -358,7 +358,7 @@ const workerCode = function () {
     }
 
     const { data, width, height } = imageData;
-    const horizontal = yAxis === "height";
+    const horizontal = yAxis === 'height';
 
     // The sample positions are:
     // x - 8, x - 6, ..., x + 6, x + 8.
@@ -929,8 +929,6 @@ const workerCode = function () {
 
     const createContext = () => {
       ctx = canvas.getContext('2d', {
-        // alpha: false, // Decreases performance on some platforms
-        desynchronized: true,
         willReadFrequently: true,
       });
       ctx.imageSmoothingEnabled = false;
@@ -1106,9 +1104,9 @@ const workerCode = function () {
 const getImageDataFromImage = (() => {
   const W = 512, H = 512;
   const canvas = new SafeOffscreenCanvas(W, H);
-  const gl = canvas.getContext("webgl2", {
-    alpha: false, antialias: false, depth: false, stencil: false,
-    preserveDrawingBuffer: true
+  const gl = canvas.getContext('webgl2', {
+    depth: false,
+    antialias: false,
   });
 
   const vs = `#version 300 es
@@ -1162,7 +1160,7 @@ const getImageDataFromImage = (() => {
       setTimeout(function clientWaitSyncPoll() {
         try {
           const r = gl.clientWaitSync(sync, 0, 0);
-          if (r === gl.WAIT_FAILED) return reject(new Error("WebGL clientWaitSync WAIT_FAILED"));
+          if (r === gl.WAIT_FAILED) return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
           if (r === gl.TIMEOUT_EXPIRED) return setTimeout(clientWaitSyncPoll, 
             (performance.now() - start > 2000) ? afterTwoSecondsTimeout : recurringTimeout);
           resolve();
@@ -1608,7 +1606,7 @@ export default class BarDetection {
         const imageData = await getImageDataFromImage(buffer);
         // const clamped = new Uint8ClampedArray(array.buffer, array.byteOffset, array.byteLength);
         // const imageData = new ImageData(clamped, 512, 512);
-        // const bitmap = await createImageBitmap(imageData, { premultiplyAlpha: "none" });
+        // const bitmap = await createImageBitmap(imageData, { premultiplyAlpha: 'none' });
         canvasInfo = {
           imageData,
           // canvas,
@@ -1628,10 +1626,7 @@ export default class BarDetection {
         //   !this.ctx ||
         //   (this.ctx?.isContextLost && this.ctx.isContextLost())
         // ) {
-        //   this.ctx = this.canvas.getContext('2d', {
-        //     // alpha: false, // Decreases performance on some platforms
-        //     desynchronized: true,
-        //   });
+        //   this.ctx = this.canvas.getContext('2d');
         //   this.ctx.imageSmoothingEnabled = true;
         // }
 

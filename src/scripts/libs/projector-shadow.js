@@ -7,7 +7,7 @@ export default class ProjectorShadow {
     this.elem = offscreen
       ? new SafeOffscreenCanvas(512, 512, true)
       : new Canvas(512, 512);
-    this.ctx = this.elem.getContext('2d', { ...ctxOptions, alpha: true });
+    this.ctx = this.elem.getContext('2d', ctxOptions);
   }
 
   rescale(scale, projectorSize, settings) {

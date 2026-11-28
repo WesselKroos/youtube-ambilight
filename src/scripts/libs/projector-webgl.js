@@ -314,23 +314,27 @@ export default class ProjectorWebGL {
           videoWidth: src?.videoWidth,
           videoHeight: src?.videoHeight,
           name: src?.constructor?.name,
-          ...(src?.localName === 'video' ? {
-            currentTime: src.currentTime,
-            duration: src.duration,
-            ended: src.ended,
-            videoWidth: src.videoWidth,
-            videoHeight: src.videoHeight,
-            readyState: readyStateToString(src.readyState),
-            networkState: networkStateToString(src.networkState),
-          } : {}),
-          ...(src?.localName === 'img' ? {
-            currentSrc: !!src.currentSrc,
-            complete: src.complete,
-            naturalWidth: src.naturalWidth,
-            naturalHeight: src.naturalHeight,
-            'img.width': src.width,
-            'img.height': src.height,
-          } : {})
+          ...(src?.localName === 'video'
+            ? {
+                currentTime: src.currentTime,
+                duration: src.duration,
+                ended: src.ended,
+                videoWidth: src.videoWidth,
+                videoHeight: src.videoHeight,
+                readyState: readyStateToString(src.readyState),
+                networkState: networkStateToString(src.networkState),
+              }
+            : {}),
+          ...(src?.localName === 'img'
+            ? {
+                currentSrc: !!src.currentSrc,
+                complete: src.complete,
+                naturalWidth: src.naturalWidth,
+                naturalHeight: src.naturalHeight,
+                'img.width': src.width,
+                'img.height': src.height,
+              }
+            : {}),
         },
         canvas: {
           width: this.elem?.width,
@@ -339,7 +343,7 @@ export default class ProjectorWebGL {
           drawingBufferHeight: this.ctx?.drawingBufferHeight,
           viewport: this.viewport,
         },
-        'document.visibilityState': document.visibilityState
+        'document.visibilityState': document.visibilityState,
       },
     );
     error.name = 'ProjectorWebGLDrawError';
@@ -435,11 +439,7 @@ export default class ProjectorWebGL {
     this.boundaryElem = this.blurCanvas;
     this.blurCanvas.addEventListener('contextlost', this.onBlurCtxLost);
     this.blurCanvas.addEventListener('contextrestored', this.onBlurCtxRestored);
-    this.blurCtx = this.blurCanvas.getContext('2d', {
-      ...ctxOptions,
-      alpha: true,
-      desynchronized: false, // true: Does not work when canvas elements are not hardware accelerated
-    });
+    this.blurCtx = this.blurCanvas.getContext('2d', ctxOptions);
     if (!this.blurCtx) {
       throw new Error('ProjectorWebGL blur context creation failed');
     }
@@ -589,12 +589,8 @@ export default class ProjectorWebGL {
     if (!this.ctx) {
       this.ctxOptions = {
         failIfMajorPerformanceCaveat: true,
-        preserveDrawingBuffer: false, // Allows the browser to swap the visible- and drawbuffers, which is faster
-        premultipliedAlpha: false,
-        alpha: true,
         depth: false,
         antialias: false,
-        desynchronized: false,
       };
       this.webGLVersion = 2;
       this.ctx = this.elem.getContext('webgl2', this.ctxOptions);
@@ -828,7 +824,7 @@ export default class ProjectorWebGL {
         vec2 direction = ceil(fUV * 2.) - 1.;
         vec2 iUV = ((direction - fUV) * fScale) / ((direction - .5) * fScaleStep);
         int impreciseI = int(min(iUV[0], iUV[1]));
-        for (int preciseI = 0; preciseI < ${this.scalesLength > 150 ? Math.min(2000 /* spread 400% / edge 0.3 = 1333 * 1.4 for inner projectors */, Math.ceil(this.scalesLength * 1.4)) : 200}; preciseI++) { ${''/* The loop is limited to 200 for maximum compatibility with WebGL 1 loop unrolling on lower end hardware */}
+        for (int preciseI = 0; preciseI < ${this.scalesLength > 150 ? Math.min(2000 /* spread 400% / edge 0.3 = 1333 * 1.4 for inner projectors */, Math.ceil(this.scalesLength * 1.4)) : 200}; preciseI++) { ${'' /* The loop is limited to 200 for maximum compatibility with WebGL 1 loop unrolling on lower end hardware */}
           if (preciseI < impreciseI) continue;
           int i = ${this.webGLVersion === 1 ? 'impreciseI' : 'preciseI'};
           vec2 scaledUV = (fUV - .5) * (fScale / (fScale - fScaleStep * vec2(i)));
@@ -961,7 +957,8 @@ export default class ProjectorWebGL {
         `
             : ''
         }
-        gl_FragColor = vec4(ambientlight, 1. - shadowAlpha);
+        float alpha = 1.0 - shadowAlpha;
+        gl_FragColor = vec4(ambientlight * alpha, alpha);
       }
     `
       .replace(/\n {6}/g, '\n')
