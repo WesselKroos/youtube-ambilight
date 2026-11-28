@@ -478,7 +478,7 @@ const workerCode = function () {
           continue;
         }
 
-        const certainty = getCertainty(x, y / 1, yAxis, 1, color, linesX);
+        const certainty = getCertainty(x, y / 1, yAxis, 1, color, maxDeviation);
         detectedEdges++;
         if (limitNotReached && certainty < sureCertainty) {
           // console.log('uncertain top', xIndex, i / channels, certainty)
@@ -567,7 +567,7 @@ const workerCode = function () {
           continue;
         }
 
-        const certainty = getCertainty(x, y, yAxis, -1, color, linesX);
+        const certainty = getCertainty(x, y, yAxis, -1, color, maxDeviation);
         detectedEdges++;
         if (limitNotReached && certainty < sureCertainty) {
           // console.log('uncertain bottom', xIndex, i / channels, certainty)
