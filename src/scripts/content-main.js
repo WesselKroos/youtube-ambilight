@@ -225,7 +225,7 @@ const tryInitAmbientlight = async () => {
     return;
   }
 
-  if (isEmbedPageUrl()) {
+  if (isEmbedPageUrl) {
     const videoElem = document.querySelector(
       '#player .html5-video-player .html5-video-container video.html5-main-video'
     );
@@ -374,7 +374,7 @@ const loadAmbientlight = async () => {
   // Validate YouTube desktop web app or embedded page
   let observerTarget = document.querySelector('ytd-app');
   if (!observerTarget) {
-    if (isEmbedPageUrl()) {
+    if (isEmbedPageUrl) {
       observerTarget = document.documentElement;
     } else {
       const otherAppElems = getOtherUnknownAppElems();

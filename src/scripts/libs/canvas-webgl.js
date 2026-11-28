@@ -838,6 +838,8 @@ export class WebGLContext {
           ...(src?.localName === 'img' ? {
             currentSrc: !!src.currentSrc,
             complete: src.complete,
+            naturalWidth: src.naturalWidth,
+            naturalHeight: src.naturalHeight,
             'img.width': src.width,
             'img.height': src.height,
           } : {})

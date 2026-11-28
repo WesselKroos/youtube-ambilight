@@ -1799,7 +1799,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       : (this.view === VIEW_FULLSCREEN) ? enableInViews === 0 || enableInViews >= 4
       : false;
 
-    if (isEmbedPageUrl()) {
+    if (isEmbedPageUrl) {
       return (
         this.settings.enableInEmbed &&
         (this.view !== VIEW_FULLSCREEN || enabledInView)

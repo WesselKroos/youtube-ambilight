@@ -434,7 +434,7 @@ export default class SentryReporter {
           setExtra('Page .isVideo (exception)', ex);
         }
         try {
-          pageExtra.isEmbed = isEmbedPageUrl();
+          pageExtra.isEmbed = isEmbedPageUrl;
         } catch (ex) {
           setExtra('Page .isEmbed (exception)', ex);
         }
