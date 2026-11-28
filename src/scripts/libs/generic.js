@@ -469,8 +469,6 @@ export const webGLErrorToString = (value) =>
     value) ??
   'UNKNOWN');
 
-export const VIEW_DISABLED = 'DISABLED';
-export const VIEW_DETACHED = 'DETACHED';
 export const VIEW_SMALL = 'SMALL';
 export const VIEW_THEATER = 'THEATER';
 export const VIEW_FULLSCREEN = 'FULLSCREEN';
