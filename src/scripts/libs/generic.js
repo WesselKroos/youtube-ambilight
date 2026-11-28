@@ -307,8 +307,6 @@ const extendedColorSpace =
     : 'srgb';
 
 export const ctxOptions = {
-  // alpha: false, // Decreases performance on some platforms
-  // desynchronized: true,
   imageSmoothingQuality: 'low',
   colorSpace,
   extendedColorSpace,
