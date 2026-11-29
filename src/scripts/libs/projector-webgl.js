@@ -166,21 +166,30 @@ export default class ProjectorWebGL {
 
       // Set opacities
 
-      const filledOpacities = this.fTextureOpacity.slice(
-        this.projectorsCount - 1 - this.drawIndex,
-      );
-      const emptyOpacities = this.fTextureOpacity.slice(
-        0,
-        this.projectorsCount - 1 - this.drawIndex,
-      );
-      const opacities = [
-        ...(this.drawInitial
-          ? filledOpacities.map((o, i) =>
-              i === 0 ? emptyOpacities.reduce((s, o) => s + o, o) : o,
-            )
-          : filledOpacities),
-        ...(this.drawInitial ? emptyOpacities.map(() => 0) : emptyOpacities),
-      ];
+      const opacity = this.fTextureOpacity;
+      const projectorsCurrentIndex = this.projectorsCount - 1 - this.drawIndex;
+      const projectorsFilledLength = this.projectorsCount - projectorsCurrentIndex;
+
+      let opacities = this.opacityBuffer;
+      if (opacities?.length !== this.projectorsCount) {
+        opacities = new Float32Array(this.projectorsCount);
+        this.opacityBuffer = opacities;
+      }
+
+      let firstOpacity = opacity[projectorsCurrentIndex];
+      if (this.drawInitial) {
+        for (let k = 0; k < projectorsCurrentIndex; k++) {
+          firstOpacity += opacity[k];
+        }
+      }
+      opacities[0] = firstOpacity;
+
+      for (let i = 1; i < projectorsFilledLength; i++) {
+        opacities[i] = opacity[projectorsCurrentIndex + i];
+      }
+      for (let i = 0; i < projectorsCurrentIndex; i++) {
+        opacities[projectorsFilledLength + i] = this.drawInitial ? 0 : opacity[i];
+      }
 
       // Draw texture
 
@@ -205,7 +214,7 @@ export default class ProjectorWebGL {
         if (isLastSubTexture) this.drawInitial = false;
       }
 
-      this.ctx.uniform1fv(this.fTextureOpacityLoc, new Float32Array(opacities));
+      this.ctx.uniform1fv(this.fTextureOpacityLoc, opacities);
       this.ctx.activeTexture(this.ctx[`TEXTURE${textureIndex + 1}`]);
       if (drawInitialAndIsNewTexture) {
         this.ctx.texImage2D(
