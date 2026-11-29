@@ -222,7 +222,7 @@ export class WebGLContext {
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const fragmentShaderSrc = `
@@ -266,7 +266,7 @@ export class WebGLContext {
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const vertexShader = this.ctx.createShader(this.ctx.VERTEX_SHADER);

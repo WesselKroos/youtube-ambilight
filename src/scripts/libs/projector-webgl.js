@@ -52,6 +52,7 @@ export default class ProjectorWebGL {
     this.fScalesLength = undefined;
     this.fCrop = undefined;
     this.fTextureMipmapLevel = undefined;
+    this.fSubMargin = undefined;
     this.fTextureOpacity = undefined;
     this.drawTextureSize = {
       width: 0,
@@ -128,6 +129,21 @@ export default class ProjectorWebGL {
     if (textureMipmapLevel !== this.fTextureMipmapLevel) {
       this.fTextureMipmapLevel = textureMipmapLevel;
       this.ctx.uniform1f(this.fTextureMipmapLevelLoc, textureMipmapLevel);
+    }
+
+     if (this.projectorsCount > 1) {
+      // Because 4 or 9 video frames are on one texture and CLAMP_TO_EDGE only clamps one texture
+      // we need select texture pixels with a margin between the videoframes to prevent the left side 
+      // of the second videoframe from appearing on the right side of the first videoframe
+      const marginPx = Math.pow(2, Math.ceil(textureMipmapLevel));
+      const marginX = Math.min(0.49, marginPx / srcWidth);
+      const marginY = Math.min(0.49, marginPx / srcHeight);
+      const fSubMarginChanged =
+        this.fSubMargin?.x !== marginX || this.fSubMargin?.y !== marginY;
+      if (fSubMarginChanged) {
+        this.fSubMargin = { x: marginX, y: marginY };
+        this.ctx.uniform2f(this.fSubMarginLoc, marginX, marginY);
+      }
     }
 
     const subProjectorsDimensionMultiplier = Math.sqrt(this.subProjectorsCount);
@@ -791,10 +807,9 @@ export default class ProjectorWebGL {
 
     // Shaders
     const vertexShaderSrc = `
-      precision lowp float;
+      precision highp float;
 
       attribute vec2 vPosition;
-
       attribute vec2 vUV;
       varying vec2 fUV;
       
@@ -804,7 +819,7 @@ export default class ProjectorWebGL {
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const vertexShader = this.ctx.createShader(this.ctx.VERTEX_SHADER);
@@ -813,13 +828,19 @@ export default class ProjectorWebGL {
     this.ctx.attachShader(program, vertexShader);
 
     const fragmentShaderSrc = `
-      precision lowp float;
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+
       varying vec2 fUV;
       uniform sampler2D textureSampler[${this.projectorsTexture.length}];
       uniform float fTextureMipmapLevel;
       ${
         this.projectorsCount > 1
-          ? `uniform float fTextureOpacity[${this.projectorsCount}];`
+          ? `uniform float fTextureOpacity[${this.projectorsCount}];
+      uniform vec2 fSubMargin;`
           : ''
       }
       uniform vec2 fCropOffsetUV;
@@ -838,6 +859,7 @@ export default class ProjectorWebGL {
           int i = ${this.webGLVersion === 1 ? 'impreciseI' : 'preciseI'};
           vec2 scaledUV = (fUV - .5) * (fScale / (fScale - fScaleStep * vec2(i)));
           vec2 croppedUV = fCropOffsetUV + (scaledUV / fCropScaleUV);
+          ${this.projectorsCount > 1 ? 'croppedUV = clamp(croppedUV, fSubMargin, 1. - fSubMargin);' : ''}
           
           ${(() => {
             if (this.projectorsCount > 1) {
@@ -897,8 +919,6 @@ export default class ProjectorWebGL {
                     i / this.subProjectorsCount,
                   );
                   const subIndex = i % this.subProjectorsCount;
-
-                  // Todo: Ommit the drawBorder by calculating the rescale caused by: .5 - drawBorder
                   return `(fTextureOpacity[${i}] * texture2D(textureSampler[${projectorIndex}], uv${subIndex}, fTextureMipmapLevel))`;
                 })
                 .join('\n+ ')};`;
@@ -971,7 +991,7 @@ export default class ProjectorWebGL {
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const fragmentShader = this.ctx.createShader(this.ctx.FRAGMENT_SHADER);
@@ -1287,7 +1307,7 @@ export default class ProjectorWebGL {
     );
     this.ctx.uniform2fv(this.fCropScaleUVLoc, new Float32Array([0, 0]));
 
-    if (this.projectorsCount > 1) {
+if (this.projectorsCount > 1) {
       this.fTextureOpacityLoc = this.ctx.getUniformLocation(
         this.program,
         'fTextureOpacity',
@@ -1296,6 +1316,12 @@ export default class ProjectorWebGL {
         this.fTextureOpacityLoc,
         new Float32Array(Array(this.projectorsCount).fill(0)),
       );
+
+      this.fSubMarginLoc = this.ctx.getUniformLocation(
+        this.program,
+        'fSubMargin',
+      );
+      this.ctx.uniform2f(this.fSubMarginLoc, 0, 0);
     }
 
     this.invalidateShaderCache();
