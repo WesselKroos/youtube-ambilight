@@ -1748,6 +1748,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const fullscreenChanged = isFullscreen !== this.isFullscreen;
     this.isFullscreen = isFullscreen;
 
+    await this.theming.updateTheme(); // Cause might switch to/from fullscreen theme
     this.updateFixedStyle();
     this.settings.updateVisibility();
 

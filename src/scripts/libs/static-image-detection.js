@@ -1,24 +1,7 @@
-import { appendErrorStack } from './generic';
+import { appendErrorStack, SafeOffscreenCanvas } from './generic';
 import { workerFromCode } from './worker';
 
 const workerCode = function () {
-  // This is a copy of the SafeOffscreenCanvas in generic.js because this is inside a worker
-  class SafeOffscreenCanvas {
-    constructor(width, height, pixelated) {
-      if (typeof OffscreenCanvas !== 'undefined') {
-        return new OffscreenCanvas(width, height);
-      } else {
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        if (pixelated) {
-          canvas.style.imageRendering = 'pixelated';
-        }
-        return canvas;
-      }
-    }
-  }
-
   let canvas;
   let ctx;
   const getStoryboardPageImageDatas = async (storyboard, page) => {

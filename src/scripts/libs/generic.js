@@ -558,7 +558,7 @@ export const setStyleProperty = (elem, name, value, priority = '') => {
 
 export const canvas2DCrashTips = `
 
-Reload the webpage to try it again.
+Reload the webpage to try it again, or restart your browser.
 
 Possible causes:
 - The memory of your GPU is fully used by another application.

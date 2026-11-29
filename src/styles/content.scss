@@ -1658,18 +1658,21 @@ html[data-ambientlight-enabled] {
 }
 
 
-.html5-video-player:not(.ytp-delhi-modern).ytp-ambientlight-settings-shown {
+.html5-video-player.ytp-ambientlight-settings-shown {
   .ytp-chrome-bottom {
     opacity: 1 !important;
   }
-  .ytp-gradient-bottom {
-    opacity: 1 !important;
-    display: block !important;
-  }
-}
 
-.html5-video-player:has(.ytpa-ambientlight-settings-menu.is-visible) .ytp-fullscreen-quick-actions {
-  display: none;
+  .ytp-fullscreen-quick-actions {
+    display: none;
+  }
+
+  &:not(.ytp-delhi-modern) {
+    .ytp-gradient-bottom {
+      opacity: 1 !important;
+      display: block !important;
+    }
+  }
 }
 
 .ytpa-ambientlight-settings-menu {
@@ -1695,6 +1698,10 @@ html[data-ambientlight-enabled] {
   .ytp-big-mode & {
     width: 490px;
     max-height: calc(100% - 140px);
+  }
+
+  .ytp-fullscreen & {
+    max-height: calc(100% - 110px);
   }
 
   &.is-visible {
@@ -1878,6 +1885,7 @@ html[data-ambientlight-enabled] {
   .ytp-panel-menu {
     display: block;
     padding-left: 0 !important;
+    padding-top: 0 !important;
     padding-right: 0 !important;
   }
 
@@ -1887,7 +1895,8 @@ html[data-ambientlight-enabled] {
     color: #008cff;
     font-weight: bold;
     font-size: 11px;
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: #5ebfff;
       text-decoration: underline;
     }
@@ -1906,7 +1915,7 @@ html[data-ambientlight-enabled] {
     appearance: none;
     position: relative;
     display: block;
-    margin: -2px 3px 0 auto;
+    margin: 0 3px 3px auto;
     border: 0;
     padding: 0;
     width: 15px;
@@ -2002,7 +2011,7 @@ html[data-ambientlight-enabled] {
     appearance: none;
     position: relative;
     display: block;
-    margin: -2px 3px 0 10px;
+    margin: 0 3px 3px 10px;
     border: 0;
     padding: 0;
     width: 14px;
@@ -2062,8 +2071,11 @@ html[data-ambientlight-enabled] {
   }
 
   .ytpa-donate-link {
-    &:not(:hover) {
+    &:not(:hover):not(:focus-visible) {
       filter: grayscale(1) brightness(0.75) contrast(2.5);
+    }
+    &:focus {
+      box-shadow: none;
     }
 
     &__image {
@@ -2106,10 +2118,15 @@ html[data-ambientlight-enabled] {
         border-right-width: 8px;
       }
     }
-    &:not(:hover) {
+    &:not(:hover),
+    &:not(:focus-visible) {
       &::after {
         border-bottom-color: #0000;
       }
+    }
+    &:focus-visible {
+      outline: 2px solid #008cff;
+      outline-offset: -2px;
     }
     &.is-collapsed {
       &::after {
@@ -2124,7 +2141,8 @@ html[data-ambientlight-enabled] {
           border-top-width: 8px;
         }
       }
-      &:not(:hover) {
+      &:not(:hover),
+      &:not(:focus-visible) {
         color: #8888;
         &::after {
           border-top-color: #0000;
@@ -2160,11 +2178,14 @@ html[data-ambientlight-enabled] {
         line-height: 30px;
       }
     }
-    &:hover .ytpa-section {
-      &__label,
-      &__fill {
-        background: #6667 !important;
-      }
+    &:hover,
+    &:focus-visible {
+      .ytpa-section {
+        &__label,
+        &__fill {
+          background: #6667 !important;
+        }
+      } 
     }
     &__fill {
       color: transparent;
@@ -2246,23 +2267,26 @@ html[data-ambientlight-enabled] {
         }
       }
     }
-    &:hover .ytp-menuitem-label {
-      &::before {
-        opacity: .67;
-        transform: translateY(-14px);
-        transition: transform .35s .625s ease-in-out;
+    &:hover,
+    &:focus-visible {
+      .ytp-menuitem-label {
+        &::before {
+          opacity: .67;
+          transform: translateY(-14px);
+          transition: transform .35s .625s ease-in-out;
 
-        .ytp-big-mode & {
-          transform: translateY(-18px);
+          .ytp-big-mode & {
+            transform: translateY(-18px);
+          }
         }
-      }
-      &::after {
-        visibility: visible;
-        opacity: 1;
-        max-width: 28px;
-        transition: visibility 0s .75s, opacity .125s .9s ease-out, max-width .5s 1s ease-out;
-        .ytp-big-mode & {
-          max-width: 34px;
+        &::after {
+          visibility: visible;
+          opacity: 1;
+          max-width: 28px;
+          transition: visibility 0s .75s, opacity .125s .9s ease-out, max-width .5s 1s ease-out;
+          .ytp-big-mode & {
+            max-width: 34px;
+          }
         }
       }
     }
@@ -2279,11 +2303,14 @@ html[data-ambientlight-enabled] {
       }
     }
     
-    &:hover .ytp-menuitem-label {
-      &::after {
-        max-width: 67px;
-        .ytp-big-mode & {
-          max-width: 85px;
+    &:hover,
+    &:focus-visible {
+      .ytp-menuitem-label {
+        &::after {
+          max-width: 67px;
+          .ytp-big-mode & {
+            max-width: 85px;
+          }
         }
       }
     }
@@ -2301,12 +2328,13 @@ html[data-ambientlight-enabled] {
     }
 
     &.ytpa-menuitem--header {
-      margin-top: -8px;
-      margin-bottom: 8px;
-      padding: 13px 0 3px;
+      padding: 13px 0 8px;
       cursor: default;
+
       &,
-      &:hover {
+      &:hover,
+      &:focus,
+      &:focus-visible {
         background: rgba(0,0,0,.4);
       }
 
@@ -2314,14 +2342,12 @@ html[data-ambientlight-enabled] {
         padding: 18px 0 8px;
       }
     }
-    
-    &:first-child:not(.ytpa-menuitem--updates) ~ .ytpa-menuitem--header:nth-child(4),
-    &:first-child.ytpa-menuitem--updates ~ .ytpa-menuitem--header:nth-child(5) {
-      margin-bottom: 0;
-      padding-bottom: 8px;
+
+    &.ytpa-menuitem--header-2 {
+      padding-top: 3px;
 
       .ytp-big-mode & {
-        padding-bottom: 15px;
+        padding-top: 3px;
       }
     }
   }
@@ -2330,19 +2356,18 @@ html[data-ambientlight-enabled] {
   .ytpa-menuitem--info,
   .ytpa-menuitem--warning {
     position: relative;
-    margin-top: -8px;
-    margin-bottom: 8px;
-    padding-top: 20px;
+    padding-top: 15px;
     padding-bottom: 15px;
     user-select: text;
     cursor: default !important;
     &,
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background: #e40 !important;
     }
 
     .ytp-big-mode & {
-      padding-top: 25px;
+      padding-top: 20px;
       padding-bottom: 20px;
     }
 
@@ -2360,7 +2385,6 @@ html[data-ambientlight-enabled] {
       filter: drop-shadow(1.5px 1px 0px #fff8) drop-shadow(-.5px 1px 0px #fff8) drop-shadow(-.5px -.5px 0px #fffb) drop-shadow(1.5px -.5px 0px #fffb);
       
       .ytp-big-mode & {
-        margin-top: 4px;
         width: 21px;
         height: 21px;
       }
@@ -2372,7 +2396,8 @@ html[data-ambientlight-enabled] {
   }
   .ytpa-menuitem--info {
     &,
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background: #007cc3 !important;
     }
 
@@ -2384,7 +2409,8 @@ html[data-ambientlight-enabled] {
     position: relative;
 
     &,
-    &:hover {
+    &:hover,
+    &:focus-visible {
       background: #115500 !important;
       box-shadow: #22aa00 0 0 0 4px inset;
       border-top-left-radius: 12px;
@@ -2419,7 +2445,7 @@ html[data-ambientlight-enabled] {
   .ytpa-warning-close-btn {
     appearance: none;
     position: absolute;
-    top: 17px;
+    top: 11px;
     right: 5px;
     width: 20px;
     height: 20px;
@@ -2429,7 +2455,7 @@ html[data-ambientlight-enabled] {
     cursor: pointer;
     display: flex;
     justify-content: center;
-    border-radius: 2px;
+    border-radius: 3px !important;
     
     .ytp-big-mode & {
       top: 25px;
@@ -2444,7 +2470,7 @@ html[data-ambientlight-enabled] {
       height: 100%;
       width: 2px;
       margin: 0 -1px;
-      border-radius: 2px;
+      border-radius: 2px !important;
       background: #fff;
       transform: rotate(45deg);
     }
@@ -2486,12 +2512,39 @@ html[data-ambientlight-enabled] {
     a {
       color: #ffffff88;
     }
-    &:hover a {
-      color: #30acf3;
+    &:hover,
+    &:focus-visible {
+      a {
+        color: #30acf3;
+      }
     }
-    a:hover {
-      color: #5ebfff;
-      text-decoration: underline;
+    a {
+      &:hover,
+      &:focus-visible {
+        color: #5ebfff;
+        text-decoration: underline;
+      }
+
+      &[data-title][href="#"] {
+        scroll-margin-bottom: 270px; // Must match the largest tooltip height we have
+        
+        &.is-active::before {
+          content: attr(data-title);
+          position: absolute;
+          left: 5px;
+          margin-top: 19px;
+          max-width: calc(100% - 20px);
+          padding: 5px;
+          border: 1px solid #707070;
+          background: #111;
+          box-shadow: #000 1px 2px 10px 5px;
+          color: #fff;
+          font-size: 13px;
+          z-index: 10;
+          pointer-events: none;
+          border-radius: 4px;
+        }
+      }
     }
 
     .ytpa-menuitem-key {
@@ -2590,7 +2643,7 @@ html[data-ambientlight-enabled] {
     position: absolute;
     z-index: 2;
     top: -1px;
-    right: 24px;
+    right: 19px;
     width: 50px;
     min-width: 0;
     border: none;
@@ -2614,7 +2667,7 @@ html[data-ambientlight-enabled] {
 
     &:focus {
       background: #000;
-      outline: 1px solid #ffffff88;
+      outline: 1px solid #30acf3;
       opacity: 1;
     }
 
@@ -2628,6 +2681,21 @@ html[data-ambientlight-enabled] {
 
       .ytp-big-mode & {
         margin-right: 17.5px;
+      }
+    }
+  }
+
+  .ytp-menuitem {
+    &[role="menuitemcheckbox"]:focus-visible {
+      outline: 2px solid #008cff;
+      outline-offset: -2px;
+    }
+
+    &:focus {
+      .ytp-menuitem-label,
+      .ytp-menuitem-content {
+        outline: none !important;
+        box-shadow: none !important;
       }
     }
   }
@@ -2679,6 +2747,12 @@ html[data-ambientlight-enabled] {
         margin: -11px 22px 0;
         width: calc(100% - 44px);
       }
+      
+      &:focus-visible {
+        outline: 2px solid #008cff;
+        outline-offset: -2px;
+      }
+
       @include input-range-track {
         -webkit-appearance: none;
         appearance: none;
@@ -2706,7 +2780,8 @@ html[data-ambientlight-enabled] {
         box-shadow: $shadow;
         transition: background-color .15 ease-in-out, box-shadow .2s ease-in-out;
 
-        .ytp-menuitem-range-wrapper:hover & {
+        .ytp-menuitem-range-wrapper:hover,
+        .ytp-menuitem-range-wrapper:focus-within & {
           background: #fff !important;
         }
 
@@ -2735,7 +2810,8 @@ html[data-ambientlight-enabled] {
   }
     
   .ytp-menuitem-range-wrapper {
-    &:hover {
+    &:hover,
+    &:focus-within {
       background: #ffffff1a;
 
       input[type="range"] { 
