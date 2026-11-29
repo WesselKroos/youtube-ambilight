@@ -283,6 +283,9 @@ But if this happens frequently, here are some possible causes:
       this.advancedSettings ? 'ytpa-ambientlight-settings-menu--advanced' : ''
     }`;
     elem.id = 'ytp-id-190';
+    elem.tabIndex = 0;
+    elem.role = 'region';
+    elem.ariaLabel = 'Ambient light settings menu';
 
     const panel = document.createElement('div');
     panel.className = 'ytp-panel';
@@ -293,37 +296,65 @@ But if this happens frequently, here are some possible causes:
     menu.role = 'menu';
     panel.appendChild(menu);
 
-    // const updates = document.createElement('div');
-    // updates.className = 'ytp-menuitem ytpa-menuitem--updates';
-    // updates.style.display = 'none';
-    // updates.title = 'Click to dismiss';
-    // menu.appendChild(updates);
+    const isFocusableVisible = (el) => {
+      if (el.closest('[inert]')) return false;
 
-    // const updatesLabel = document.createElement('div');
-    // updatesLabel.className = 'ytp-menuitem-label';
-    // updatesLabel.rowspan = '2';
-    // updates.appendChild(updatesLabel);
+      if (typeof el.checkVisibility === 'function') {
+        return el.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true });
+      }
+      return true;
+    };
+    const getFirstFocusableElement = () => Array.from(menu.querySelectorAll('a, button, input, [contenteditable="true"], [tabindex="0"]:not(.ytpa-panel-menu-focustrap-before)')).find(isFocusableVisible);
+    const getLastFocusableElement = () => Array.from(menu.querySelectorAll('a, button, input, [contenteditable="true"], [tabindex="0"]:not(.ytpa-panel-menu-focustrap-after)')).findLast(isFocusableVisible);
 
-    // const updatesSpan = document.createElement('span');
-    // updatesSpan.className = 'ytpa-updates';
-    // updatesLabel.appendChild(updatesSpan);
+    const focusTrapBefore = document.createElement('div');
+    focusTrapBefore.classList.add('ytpa-panel-menu-focustrap-before');
+    focusTrapBefore.tabIndex = 0;
+    focusTrapBefore.addEventListener('focus', (e) => {
+      if (menu.contains(e.relatedTarget)) {
+        getLastFocusableElement().focus();
+      } else {
+        getFirstFocusableElement().focus();
+      }
+    });
+    menu.appendChild(focusTrapBefore);
 
-    // const updatesTitle = document.createElement('b');
-    // updatesTitle.textContent = `Important changes in version ${version}:`;
-    // updatesSpan.appendChild(updatesTitle);
+    const addUpdatesListItem = (items) => {
+      const updates = document.createElement('div');
+      updates.className = 'ytp-menuitem ytpa-menuitem--updates';
+      updates.style.display = 'none';
+      updates.title = 'Click to dismiss';
+      menu.appendChild(updates);
 
-    // const updatesList = document.createElement('ul');
-    // updatesSpan.appendChild(updatesList);
+      const updatesLabel = document.createElement('div');
+      updatesLabel.className = 'ytp-menuitem-label';
+      updatesLabel.rowspan = '2';
+      updates.appendChild(updatesLabel);
 
-    // const addUpdatesListItem = (text) => {
-    //   const updatesListItem = document.createElement('li');
-    //   updatesListItem.textContent = text;
-    //   updatesList.appendChild(updatesListItem);
-    // };
+      const updatesSpan = document.createElement('span');
+      updatesSpan.className = 'ytpa-updates';
+      updatesLabel.appendChild(updatesSpan);
 
-    // addUpdatesListItem(
-    //   'The "Video: size" setting has been split into a size setting per view (small, theater, fullscreen)'
-    // );
+      const updatesTitle = document.createElement('b');
+      updatesTitle.textContent = `Changes in version ${version}:`;
+      updatesSpan.appendChild(updatesTitle);
+
+      const updatesList = document.createElement('ul');
+      updatesSpan.appendChild(updatesList);
+
+      for (const item of items) {
+        const updatesListItem = document.createElement('li');
+        updatesListItem.textContent = item;
+        updatesList.appendChild(updatesListItem);
+      }
+    };
+
+    addUpdatesListItem([
+      `YouTube's search results are clickable again with ambient light enabled`,
+      `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
+      `Styled YouTube's 2026 design elements`,
+      `And many more fixes. (See the issue tracker)`
+    ]);
 
     const warning = document.createElement('div');
     warning.className = 'ytp-menuitem ytpa-menuitem--warning';
@@ -408,7 +439,7 @@ But if this happens frequently, here are some possible causes:
     toolbar.appendChild(resetBtn);
 
     const header2 = document.createElement('div');
-    header2.className = 'ytp-menuitem ytpa-menuitem--header';
+    header2.className = 'ytp-menuitem ytpa-menuitem--header ytpa-menuitem--header-2';
     menu.appendChild(header2);
 
     const header2Label = document.createElement('div');
@@ -478,16 +509,33 @@ But if this happens frequently, here are some possible causes:
 
       if (setting.questionMark) {
         const questionMark = document.createElement('a');
-        questionMark.title = setting.questionMark.title;
+        questionMark.dataset.title = setting.questionMark.title;
         questionMark.style.padding = '0 5px';
         questionMark.textContent = '?';
         if (setting.questionMark.href) {
           questionMark.href = setting.questionMark.href;
           questionMark.target = '_blank';
           questionMark.rel = 'noopener';
+          questionMark.title = 'Click for more information';
         } else {
           questionMark.href = '#';
-          questionMark.addEventListener('click', () => false);
+          questionMark.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            questionMark.classList.toggle('is-active');
+          });
+          questionMark.addEventListener('mouseenter', () => {
+            questionMark.classList.add('is-active');
+          });
+          questionMark.addEventListener('focus', () => {
+            questionMark.classList.add('is-active');
+          });
+          questionMark.addEventListener('mouseleave', () => {
+            questionMark.classList.remove('is-active');
+          });
+          questionMark.addEventListener('blur', () => {
+            questionMark.classList.remove('is-active');
+          });
         }
         labelElems.push(questionMark);
       }
@@ -506,6 +554,7 @@ But if this happens frequently, here are some possible causes:
           setting.advanced ? 'ytpa-section--advanced' : ''
         } ${setting.hdr ? 'ytpa-section--hdr' : ''}`;
         section.dataset.name = setting.name;
+        section.tabIndex = 0;
         menu.appendChild(section);
 
         const cell1 = document.createElement('div');
@@ -542,7 +591,7 @@ But if this happens frequently, here are some possible causes:
           checkbox.title = 'This setting is unavailable';
         } else {
           checkbox.title = 'Right click to reset';
-          checkbox.tabindex = '0';
+          checkbox.tabIndex = '0';
         }
         sectionContent.appendChild(checkbox);
 
@@ -579,7 +628,6 @@ But if this happens frequently, here are some possible causes:
         list.className = classes;
         list.ariaHasPopup = 'false';
         list.role = 'menuitemrange';
-        list.tabIndex = 0;
         wrapper.appendChild(list);
 
         const label = document.createElement('div');
@@ -651,11 +699,24 @@ But if this happens frequently, here are some possible causes:
             option.value = value.toString();
             option.label = label || '';
             option.textContent = option.label;
+            option.tabIndex = 0
             datalist.appendChild(option);
           }
         }
       }
     }
+
+    const focusTrapAfter = document.createElement('div');
+    focusTrapAfter.classList.add('ytpa-panel-menu-focustrap-after');
+    focusTrapAfter.tabIndex = 0;
+    focusTrapAfter.addEventListener('focus', (e) => {
+      if (menu.contains(e.relatedTarget)) {
+        getFirstFocusableElement().focus();
+      } else {
+        getLastFocusableElement().focus();
+      }
+    });
+    menu.appendChild(focusTrapAfter);
 
     return elem;
   }
@@ -758,7 +819,9 @@ But if this happens frequently, here are some possible causes:
     }
 
     for (const section of this.menuElem.querySelectorAll('.ytpa-section')) {
-      on(section, 'click', async () => {
+      on(section, 'click keydown', async (e) => {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+
         const name = section.getAttribute('data-name');
         const value = !this[name];
         this.set(name, value);
@@ -811,6 +874,9 @@ But if this happens frequently, here are some possible causes:
     on(this.menuElem, 'contextmenu', (e) => {
       e.preventDefault();
     });
+    on(this.menuElem, 'wheel', (e) => {
+        e.stopPropagation();
+    }, { capture: true });
 
     this.menuElemParent.prepend(this.menuElem);
 
@@ -839,13 +905,16 @@ But if this happens frequently, here are some possible causes:
           sel.addRange(range);
         });
         on(keyElem, 'keydown keyup keypress', (e) => {
+          if (e.key === 'Tab') return;
+
           e.stopPropagation();
           e.preventDefault();
+          if (e.type === 'keypress' || e.type === 'keyup') return;
+
+          const key = ['Backspace', 'Delete', 'Escape'].some(key => e.key === key) ? ' ' : e.key.length === 1 ? e.key?.toUpperCase() : '';
+          if (key.length === 0 || keyElem.textContent === key) return;
+
           keyElem.blur();
-
-          const key = e.key.length === 1 ? e.key?.toUpperCase() : ' ';
-          if (keyElem.textContent === key) return;
-
           keyElem.textContent = key;
           this.setKey(setting.name, key);
         }, { capture: true });
@@ -886,12 +955,25 @@ But if this happens frequently, here are some possible causes:
 
         on(
           inputElem,
-          'change mousemove dblclick contextmenu touchmove',
+          'change mousemove dblclick contextmenu touchmove keydown',
           async (e) => {
             if (e.type === 'mousemove' && e.buttons === 0) return;
 
             let value = parseFloat(inputElem.value);
-            if (e.type === 'dblclick' || e.type === 'contextmenu') {
+            if (e.type === 'keydown' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Delete')) {
+              e.stopPropagation();
+              e.preventDefault();
+              let step = parseFloat(inputElem.step) || 1;
+              if (e.shiftKey) step = step * 10;
+              if (e.key === 'ArrowLeft') {
+                value -= step;
+              } else if (e.key === 'ArrowRight') {
+                value += step;
+              }
+              inputElem.value = Math.round(parseFloat(value) * 1000) / 1000; // Fix js rounding errors (112.1 + 0.1 = 112.1999999)
+              value = parseFloat(inputElem.value); // Clamp to min/max
+            }
+            if (e.type === 'dblclick' || e.type === 'contextmenu' || e.key === 'Delete') {
               value = SettingsConfig.find(
                 (s) => s.name === setting.name
               ).default;
@@ -899,7 +981,7 @@ But if this happens frequently, here are some possible causes:
                 value = setting.valuePoints.indexOf(value);
               }
             } else if (
-              inputElem.value === inputElem.getAttribute('data-previous-value')
+              value === inputElem.getAttribute('data-previous-value')
             ) {
               return;
             }
@@ -1082,7 +1164,7 @@ But if this happens frequently, here are some possible causes:
 
             this.ambientlight.sizesChanged = true;
             await this.ambientlight.optionalFrame(true);
-          }
+          }, { capture: true }
         );
       } else if (setting.type === 'checkbox') {
         on(settingElem, 'dblclick contextmenu click', async (e) => {
@@ -1570,12 +1652,31 @@ But if this happens frequently, here are some possible causes:
       );
     }
 
-    on(document.body, 'click', this.onCloseMenu, { capture: true });
+    on(document, 'click', this.onCloseMenu, { capture: true });
+    on(window, 'keydown', this.onMenuEscape, { capture: true });
+    on(window, 'focusin', this.onUnfocusMenu, { capture: true });
 
     setTimeout(() => {
       this.scrollToWarning();
+      this.menuElem.focus();
     }, 100);
   };
+  
+  onMenuEscape = (e) => {
+    if (e.key !== 'Escape') return;
+
+    e.stopPropagation();
+    e.preventDefault();
+
+    this.menuBtn.focus();
+    this.onCloseMenu();
+  }
+
+  onUnfocusMenu = async (e) => {
+    // Let any click events fire first
+    await new Promise((r) => setTimeout(r, 500));
+    this.onCloseMenu({ target: e.target });
+  }
 
   onCloseMenu = (e) => {
     const isOpen =
@@ -1583,9 +1684,13 @@ But if this happens frequently, here are some possible causes:
       this.menuElem.classList.contains('fade-out');
     if (!isOpen) return;
 
-    if (this.menuElem === e.target || this.menuElem.contains(e.target)) return;
+    if (e && (this.menuElem === e.target || this.menuElem.contains(e.target))) return;
 
-    e.stopPropagation();
+    // Prevent play/pause on click on video element
+    if (e && ['html5-video-player', 'html5-video-container', 'html5-main-video', 'ytp-player-content']
+          .some(className => e.target.classList?.contains?.(className))) {
+      e.stopPropagation?.();
+    }
 
     this.menuOnCloseScrollBottom = !this.menuElem.scrollTop
       ? -1
@@ -1610,7 +1715,9 @@ But if this happens frequently, here are some possible causes:
       );
     }
 
-    off(document.body, 'click', this.onCloseMenu);
+    off(document, 'click', this.onCloseMenu);
+    off(window, 'keydown', this.onMenuEscape);
+    off(window, 'focusin', this.onUnfocusMenu);
 
     this.hideUpdatesBadge();
   };

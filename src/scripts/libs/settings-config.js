@@ -110,7 +110,6 @@ const SettingsConfig = [
     ],
     manualinput: false,
     advanced: true,
-    experimental: true,
   },
   {
     name: 'energySaver',
@@ -165,7 +164,6 @@ const SettingsConfig = [
     ],
     manualinput: false,
     advanced: true,
-    new: true,
   },
   {
     type: 'section',
@@ -306,7 +304,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoScale.THEATER',
@@ -316,7 +313,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoScale.FULLSCREEN',
@@ -326,7 +322,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoShadowSize',
@@ -492,7 +487,6 @@ Click on the questionmark for more and updated information about these artifacts
     max: 50,
     step: 1,
     advanced: true,
-    new: true,
   },
   {
     name: 'horizontalBarsClipPercentage',
@@ -501,7 +495,7 @@ Click on the questionmark for more and updated information about these artifacts
     default: 0,
     min: 0,
     max: 40,
-    step: 0.1,
+    step: 0.01,
     snapPoints: [
       { value: 8.7, label: 8 },
       { value: 12.3, label: 12, flip: true },
@@ -516,7 +510,7 @@ Click on the questionmark for more and updated information about these artifacts
     default: 0,
     min: 0,
     max: 40,
-    step: 0.1,
+    step: 0.01,
     advanced: true,
   },
   {
@@ -832,6 +826,7 @@ Click on the questionmark for more and updated information about these artifacts
     type: 'checkbox',
     default: true,
     advanced: true,
+    new: true,
   },
   {
     type: 'section',
@@ -868,6 +863,7 @@ Click on the questionmark for more and updated information about these artifacts
       { value: 0, label: 'Default' },
       { value: 1, label: 'Dark' },
     ],
+    new: true,
   },
   {
     name: 'enabled',

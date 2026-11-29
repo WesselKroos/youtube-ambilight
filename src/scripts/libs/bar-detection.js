@@ -1,12 +1,13 @@
 import {
   appendErrorStack,
+  canvasWebGLCrashTips,
   requestIdleCallback,
   SafeOffscreenCanvas,
   wrapErrorHandler,
 } from './generic';
 import SentryReporter from './errors/sentry-reporter';
-import { workerFromCode } from './worker';
 import { getBrowser } from './utils';
+import { workerFromCode } from './worker';
 
 const isFirefox = getBrowser() === 'Firefox';
 
@@ -1170,15 +1171,11 @@ const getImageDataFromImage = (() => {
       }, firstTimeout);
     });
   }
-  
-  // const array = new Uint8Array(W * H * 4);
-  // const imageData = new ImageData(W, H);
 
   async function getVideoFrameBufferPixels(image) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.drawArrays(gl.TRIANGLES, 0, 3); // Queue the command to draw the image onto the canvas
 
-    // gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
     gl.bufferData(gl.PIXEL_PACK_BUFFER, W * H * 4, gl.STREAM_READ); // Signal webgl that the previous buffer can be discarded
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, 0); // Queue the command to copy pixeldata into the PIXEL_PACK_BUFFER pbo
     const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); // Create a fence that will signal once the gpu has executed all previous commands
@@ -1189,18 +1186,6 @@ const getImageDataFromImage = (() => {
 
     const imageData = new ImageData(W, H); // Create new imagedata objects to prevent Firefox from throwing exception. Investigate todo: Could cause a lot of garbage collections that have a negative impact?
     gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, imageData.data);
-
-    // gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, array); // Copy the pixeldata from the PIXEL_PACK_BUFFER on the GPU VRAM into the Uint8Array on the CPU RAM
-    // gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); // ontkoppel de PIXEL_PACK_BUFFER pbo
-    // const imageData = new ImageData(
-    //   new Uint8ClampedArray(
-    //       array.buffer,
-    //       array.byteOffset,
-    //       array.byteLength
-    //   ),
-    //   W,
-    //   H
-    // );
 
     return imageData;
   }
@@ -1604,42 +1589,9 @@ export default class BarDetection {
         !buffer.getContext
       ) {
         const imageData = await getImageDataFromImage(buffer);
-        // const clamped = new Uint8ClampedArray(array.buffer, array.byteOffset, array.byteLength);
-        // const imageData = new ImageData(clamped, 512, 512);
-        // const bitmap = await createImageBitmap(imageData, { premultiplyAlpha: 'none' });
         canvasInfo = {
           imageData,
-          // canvas,
         };
-        // if (!this.canvas) {
-        //   this.canvas = new SafeOffscreenCanvas(
-        //     512,
-        //     512
-        //     // Math.min(buffer.videoWidth || buffer.width || 512, 512),
-        //     // Math.min(buffer.videoHeight || buffer.height || 512, 512)
-        //   );
-        //   // Smallest size to prevent many garbage collections caused by transferToImageBitmap
-        //   this.ctx = undefined;
-        // }
-
-        // if (
-        //   !this.ctx ||
-        //   (this.ctx?.isContextLost && this.ctx.isContextLost())
-        // ) {
-        //   this.ctx = this.canvas.getContext('2d');
-        //   this.ctx.imageSmoothingEnabled = true;
-        // }
-
-        // this.ctx.drawImage(buffer, 0, 0, this.canvas.width, this.canvas.height);
-        // canvasInfo =
-        //   this.worker.isFallbackWorker || !this.canvas.transferToImageBitmap
-        //     ? {
-        //         canvas: this.canvas,
-        //         ctx: this.ctx,
-        //       }
-        //     : {
-        //         bitmap: this.canvas.transferToImageBitmap(),
-        //       };
       } else {
         bufferCtx = buffer.getContext('2d');
         if (bufferCtx instanceof Promise) bufferCtx = await bufferCtx;
@@ -1915,7 +1867,7 @@ export default class BarDetection {
         };
       }
 
-      setWarning(`Failed to detect black/colored bars. \n\n${ex.name}: ${ex.message}`, false, true, 'bar-detection');
+      setWarning(`Failed to detect black/colored bars.${canvasWebGLCrashTips} \n\n${ex.name}: ${ex.message}`, false, true, 'bar-detection');
 
       if (this.runId === runId) {
         if (canvasInfo?.bitmap) {
