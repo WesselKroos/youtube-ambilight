@@ -10,12 +10,8 @@ import SentryReporter, {
   setCrashOptions,
   setVersion,
 } from './libs/errors/sentry-reporter';
-import { injectedScript } from './libs/messaging/injected';
 import { initContentMain } from './content-main';
 
-if (typeof window !== 'undefined') {
-  window._ytalBundled = true;
-}
 
 setErrorHandler((ex) => SentryReporter.captureException(ex));
 
@@ -85,6 +81,57 @@ const waitForHeadElement = async () => {
       );
       observer.observe(document.documentElement, { childList: true });
     } catch (ex) {
+      appendErrorStack(stack, ex);
+      reject(ex);
+    }
+  });
+};
+
+const getNonce = () => {
+  const script = document.querySelector('script[nonce]');
+  return script?.nonce || script?.getAttribute('nonce') || null;
+};
+
+// The nonce cannot be read reliably at `document_start`: the HTML parser has
+// not necessarily reached a script tag yet, so `querySelector('script[nonce]')`
+// returns null. Wait for a nonce to appear, or for the document to finish
+// parsing, right before injecting `injected.js`.
+const waitForNonce = async () => {
+  const nonce = getNonce();
+  if (nonce) return nonce;
+  if (document.readyState !== 'loading') return null;
+
+  const stack = new Error().stack;
+  return await new Promise((resolve, reject) => {
+    let observer;
+    const cleanup = () => {
+      observer?.disconnect();
+      document.removeEventListener('DOMContentLoaded', onDomContentLoaded);
+    };
+    const onDomContentLoaded = () => {
+      cleanup();
+      resolve(getNonce());
+    };
+
+    try {
+      observer = new MutationObserver(
+        wrapErrorHandler(
+          function onNonceMutation() {
+            const nonce = getNonce();
+            if (!nonce) return;
+
+            cleanup();
+            resolve(nonce);
+          }.bind(this),
+          true
+        )
+      );
+      observer.observe(document, { childList: true, subtree: true });
+      document.addEventListener('DOMContentLoaded', onDomContentLoaded, {
+        once: true,
+      });
+    } catch (ex) {
+      cleanup();
       appendErrorStack(stack, ex);
       reject(ex);
     }
@@ -216,45 +263,55 @@ wrapErrorHandler(async function loadContentScript() {
   }
   if (!loaded) return;
 
-  loaded = await new Promise((resolve) => {
+  const injectInjectedScript = async () => {
     let url;
     try {
       url = chrome.runtime.getURL('scripts/injected.js');
     } catch {
       setResourceWarning();
-      resolve(false);
-      return;
+      return false;
     }
 
-    const script = document.createElement('script');
-    const existingNonce = document.querySelector("script[nonce]")?.nonce;
-    if (existingNonce) {
-      script.nonce = existingNonce;
+    let nonce = null;
+    try {
+      nonce = await waitForNonce();
+    } catch (ex) {
+      SentryReporter.captureException(ex);
     }
-    script.src = url;
-    script.async = true;
-    script.setAttribute('data-crash-options', JSON.stringify(crashOptions));
-    script.setAttribute('data-version', version);
-    script.addEventListener(
-      'error',
-      async function injectScriptOnError(event) {
-        await captureResourceLoadingException(script.src, event);
-        resolve(false);
-      }.bind(this)
-    );
-    script.addEventListener(
-      'load',
-      function injectStyleOnLoad() {
-        resolve(true);
-      }.bind(this)
-    );
-    document.head.appendChild(script);
-  });
+
+    return await new Promise((resolve) => {
+      const script = document.createElement('script');
+      if (nonce) {
+        script.nonce = nonce;
+      }
+      script.src = url;
+      script.async = true;
+      script.setAttribute('data-crash-options', JSON.stringify(crashOptions));
+      script.setAttribute('data-version', version);
+      script.addEventListener(
+        'error',
+        async function injectScriptOnError(event) {
+          await captureResourceLoadingException(script.src, event);
+          resolve(false);
+        }
+      );
+      script.addEventListener(
+        'load',
+        function injectStyleOnLoad() {
+          resolve(true);
+        }
+      );
+      document.head.appendChild(script);
+    });
+  };
+
+  loaded = await injectInjectedScript();
   if (!chrome?.runtime?.id) {
     setResourceWarning();
     return;
   }
   if (!loaded) return;
 
-  initContentMain();
+  
+await initContentMain();
 })();

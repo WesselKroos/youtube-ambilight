@@ -65,7 +65,6 @@ const scripts = [
   'background',
   'options',
   'content',
-  'content-main',
   'injected',
   'live-chat',
 ];

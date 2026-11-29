@@ -26,31 +26,32 @@ import { contentScript } from './libs/messaging/content';
 import { getVersion } from './libs/utils';
 import { defaultCrashOptions, storage } from './libs/storage';
 
-setErrorHandler((ex) => SentryReporter.captureException(ex));
-
-wrapErrorHandler(async function initVersionAndCrashOptions() {
-  const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
-  setVersion(version);
-  // const options = JSON.parse(document.currentScript?.getAttribute('data-crash-options'))
-  const crashOptions =
-    (await storage.get('crashOptions')) || defaultCrashOptions;
-  setCrashOptions(crashOptions);
-  contentScript.addMessageListener('crashOptions', (newCrashOptions) => {
-    setCrashOptions(newCrashOptions);
-  });
-
-  storage.addListener(function storageListener(changes) {
-    if (!changes.crashOptions?.newValue) return;
-
-    const crashOptions = changes.crashOptions.newValue;
+// NOTE: This module must not auto-execute on import. `content.js` imports it
+// statically, and module evaluation happens before `content.js` has injected
+// `injected.js` into the page. All initialization happens in `initContentMain`,
+// which `content.js` calls explicitly once the injection has completed.
+const initVersionAndCrashOptions = wrapErrorHandler(
+  async function initVersionAndCrashOptions() {
+    const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
+    setVersion(version);
+    // const options = JSON.parse(document.currentScript?.getAttribute('data-crash-options'))
+    const crashOptions =
+      (await storage.get('crashOptions')) || defaultCrashOptions;
     setCrashOptions(crashOptions);
-  });
-})();
+    contentScript.addMessageListener('crashOptions', (newCrashOptions) => {
+      setCrashOptions(newCrashOptions);
+    });
+
+    storage.addListener(function storageListener(changes) {
+      if (!changes.crashOptions?.newValue) return;
+
+      const crashOptions = changes.crashOptions.newValue;
+      setCrashOptions(crashOptions);
+    });
+  }
+);
 
 let errorEvents;
-wrapErrorHandler(function initErrorEvents() {
-  errorEvents = new ErrorEvents();
-})();
 
 const logErrorEventWithPageTrees = (message, details = {}) => {
   if (!isWatchPageUrl()) return;
@@ -459,18 +460,23 @@ const onLoad = wrapErrorHandler(async function onLoadCallback() {
   await loadAmbientlight();
 });
 
-export const initContentMain = () => {
+let initialized = false;
+export const initContentMain = async () => {
+  if (initialized) return;
+  initialized = true;
+
   try {
+    setErrorHandler((ex) => SentryReporter.captureException(ex));
+    errorEvents = new ErrorEvents();
+
+    await initVersionAndCrashOptions();
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', onLoad, { once: true });
     } else {
-      onLoad();
+      await onLoad();
     }
   } catch (ex) {
     SentryReporter.captureException(ex);
   }
 };
-
-if (typeof window !== 'undefined' && !window._ytalBundled) {
-  initContentMain();
-}
