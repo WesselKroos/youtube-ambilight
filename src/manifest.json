@@ -13,7 +13,7 @@
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
-      "strict_min_version": "121.0",
+      "strict_min_version": "128.0",
       "id": "{60493d8c-aec8-448e-a247-5d2cfa047d69}"
     }
   },
@@ -40,18 +40,38 @@
         "https://www.youtube.com/live_chat*",
         "https://www.youtube.com/embed/*"
       ],
+      "css": ["styles/content.css"],
       "js": [
-        "scripts/content.js"
+        "scripts/content.js", "scripts/content-main.js"
       ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "exclude_matches": [
+        "https://www.youtube.com/live_chat*",
+        "https://www.youtube.com/embed/*"
+      ],
+      "js": ["scripts/injected.js"],
+      "world": "MAIN",
       "run_at": "document_start"
     },
     {
       "matches": [
         "https://www.youtube.com/embed/*"
       ],
+      "css": ["styles/content.css"],
       "js": [
-        "scripts/content.js"
+        "scripts/content.js", 
+        "scripts/content-main.js"
       ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/embed/*"],
+      "js": ["scripts/injected.js"],
+      "world": "MAIN",
       "all_frames": true,
       "run_at": "document_start"
     },
@@ -75,13 +95,9 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "styles/content.css",
-        "scripts/content-main.js",
-        "scripts/injected.js",
         "images/noise-1.png",
         "images/noise-2.png",
         "images/noise-3.png",
-        "images/donate.svg"
       ],
       "matches": [
         "https://www.youtube.com/*"

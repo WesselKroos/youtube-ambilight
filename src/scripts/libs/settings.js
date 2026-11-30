@@ -18,6 +18,7 @@ import SettingsConfig, {
 import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
+import { createDonateSvg } from './images/donate.svg';
 
 export const FRAMESYNC_DECODEDFRAMES = 0;
 export const FRAMESYNC_DISPLAYFRAMES = 1;
@@ -26,10 +27,8 @@ export const FRAMESYNC_VIDEOFRAMES = 2;
 export const DEBANDING_BLEND_MODE_LCD = 0;
 export const DEBANDING_BLEND_MODE_OLED = 1;
 
-const feedbackFormLink = getFeedbackFormLink(); // document.currentScript?.getAttribute('data-feedback-form-link')
-//  || 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
-const baseUrl = chrome.runtime.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
-const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
+const feedbackFormLink = getFeedbackFormLink(); // 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
+const version = getVersion();
 
 const getSettingQuerySelector = (name) =>
   `#setting-${name.replace(/\./g, '\\.')}`;
@@ -464,17 +463,14 @@ But if this happens frequently, here are some possible causes:
 
     const donateLink = document.createElement('a');
     donateLink.className = 'ytpa-donate-link';
+    donateLink.title = 'Support me via a donation';
     donateLink.href = 'https://ko-fi.com/G2G59EK8L';
     donateLink.target = '_blank';
     donateLink.rel = 'noopener';
     header2Content.appendChild(donateLink);
 
-    const donateLinkImage = document.createElement('img');
-    donateLinkImage.className = 'ytpa-donate-link__image';
-    donateLinkImage.alt = 'Support me via a donation';
-    donateLinkImage.title = 'Support me via a donation';
-    donateLinkImage.src = `${baseUrl}images/donate.svg`;
-    donateLinkImage.height = '23';
+    const donateLinkImage = createDonateSvg(23);
+    donateLinkImage.classList.add('ytpa-donate-link__image');
     donateLink.appendChild(donateLinkImage);
 
     let sectionContent;

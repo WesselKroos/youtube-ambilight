@@ -1,3 +1,7 @@
+:root {
+  --ytal-content-loaded: 1;
+}
+
 @mixin input-range-track {
   &::-webkit-slider-runnable-track {@content}
   &::-moz-range-track {@content}

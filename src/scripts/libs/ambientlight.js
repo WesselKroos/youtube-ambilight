@@ -46,7 +46,7 @@ import { getBrowser } from './utils';
 import { injectedScript } from './messaging/injected';
 import { getNodeTreeString, getPageElems } from './errors/dom';
 
-const baseUrl = chrome.runtime.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
+const baseUrl = chrome.runtime.getURL('') || '';
 
 export default class Ambientlight {
   innerStrength = 2;

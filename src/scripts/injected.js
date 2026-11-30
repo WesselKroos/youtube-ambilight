@@ -20,6 +20,15 @@ setErrorHandler((ex) => {
   }
 });
 
+const markInjected = () => {
+  document.documentElement?.setAttribute('data-ytal-injected-loaded', 'true');
+};
+if (document.documentElement) {
+  markInjected();
+} else {
+  document.addEventListener('DOMContentLoaded', markInjected, { once: true });
+}
+
 const getElem = (() => {
   const elems = {};
   return (name) => {

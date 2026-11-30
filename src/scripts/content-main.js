@@ -26,12 +26,13 @@ import { contentScript } from './libs/messaging/content';
 import { getVersion } from './libs/utils';
 import { defaultCrashOptions, storage } from './libs/storage';
 
+globalThis.ytalContentMainLoaded = true;
+
 setErrorHandler((ex) => SentryReporter.captureException(ex));
 
 wrapErrorHandler(async function initVersionAndCrashOptions() {
-  const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
+  const version = getVersion();
   setVersion(version);
-  // const options = JSON.parse(document.currentScript?.getAttribute('data-crash-options'))
   const crashOptions =
     (await storage.get('crashOptions')) || defaultCrashOptions;
   setCrashOptions(crashOptions);

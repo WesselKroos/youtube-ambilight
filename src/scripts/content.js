@@ -30,7 +30,7 @@ const setResourceWarning = (url) => {
 This can happen after you have updated the extension. 
 
 Or if this happens often, view the error in your browser's DevTools javascript console panel. 
-Tip: Look for errors about this url: ${url}`
+Tip: Look for errors about these urls: ${url}`
       : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
 Reload the webpage to reload the extension.`
   );
@@ -61,75 +61,34 @@ const waitForHtmlElement = async () => {
   });
 };
 
-const waitForHeadElement = async () => {
-  if (document.head) return;
+const isContentCssLoaded = () =>
+  getComputedStyle(document.documentElement)
+    .getPropertyValue('--ytal-content-loaded')
+    .trim() === '1';
 
-  const stackHolder = new Error();
-  await new Promise((resolve, reject) => {
-    try {
-      const observer = new MutationObserver(
-        wrapErrorHandler(
-          function onHeadElementMutation() {
-            if (!document.head) return;
+const isInjectedJsLoaded = () =>
+  document.documentElement?.getAttribute('data-ytal-injected-loaded') === 'true';
+const isContentMainJsLoaded = () => globalThis.ytalContentMainLoaded;
 
-            observer.disconnect();
-            resolve();
-          }.bind(this),
-          true
-        )
-      );
-      observer.observe(document.documentElement, { childList: true });
-    } catch (ex) {
-      appendErrorStack(stackHolder.stack, ex);
-      reject(ex);
-    }
-  });
-};
-
-const captureResourceLoadingException = async (url, event) => {
-  if (!chrome?.runtime?.id) {
-    setResourceWarning();
-    return;
+const checkResourcesLoaded = async () => {
+  if (document.readyState === 'loading') {
+    await new Promise((resolve) =>
+      document.addEventListener('DOMContentLoaded', resolve, { once: true })
+    );
   }
+  await new Promise((resolve) => setTimeout(resolve, 1));
 
-  let error;
-  try {
-    const stackHolder = new Error();
-    await new Promise((resolve, reject) => {
-      try {
-        const req = new XMLHttpRequest();
-        req.onreadystatechange = () => {
-          try {
-            if (req.readyState == XMLHttpRequest.DONE) {
-              if (req.status !== 200) {
-                error = new Error(
-                  `Cannot load ${url} (Status: ${req.statusText} ${req.status})`
-                );
-                appendErrorStack(stackHolder.stack, error);
-              }
-              resolve();
-            }
-          } catch (ex) {
-            reject(ex);
-          }
-        };
-        req.open('GET', url, true);
-        req.send();
-      } catch (ex) {
-        appendErrorStack(stackHolder.stack, ex);
-        reject(ex);
-      }
-    });
-  } catch (ex) {
-    error = ex;
-  } finally {
-    if (error) {
-      error.details = event;
-      console.error(error);
-    }
+  const missing = [
+    !isContentCssLoaded() && 'styles/content.css',
+    !isContentMainJsLoaded() && 'scripts/content-main.js',
+    !isInjectedJsLoaded() && 'scripts/injected.js',
+  ].filter(Boolean);
+  if (!missing.length) return;
 
-    setResourceWarning(url);
-  }
+  setResourceWarning(missing.join(', '));
+  SentryReporter.captureException(
+    new Error(`Resources did not load: ${missing.join(', ')}`)
+  );
 };
 
 wrapErrorHandler(async function loadContentScript() {
@@ -152,112 +111,11 @@ wrapErrorHandler(async function loadContentScript() {
   });
 
   await waitForHtmlElement();
-  await waitForHeadElement();
-
-  // const addWebGLLint = () => {
-  //   const s = document.createElement('script')
-  //   s.src = 'https://greggman.github.io/webgl-lint/webgl-lint.js'
-  //   s.setAttribute('data-gman-debug-helper', JSON.stringify({
-  //     throwOnError: false
-  //   }))
-  //   s.onerror = function injectScriptOnError(ex) {
-  //     console.error(ex)
-  //   }.bind(this)
-  //   if(document.body) document.body.appendChild(s)
-  // }
-  // addWebGLLint()
 
   if (!chrome?.runtime?.id) {
     setResourceWarning();
     return;
   }
 
-  let loaded = await new Promise((resolve) => {
-    let url;
-    try {
-      url = chrome.runtime.getURL('styles/content.css');
-    } catch {
-      setResourceWarning();
-      resolve(false);
-      return;
-    }
-
-    if (document.head?.querySelector(`link[href="${url}"]`)) {
-      resolve(true);
-      return;
-    }
-
-    const style = document.createElement('link');
-    style.href = url;
-    style.rel = 'stylesheet';
-    style.addEventListener(
-      'error',
-      async function injectStyleOnError(event) {
-        await captureResourceLoadingException(style.href, event);
-        resolve(false);
-      }.bind(this)
-    );
-    style.addEventListener(
-      'load',
-      function injectStyleOnLoad() {
-        resolve(true);
-      }.bind(this)
-    );
-    document.head.appendChild(style);
-  });
-  if (!chrome?.runtime?.id) {
-    setResourceWarning();
-    return;
-  }
-  if (!loaded) return;
-
-  loaded = await new Promise((resolve) => {
-    let url;
-    try {
-      url = chrome.runtime.getURL('scripts/injected.js');
-    } catch {
-      setResourceWarning();
-      resolve(false);
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = url;
-    script.async = true;
-    script.setAttribute('data-crash-options', JSON.stringify(crashOptions));
-    script.setAttribute('data-version', version);
-    script.addEventListener(
-      'error',
-      async function injectScriptOnError(event) {
-        await captureResourceLoadingException(script.src, event);
-        resolve(false);
-      }.bind(this)
-    );
-    script.addEventListener(
-      'load',
-      function injectStyleOnLoad() {
-        resolve(true);
-      }.bind(this)
-    );
-    document.head.appendChild(script);
-  });
-  if (!chrome?.runtime?.id) {
-    setResourceWarning();
-    return;
-  }
-  if (!loaded) return;
-
-  let scriptUrl;
-  try {
-    scriptUrl = chrome.runtime.getURL('scripts/content-main.js');
-  } catch {
-    setResourceWarning();
-    return;
-  }
-
-  try {
-    await import(scriptUrl);
-  } catch (error) {
-    await captureResourceLoadingException(scriptUrl, error);
-  }
+  await checkResourcesLoaded();
 })();
