@@ -69,5 +69,5 @@ Feel free to
     3. Click `Load unpacked` and select the `/dist` folder.
     4. `Ambient light for YouTube™` has been added to the list of extensions.
 5. After you've modified a file in the `/src` folder follow these steps:
-    1. In the terminal/commandline enter `npm run build`
+    1. In the terminal/commandline enter `npm run build:chromium` or `npm run build:firefox`
     2. In Chrome go to the url [chrome://extensions/](chrome://extensions/) and click the refresh/update button in the card of the extension.
