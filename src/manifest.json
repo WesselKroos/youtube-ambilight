@@ -40,40 +40,51 @@
         "https://www.youtube.com/live_chat*",
         "https://www.youtube.com/embed/*"
       ],
-      "css": ["styles/content.css"],
+      "css": [
+        "styles/content.css"
+      ],
       "js": [
-        "scripts/content.js", "scripts/content-main.js"
+        "scripts/content.js"
       ],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://www.youtube.com/*"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
       "exclude_matches": [
         "https://www.youtube.com/live_chat*",
         "https://www.youtube.com/embed/*"
       ],
-      "js": ["scripts/injected.js"],
-      "world": "MAIN",
-      "run_at": "document_start"
+      "js": [
+        "scripts/injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     },
     {
       "matches": [
         "https://www.youtube.com/embed/*"
       ],
-      "css": ["styles/content.css"],
-      "js": [
-        "scripts/content.js", 
-        "scripts/content-main.js"
+      "css": [
+        "styles/content.css"
       ],
-      "all_frames": true,
-      "run_at": "document_start"
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
     },
     {
-      "matches": ["https://www.youtube.com/embed/*"],
-      "js": ["scripts/injected.js"],
-      "world": "MAIN",
+      "matches": [
+        "https://www.youtube.com/embed/*"
+      ],
+      "js": [
+        "scripts/injected.js"
+      ],
+      "run_at": "document_start",
       "all_frames": true,
-      "run_at": "document_start"
+      "world": "MAIN"
     },
     {
       "matches": [
