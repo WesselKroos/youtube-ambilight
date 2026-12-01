@@ -1,5 +1,6 @@
 import { on } from '../generic';
-import SentryReporter, { crashOptions } from './sentry-reporter';
+import { catchError } from './generic';
+import { crashOptions } from './sentry-reporter';
 import { AmbientlightError } from './ambient-light-error';
 
 export class ErrorEvents {
@@ -58,7 +59,7 @@ export class ErrorEvents {
     };
     this.list = [];
 
-    SentryReporter.captureException(
+    catchError(
       new AmbientlightError(
         message ?? 'Closed or hid the page with pending errors',
         details

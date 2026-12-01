@@ -1,13 +1,12 @@
+import { catchError, wrapErrorHandler } from './errors/generic';
 import {
   getCookie,
   isEmbedPageUrl,
   isWatchPageUrl,
   on,
   requestIdleCallback,
-  wrapErrorHandler,
 } from './generic';
 import { injectedScript } from './messaging/injected';
-import SentryReporter from './errors/sentry-reporter';
 import { storage } from './storage';
 
 const THEME_LIGHT = -1;
@@ -79,7 +78,7 @@ export default class Theming {
         }, true)
       );
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      catchError(ex);
     }
 
     let themeCorrections = 0;

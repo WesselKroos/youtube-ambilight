@@ -1,4 +1,5 @@
 import { AmbientlightError } from './errors/ambient-light-error';
+import { wrapErrorHandler } from './errors/generic';
 import {
   canvasWebGLCrashTips,
   ctxOptions,
@@ -6,7 +7,6 @@ import {
   readyStateToString,
   requestIdleCallback,
   webGLErrorToString,
-  wrapErrorHandler,
 } from './generic';
 
 // export class WebGLCanvas {

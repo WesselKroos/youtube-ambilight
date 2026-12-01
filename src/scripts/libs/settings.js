@@ -8,9 +8,7 @@ import {
   VIEW_SMALL,
   VIEW_THEATER,
   VIEW_FULLSCREEN,
-  setDisplayErrorHandler,
 } from './generic';
-import SentryReporter from './errors/sentry-reporter';
 import SettingsConfig, {
   prepareSettingsConfigOnce,
   WebGLOnlySettings,
@@ -19,6 +17,7 @@ import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
 import { createDonateSvg } from './images/donate.svg';
+import { catchError, setDisplayErrorHandler } from './errors/generic';
 
 export const FRAMESYNC_DECODEDFRAMES = 0;
 export const FRAMESYNC_DISPLAYFRAMES = 1;
@@ -1474,7 +1473,7 @@ But if this happens frequently, here are some possible causes:
         controlsHTML: document.querySelector(settingsMenuBtnParentSelector)
           ?.innerHTML,
       };
-      SentryReporter.captureException(error);
+      catchError(error);
     }
 
     const svgElem = document.createElementNS(xmlns, 'svg');
@@ -2128,7 +2127,7 @@ But if this happens frequently, here are some possible causes:
       }
 
       if (ex.message !== 'An unexpected error occurred')
-        SentryReporter.captureException(ex);
+        catchError(ex);
 
       this.logStorageWarningOnce(
         `Failed to save settings ${JSON.stringify(
@@ -2233,7 +2232,7 @@ But if this happens frequently, here are some possible causes:
         "Ambient light has been updated with new settings\nClick to see what's new";
       this.showingUpdatesMessage = true;
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      catchError(ex);
     }
   };
 

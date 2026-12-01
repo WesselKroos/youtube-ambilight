@@ -1,3 +1,5 @@
+import { appendErrorStack, catchError, wrapErrorHandler } from "./errors/generic";
+
 export const uuidv4 = () => {
   return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
     (
@@ -36,67 +38,6 @@ export const waitForDomElement = (check, container, timeout) =>
       return observer;
     }
   });
-
-let errorHandler = (ex) => {
-  console.error(ex);
-};
-export const setErrorHandler = (handler) => {
-  errorHandler = handler;
-};
-
-let displayErrorHandler;
-export const setDisplayErrorHandler = (handler) => {
-  displayErrorHandler = handler;
-};
-
-const wrapErrorHandlerHandleError = (stack, ex, reportOnce, reported) => {
-  if (reportOnce) {
-    if (reported.includes(ex.message)) return;
-    reported.push(ex.message);
-  }
-  appendErrorStack(stack, ex);
-  if (errorHandler) errorHandler(ex);
-  if (displayErrorHandler) displayErrorHandler(ex);
-};
-
-const withErrorHandler = (callback, reportOnce, stackHolder, reported) => {
-  const callbackName = callback.name || 'anonymous';
-  const container = {
-    [callbackName]: (...args) => {
-      try {
-        return callback(...args);
-      } catch (ex) {
-        wrapErrorHandlerHandleError(stackHolder.stack, ex, reportOnce, reported);
-      }
-    },
-  };
-  return container[callbackName];
-};
-
-const withAsyncErrorHandler = (callback, reportOnce, stackHolder, reported) => {
-  const callbackName = callback.name || 'anonymous';
-  const container = {
-    [callbackName]: async (...args) => {
-      try {
-        return await callback(...args);
-      } catch (ex) {
-        wrapErrorHandlerHandleError(stackHolder.stack, ex, reportOnce, reported);
-      }
-    },
-  };
-  return container[callbackName];
-};
-
-export const wrapErrorHandler = (() => {
-  const AsyncFunction = (async () => {}).constructor;
-  const container = {
-    '_': (callback, reportOnce = false) =>
-    (callback instanceof AsyncFunction
-      ? withAsyncErrorHandler
-      : withErrorHandler)(callback, reportOnce, new Error(), reportOnce ? [] : undefined)
-    };
-    return container['_']
-})();
 
 export const setTimeout = (handler, timeout) => {
   return globalThis.setTimeout(wrapErrorHandler(handler), timeout);
@@ -172,7 +113,7 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
           };
 
           appendErrorStack(stackHolder.stack, ex);
-          if (errorHandler) errorHandler(ex);
+          catchError(ex);
         }
       },
     };
@@ -348,23 +289,6 @@ export function requestIdleCallback(callback, options, reportOnce = false) {
       )
     : globalThis.setTimeout(wrapErrorHandler(callback, reportOnce), 1); // Safari (not supported but there are users that try)
 }
-
-export const appendErrorStack = (stack, ex) => {
-  try {
-    const stackToAppend = stack?.substring(stack?.indexOf('\n') + 1);
-    const stackToSearch = stackToAppend?.substring(
-      stackToAppend?.indexOf('\n') + 1
-    ); // The first line in the stack trace can contain an extra function name
-    const alreadyContainsStack =
-      (ex?.stack || ex?.message || ex?.toString())?.indexOf(stackToSearch) !==
-      -1;
-    if (!alreadyContainsStack) {
-      ex.stack = `${ex.stack || ex.message || ex.toString()}\n${stackToAppend}`;
-    }
-  } catch (ex) {
-    console.warn(ex);
-  }
-};
 
 let _supportsWebGL;
 export const supportsWebGL = () => {

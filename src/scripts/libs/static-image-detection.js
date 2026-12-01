@@ -1,4 +1,5 @@
-import { appendErrorStack, SafeOffscreenCanvas } from './generic';
+import { appendErrorStack } from './errors/generic';
+import { SafeOffscreenCanvas } from './generic';
 import { workerFromCode } from './worker';
 
 const workerCode = function () {

@@ -1,11 +1,9 @@
+import { appendErrorStack, catchError, wrapErrorHandler } from './errors/generic';
 import {
-  appendErrorStack,
   canvasWebGLCrashTips,
   requestIdleCallback,
   SafeOffscreenCanvas,
-  wrapErrorHandler,
 } from './generic';
-import SentryReporter from './errors/sentry-reporter';
 import { getBrowser } from './utils';
 import { workerFromCode } from './worker';
 
@@ -1296,7 +1294,7 @@ export default class BarDetection {
         }
         if (e.data.error) {
           appendErrorStack(stackHolder.stack, e.data.error);
-          SentryReporter.captureException(e.data.error);
+          catchError(e.data.error);
         }
       };
       this.worker.onerror = (err) => {
@@ -1311,7 +1309,7 @@ export default class BarDetection {
         if (this.onWorkerRejectListener) {
           return this.onWorkerRejectListener(err);
         }
-        SentryReporter.captureException(err);
+        catchError(err);
       };
     }
 

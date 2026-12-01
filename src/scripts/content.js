@@ -1,14 +1,12 @@
 import {
   on,
-  wrapErrorHandler,
   isWatchPageUrl,
-  setErrorHandler,
   watchSelectors,
   isEmbedPageUrl,
   setWarning,
   off,
-  appendErrorStack,
 } from './libs/generic';
+import { appendErrorStack, catchError, setErrorHandler, wrapErrorHandler } from './libs/errors/generic';
 import { ErrorEvents } from './libs/errors/events';
 import {
   getNodeTreeString,
@@ -54,7 +52,7 @@ injectedScript.addMessageListener('error', (injectedEx) => {
   ex.stack = injectedEx.stack;
   if (injectedEx.details) ex.details = injectedEx.details;
 
-  SentryReporter.captureException(ex);
+  catchError(ex);
 });
 
 
@@ -119,7 +117,7 @@ const checkResourcesLoaded = async () => {
   if (!missing.length) return;
 
   setResourceWarning(missing.join(', '));
-  SentryReporter.captureException(
+  catchError(
     new Error(`Resources did not load: ${missing.join(', ')}`)
   );
 };
@@ -133,7 +131,7 @@ wrapErrorHandler(async function loadContentScript() {
     crashOptions = (await storage.get('crashOptions')) || defaultCrashOptions;
     setCrashOptions(crashOptions);
   } catch (ex) {
-    SentryReporter.captureException(ex);
+    catchError(ex);
   }
 
   storage.addListener(function storageListener(changes) {
@@ -577,6 +575,6 @@ const onLoad = wrapErrorHandler(async function onLoadCallback() {
       onLoad();
     }
   } catch (ex) {
-    SentryReporter.captureException(ex);
+    catchError(ex);
   }
 })();

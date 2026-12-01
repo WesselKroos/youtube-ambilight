@@ -1,5 +1,5 @@
-import SentryReporter from './errors/sentry-reporter';
 import { AmbientlightError } from './errors/ambient-light-error';
+import { catchError, wrapErrorHandler } from './errors/generic';
 import {
   canvasWebGLCrashTips,
   ctxOptions,
@@ -8,7 +8,6 @@ import {
   requestIdleCallback,
   SafeOffscreenCanvas,
   webGLErrorToString,
-  wrapErrorHandler,
 } from './generic';
 import ProjectorShadow from './projector-shadow';
 import { storage } from './storage';
@@ -482,7 +481,7 @@ export default class ProjectorWebGL {
     try {
       return (await storage.get('majorPerformanceCaveatDetected')) || false;
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      catchError(ex);
     }
   }
 

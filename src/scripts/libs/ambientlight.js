@@ -6,7 +6,6 @@ import {
   Canvas,
   SafeOffscreenCanvas,
   setTimeout,
-  wrapErrorHandler,
   readyStateToString,
   networkStateToString,
   mediaErrorToString,
@@ -22,7 +21,7 @@ import {
   setStyleProperty,
   setWarning,
 } from './generic';
-import SentryReporter, {
+import {
   parseSettingsToSentry,
 } from './errors/sentry-reporter';
 import BarDetection from './bar-detection';
@@ -45,6 +44,7 @@ import Stats from './stats';
 import { getBrowser } from './utils';
 import { injectedScript } from './messaging/injected';
 import { getNodeTreeString, getPageElems } from './errors/dom';
+import { catchError, wrapErrorHandler } from './errors/generic';
 
 export default class Ambientlight {
   innerStrength = 2;
@@ -410,7 +410,7 @@ export default class Ambientlight {
       console.warn(
         'applyChromiumBugVideoJitterWorkaround error. Continuing ambientlight initialization...'
       );
-      SentryReporter.captureException(ex);
+      catchError(ex);
       this.enableChromiumBugVideoJitterWorkaround = false; // Prevent retries
     }
   }
@@ -496,7 +496,7 @@ export default class Ambientlight {
         true
       );
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      catchError(ex);
     }
   }
 
@@ -531,7 +531,7 @@ export default class Ambientlight {
         !['InvalidStateError', 'SecurityError'].includes(ex?.name) &&
         !isNetworkError(ex)
       ) {
-        SentryReporter.captureException(ex);
+        catchError(ex);
       }
     }
   };
@@ -759,7 +759,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         keywords
       );
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      catchError(ex);
     }
   };
 
@@ -1323,7 +1323,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       } catch (ex) {
         this.projector = undefined;
         if (!this.settings.webGLCrashDate) {
-          SentryReporter.captureException(ex);
+          catchError(ex);
         } else {
           console.log(ex);
           if (ex?.details) console.log(ex.details);
@@ -1400,7 +1400,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       } catch (ex) {
         projectorsBufferCtx = undefined;
         if (!this.settings.webGLCrashDate) {
-          SentryReporter.captureException(ex);
+          catchError(ex);
         } else {
           console.log(ex);
           if (ex?.details) console.log(ex.details);
@@ -2096,7 +2096,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this.videoElem.after(videoOverlay.elem);
       } else {
         if (!this.videoContainerElemMissingThrown) {
-          SentryReporter.captureException(
+          catchError(
             new Error(
               'VideoOverlayEnabled but the .html5-video-container element does not exist'
             )
