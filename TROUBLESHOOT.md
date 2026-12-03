@@ -205,7 +205,8 @@ Make sure to leave your CPU and GPU configuration in this Chromium bug report so
 ## 3. NVidia RTX Video Super Resolution (VSR) / NVidia RTX Video HDR does not work
 
    __To enable support for NVidia RTX Video follow these steps:__
-   1. Open the Ambient light settings
+   1. Open the Ambient light settings  [New Text Document.txt](https://github.com/user-attachments/files/35799049/New.Text.Document.txt)
+
    2. Enable the setting: Settings > Advanced
    3. Disable the setting: Settings > Video > Video artifacts workaround
    4. [Optional] Re-disable the setting: Settings > Advanced
