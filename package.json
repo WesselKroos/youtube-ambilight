@@ -26,7 +26,7 @@
     "build:scripts:sourcemaps:copy": "node sourcemaps-copy.js",
     "build:scripts:sourcemaps": "run-s build:scripts:sourcemaps:inject build:scripts:sourcemaps:copy",
     "build:scripts": "run-s build:scripts:rollup build:scripts:sourcemaps",
-    "build": "run-s build:scripts build:styles build:manifest build:html build:images",
+    "build": "run-s build:styles build:scripts build:manifest build:html build:images",
     "build:chromium": "npm run build --chromium",
     "build:firefox": "npm run build --firefox",
     "upload-sourcemaps": "node upload-sourcemaps.js"

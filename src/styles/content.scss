@@ -1,5 +1,7 @@
 :root {
   --ytal-content-loaded: 1;
+  /* ytal-noise:start */
+  /* ytal-noise:end */
 }
 
 @mixin input-range-track {
@@ -1383,7 +1385,7 @@ html[data-ambientlight-enabled] {
     z-index: 0; // Fixes glitching in some video's in the small view in Firefox
     top: 0;
     left: 0;
-    height: 100svh;
+    min-height: 100svh; // Not height, because that limits ambient light debanding noise image to the window height
     display: block;
     overflow-x: clip;
     overflow-y: visible;

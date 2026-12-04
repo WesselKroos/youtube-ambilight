@@ -1,3 +1,4 @@
+// src\images\donate.svg
 const svgNamespace = 'http://www.w3.org/2000/svg';
 
 const createSvgElem = (name, attributes = {}) => {

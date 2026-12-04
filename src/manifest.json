@@ -92,18 +92,6 @@
       "run_at": "document_start"
     }
   ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "images/noise-1.png",
-        "images/noise-2.png",
-        "images/noise-3.png",
-      ],
-      "matches": [
-        "https://www.youtube.com/*"
-      ]
-    }
-  ],
   "options_ui": {
     "page": "options.html",
     "open_in_tab": false

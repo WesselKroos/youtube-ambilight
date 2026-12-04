@@ -46,8 +46,6 @@ import { getBrowser } from './utils';
 import { injectedScript } from './messaging/injected';
 import { getNodeTreeString, getPageElems } from './errors/dom';
 
-const baseUrl = chrome.runtime.getURL('') || '';
-
 export default class Ambientlight {
   innerStrength = 2;
   lastUpdateSizesChanged = 0;
@@ -2437,7 +2435,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       document.body,
       '--ytal-video-debanding-background',
       videoDebandingStrength
-        ? `url('${baseUrl}images/noise-${videoNoiseImageIndex}.png')`
+        ? `var(--ytal-noise-${videoNoiseImageIndex})`
         : ''
     );
     setStyleProperty(
@@ -2463,7 +2461,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       document.body,
       '--ytal-debanding-background',
       debandingStrength
-        ? `url('${baseUrl}images/noise-${noiseImageIndex}.png')`
+        ? `var(--ytal-noise-${noiseImageIndex})`
         : ''
     );
     setStyleProperty(
