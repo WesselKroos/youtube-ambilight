@@ -7,7 +7,7 @@ const isFirefox = hasFlag('firefox');
 const isChromium = hasFlag('chromium');
 
 const fail = (message) => {
-  console.error(`manifest-copy: ${message}`);
+  console.error(`\x1b[31manifest-copy: ${message}\x1b[0m`);
   process.exit(1);
 };
 
