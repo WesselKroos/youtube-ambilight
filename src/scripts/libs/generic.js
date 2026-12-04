@@ -422,6 +422,7 @@ export const setWarning = (text) => {
     elem.style.fontFamily = 'sans-serif';
     elem.style.overflowWrap = 'anywhere';
     elem.style.overflow = 'hidden';
+    elem.style.transition = '.5s transform';
     warningElem = elem;
 
     const closeButton = document.createElement('button');
@@ -460,10 +461,30 @@ export const setWarning = (text) => {
   if (text) {
     warningElemText.textContent = text;
     document.documentElement.appendChild(elem);
+  } else if (warningElemText.textContent) {
+    elem.style.transform = 'translate(0, 100%)';
+    setTimeout(() => {
+      warningElemText.textContent = '';
+      elem.remove();
+      elem.style.transform = 'translate(0, 100%)';
+    }, 500);
   } else {
     warningElemText.textContent = '';
     elem.remove();
   }
+};
+
+export const setResourceWarning = (url) => {
+  setWarning(
+    url
+      ? `Failed to load a resource. Reload the webpage to try it again. 
+This can happen after you have updated the extension. 
+
+Or if this happens often, view the error in your browser's DevTools javascript console panel. 
+Tip: Look for errors about these urls: ${url}`
+      : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
+Reload the webpage to reload the extension.`
+  );
 };
 
 export const isNetworkError = (ex) =>

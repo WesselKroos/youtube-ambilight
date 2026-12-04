@@ -1,5 +1,5 @@
 import { setErrorHandler } from './libs/errors/generic';
-import { setStyleProperty } from './libs/generic';
+import { setResourceWarning, setStyleProperty } from './libs/generic';
 import { contentScript } from './libs/messaging/content';
 
 let reporting = false; // Prevent infinite loops
@@ -21,14 +21,47 @@ setErrorHandler((ex) => {
   }
 });
 
-const markInjected = () => {
-  document.documentElement?.setAttribute('data-ytal-injected-loaded', 'true');
+const isContentJsLoaded = (() => {
+  let loaded = false;
+  let onLoaded;
+  contentScript.addMessageListener('content-loaded', () => {
+    loaded = true;
+    onLoaded?.();
+  });
+  return async (timeoutDuration = 5000) => {
+    if (!loaded) {
+      await new Promise((resolve) => {
+        const done = () => {
+          onLoaded = undefined;
+          clearTimeout(timeout);
+          resolve();
+        };
+        onLoaded = done;
+        const timeout = setTimeout(done, timeoutDuration);
+      });
+    }
+    return loaded;
+  };
+})();
+
+const checkResourcesLoaded = async () => {
+  if (document.readyState === 'loading') {
+    await new Promise((resolve) =>
+      document.addEventListener('DOMContentLoaded', resolve, { once: true })
+    );
+  }
+  await new Promise((resolve) => setTimeout(resolve, 1));
+
+  const canPost = await contentScript.postMessage('injected-loaded');
+  const missing = [
+    !(await isContentJsLoaded()) && 'scripts/content.js',
+    !canPost && '(scripts/injected.js cannot communicate with scripts/content.js)',
+  ].filter(Boolean);
+  if (!missing.length) return;
+
+  setResourceWarning(missing.join(', '));
 };
-if (document.documentElement) {
-  markInjected();
-} else {
-  document.addEventListener('DOMContentLoaded', markInjected, { once: true });
-}
+checkResourcesLoaded();
 
 const getElem = (() => {
   const elems = {};

@@ -5,6 +5,7 @@ import {
   isEmbedPageUrl,
   setWarning,
   off,
+  setResourceWarning,
 } from './libs/generic';
 import { appendErrorStack, catchError, setErrorHandler, wrapErrorHandler } from './libs/errors/generic';
 import { ErrorEvents } from './libs/errors/events';
@@ -50,20 +51,6 @@ injectedScript.addMessageListener('error', (injectedEx) => {
   catchError(ex);
 });
 
-
-const setResourceWarning = (url) => {
-  setWarning(
-    url
-      ? `Failed to load a resource. Reload the webpage to try it again. 
-This can happen after you have updated the extension. 
-
-Or if this happens often, view the error in your browser's DevTools javascript console panel. 
-Tip: Look for errors about these urls: ${url}`
-      : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
-Reload the webpage to reload the extension.`
-  );
-};
-
 const waitForHtmlElement = async () => {
   if (document.documentElement) return;
 
@@ -94,8 +81,28 @@ const isContentCssLoaded = () =>
     .getPropertyValue('--ytal-content-loaded')
     .trim() === '1';
 
-const isInjectedJsLoaded = () =>
-  document.documentElement?.getAttribute('data-ytal-injected-loaded') === 'true';
+const isInjectedJsLoaded = (() => {
+  let loaded = false;
+  let onLoaded;
+  injectedScript.addMessageListener('injected-loaded', () => {
+    loaded = true;
+    onLoaded?.();
+  });
+  return async (timeoutDuration = 5000) => {
+    if (!loaded) {
+      await new Promise((resolve) => {
+        const done = () => {
+          onLoaded = undefined;
+          clearTimeout(timeout);
+          resolve();
+        };
+        onLoaded = done;
+        const timeout = setTimeout(done, timeoutDuration);
+      });
+    }
+    return loaded;
+  };
+})();
 
 const checkResourcesLoaded = async () => {
   if (document.readyState === 'loading') {
@@ -105,16 +112,15 @@ const checkResourcesLoaded = async () => {
   }
   await new Promise((resolve) => setTimeout(resolve, 1));
 
+  const canPost = await injectedScript.postMessage('content-loaded');
   const missing = [
     !isContentCssLoaded() && 'styles/content.css',
-    !isInjectedJsLoaded() && 'scripts/injected.js',
+    !(await isInjectedJsLoaded()) && 'scripts/injected.js',
+    !canPost && '(scripts/content.js cannot communicate with scripts/injected.js)'
   ].filter(Boolean);
   if (!missing.length) return;
 
   setResourceWarning(missing.join(', '));
-  catchError(
-    new Error(`Resources did not load: ${missing.join(', ')}`)
-  );
 };
 
 wrapErrorHandler(async function loadContentScript() {
