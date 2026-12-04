@@ -1,6 +1,6 @@
 import { setErrorHandler } from './libs/errors/generic';
 import { setResourceWarning, setStyleProperty } from './libs/generic';
-import { contentScript } from './libs/messaging/content';
+import { isolatedScript } from './libs/messaging/content-isolated';
 
 let reporting = false; // Prevent infinite loops
 setErrorHandler((ex) => {
@@ -8,7 +8,7 @@ setErrorHandler((ex) => {
 
   try {
     reporting = true;
-    contentScript.postMessage('error', {
+    isolatedScript.postMessage('error', {
       name: ex.name,
       message: ex.message,
       stack: ex.stack,
@@ -24,7 +24,7 @@ setErrorHandler((ex) => {
 const isContentJsLoaded = (() => {
   let loaded = false;
   let onLoaded;
-  contentScript.addMessageListener('content-loaded', () => {
+  isolatedScript.addMessageListener('content-loaded', () => {
     loaded = true;
     onLoaded?.();
   });
@@ -47,15 +47,16 @@ const isContentJsLoaded = (() => {
 const checkResourcesLoaded = async () => {
   if (document.readyState === 'loading') {
     await new Promise((resolve) =>
-      document.addEventListener('DOMContentLoaded', resolve, { once: true })
+      document.addEventListener('DOMContentLoaded', resolve, { once: true }),
     );
   }
   await new Promise((resolve) => setTimeout(resolve, 1));
 
-  const canPost = await contentScript.postMessage('injected-loaded');
+  const canPost = await isolatedScript.postMessage('injected-loaded');
   const missing = [
-    !(await isContentJsLoaded()) && 'scripts/content.js',
-    !canPost && '(scripts/injected.js cannot communicate with scripts/content.js)',
+    !(await isContentJsLoaded()) && 'scripts/content-isolated.js',
+    !canPost &&
+      '(scripts/content-main.js cannot communicate with scripts/content-isolated.js)',
   ].filter(Boolean);
   if (!missing.length) return;
 
@@ -86,21 +87,21 @@ function updateTheme(toDark) {
   if (ytdAppElem?.setMastheadTheme) {
     ytdAppElem.setMastheadTheme();
   }
-  
+
   setLiveChatTheme(toDark);
 }
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'update-theme',
   function onUpdateTheme(toDark) {
     updateTheme(toDark);
-    contentScript.postMessage('update-theme');
-  }
+    isolatedScript.postMessage('update-theme');
+  },
 );
 
 const updateImmersiveMode = function updateImmersiveMode(
   enable,
-  skipVideoPlayerSetSize = false
+  skipVideoPlayerSetSize = false,
 ) {
   const html = document.documentElement;
   const enabled = html.getAttribute('data-ambientlight-immersive') != null;
@@ -126,12 +127,12 @@ const updateImmersiveMode = function updateImmersiveMode(
   if (!skipVideoPlayerSetSize && enabled !== enable) videoPlayerSetSize();
 };
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'update-immersive-mode',
   function onUpdateImmersiveMode(enable) {
     updateImmersiveMode(enable);
-    contentScript.postMessage('update-immersive-mode');
-  }
+    isolatedScript.postMessage('update-immersive-mode');
+  },
 );
 
 function setLiveChatTheme(toDark) {
@@ -143,23 +144,21 @@ function setLiveChatTheme(toDark) {
   });
 }
 
-contentScript.addMessageListener(
-  'set-live-chat-theme', setLiveChatTheme
-);
+isolatedScript.addMessageListener('set-live-chat-theme', setLiveChatTheme);
 
-contentScript.addMessageListener('is-hdr-video', function isHdrVideo() {
+isolatedScript.addMessageListener('is-hdr-video', function isHdrVideo() {
   const videoPlayerElem = getElem('video-player');
   const isHdr = videoPlayerElem?.getVideoData?.()?.isHdr ?? false;
-  contentScript.postMessage('is-hdr-video', isHdr);
+  isolatedScript.postMessage('is-hdr-video', isHdr);
 });
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'player-storyboard-format',
   function playerStoryboardSpec() {
     const player = getElem('video-player');
     const format = player?.getStoryboardFormat?.();
-    contentScript.postMessage('player-storyboard-format', format);
-  }
+    isolatedScript.postMessage('player-storyboard-format', format);
+  },
 );
 
 function videoPlayerSetSize() {
@@ -172,32 +171,33 @@ function videoPlayerSetSize() {
       console.warn(
         `Failed to resize the video player${
           ex?.message ? `: ${ex?.message}` : ''
-        }`
+        }`,
       );
     }
   }
-  contentScript.postMessage('sizes-changed');
+  isolatedScript.postMessage('sizes-changed');
 }
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'video-player-set-size',
   function onVideoPlayerSetSize() {
     videoPlayerSetSize();
-    contentScript.postMessage('video-player-set-size');
-  }
+    isolatedScript.postMessage('video-player-set-size');
+  },
 );
 
 let vrVideoCtx;
 let vrVideoCtxDrawArrays;
 const drawVR = (...args) => {
   const result = vrVideoCtxDrawArrays.bind(vrVideoCtx)(...args);
-  contentScript.postMessage('next-vr-frame');
+  isolatedScript.postMessage('next-vr-frame');
   return result;
 };
 
-contentScript.addMessageListener('init-vr-video', function initVrVideo() {
+isolatedScript.addMessageListener('init-vr-video', function initVrVideo() {
   const vrVideoElem = getElem('vr-video');
-  vrVideoCtx = vrVideoElem?.getContext('webgl') ?? vrVideoElem?.getContext('webgl2');
+  vrVideoCtx =
+    vrVideoElem?.getContext('webgl') ?? vrVideoElem?.getContext('webgl2');
   if (!vrVideoCtx) return;
   if (vrVideoCtx.drawArrays === drawVR) return;
 
@@ -205,14 +205,17 @@ contentScript.addMessageListener('init-vr-video', function initVrVideo() {
   vrVideoCtx.drawArrays = drawVR;
 });
 
-contentScript.addMessageListener('dispose-vr-video', function disposeVrVideo() {
-  if (!vrVideoCtx) return;
+isolatedScript.addMessageListener(
+  'dispose-vr-video',
+  function disposeVrVideo() {
+    if (!vrVideoCtx) return;
 
-  vrVideoCtx.drawArrays = vrVideoCtxDrawArrays;
-  vrVideoCtx = undefined;
-});
+    vrVideoCtx.drawArrays = vrVideoCtxDrawArrays;
+    vrVideoCtx = undefined;
+  },
+);
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'show',
   function show({
     ytdAppElemBackground,
@@ -245,7 +248,7 @@ contentScript.addMessageListener(
         ytdAppElem,
         'background',
         ytdAppElemBackground,
-        'important'
+        'important',
       );
 
     const html = document.documentElement;
@@ -270,11 +273,11 @@ contentScript.addMessageListener(
     if (ytdAppElem) ytdAppElem.style.background = '';
 
     if (mastheadElem) mastheadElem.classList.remove('no-animation');
-    contentScript.postMessage('show');
-  }
+    isolatedScript.postMessage('show');
+  },
 );
 
-contentScript.addMessageListener('hide', function hide({ toDark }) {
+isolatedScript.addMessageListener('hide', function hide({ toDark }) {
   const mastheadElem = getElem('masthead');
   if (mastheadElem) mastheadElem.classList.add('no-animation');
 
@@ -291,20 +294,20 @@ contentScript.addMessageListener('hide', function hide({ toDark }) {
   videoPlayerSetSize();
 
   if (mastheadElem) mastheadElem.classList.remove('no-animation');
-  contentScript.postMessage('hide');
+  isolatedScript.postMessage('hide');
 });
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'video-player-update-video-data-keywords',
   function videoPlayerUpdateVideoDataKeywords(keywords) {
     const videoPlayerElem = getElem('video-player');
     if (!videoPlayerElem) return;
 
     videoPlayerElem.updateVideoData({ keywords });
-  }
+  },
 );
 
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'video-player-reload-video-by-id',
   function videoPlayerReloadVideoById() {
     const videoPlayerElem = getElem('video-player');
@@ -312,13 +315,13 @@ contentScript.addMessageListener(
       const id = videoPlayerElem.getVideoData()?.video_id;
       if (id) videoPlayerElem.loadVideoById(id); // Refreshes auto quality setting range above 480p
     }
-    contentScript.postMessage('video-player-reload-video-by-id');
-  }
+    isolatedScript.postMessage('video-player-reload-video-by-id');
+  },
 );
 
 let videoObserver;
 let videoObserverElem;
-contentScript.addMessageListener(
+isolatedScript.addMessageListener(
   'apply-chromium-bug-1142112-workaround',
   function applyChromiumBug1142112Workaround() {
     try {
@@ -345,7 +348,7 @@ contentScript.addMessageListener(
         {
           rootMargin: '-70px 0px 0px 0px', // masthead height (56px) + additional pixel to be safe
           threshold: 0.0001, // Because sometimes a pixel in not visible on screen but the intersectionRatio is already 0
-        }
+        },
       );
       videoObserver.observe(videoElem);
 
@@ -373,7 +376,7 @@ contentScript.addMessageListener(
         previousDroppedVideoFrames = droppedVideoFrames;
         droppedVideoFrames = Math.max(
           0,
-          droppedVideoFrames - droppedVideoFramesCorrection
+          droppedVideoFrames - droppedVideoFramesCorrection,
         );
         previousTime = performance.now();
         return {
@@ -385,9 +388,9 @@ contentScript.addMessageListener(
       };
     } catch (ex) {
       console.warn(
-        'Failed to apply getVideoPlaybackQuality workaround. Continuing ambientlight initialization...'
+        'Failed to apply getVideoPlaybackQuality workaround. Continuing ambientlight initialization...',
       );
       throw ex;
     }
-  }.bind(this)
+  }.bind(this),
 );

@@ -44,7 +44,7 @@
         "styles/content.css"
       ],
       "js": [
-        "scripts/content.js"
+        "scripts/content-isolated.js"
       ],
       "run_at": "document_start"
     },
@@ -57,7 +57,7 @@
         "https://www.youtube.com/embed/*"
       ],
       "js": [
-        "scripts/injected.js"
+        "scripts/content-main.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
@@ -70,7 +70,7 @@
         "styles/content.css"
       ],
       "js": [
-        "scripts/content.js"
+        "scripts/content-isolated.js"
       ],
       "run_at": "document_start",
       "all_frames": true
@@ -80,7 +80,7 @@
         "https://www.youtube.com/embed/*"
       ],
       "js": [
-        "scripts/injected.js"
+        "scripts/content-main.js"
       ],
       "run_at": "document_start",
       "all_frames": true,

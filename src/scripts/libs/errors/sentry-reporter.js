@@ -52,7 +52,7 @@ function initClientAndScope() {
           statusCode: response.status,
           headers: {
             'x-sentry-rate-limits': response.headers.get(
-              'X-Sentry-Rate-Limits'
+              'X-Sentry-Rate-Limits',
             ),
             'retry-after': response.headers.get('Retry-After'),
           },
@@ -99,16 +99,16 @@ function initClientAndScope() {
               // Conversion to app:/// is required to display stacktraces from source on sentry.io
               frame.filename = frame.filename.replace(
                 /[a-z]+?-extension:\/\/[a-z|0-9|-]+?\//g,
-                'app:///' // chrome-extension://cokcldclnicoojbmfmbeoiajibcoilgn/
+                'app:///', // chrome-extension://cokcldclnicoojbmfmbeoiajibcoilgn/
               );
 
               frame.filename = frame.filename.replace(
                 /\/[a-z|0-9]+?\/jsbin\//g,
-                '/_hash_/jsbin/'
+                '/_hash_/jsbin/',
               );
               frame.filename = frame.filename.replace(
                 /\/s\/player\/[a-z|0-9]+?\//g,
-                '/s/player/_hash_/'
+                '/s/player/_hash_/',
               );
             }
           }
@@ -125,12 +125,12 @@ function initClientAndScope() {
 }
 
 let userId;
-let reports;
+// let reports;
 const initializeStorageEntries = (async () => {
   try {
     const entries = (await storage.get(['reports', 'crash-reporter-id'])) || {};
     userId = entries['crash-reporter-id'];
-    reports = JSON.parse(entries.reports || '[]');
+    // reports = JSON.parse(entries.reports || '[]');
 
     if (!userId) {
       userId = uuidv4();
@@ -143,7 +143,7 @@ const initializeStorageEntries = (async () => {
 
 let sessionId;
 export default class SentryReporter {
-  static script = globalThis.yt ? 'injected' : 'content';
+  static script = globalThis.yt ? 'content-main' : 'content-isolated';
   static overflowProtection = 0;
   static async captureException(ex) {
     try {
@@ -155,16 +155,22 @@ export default class SentryReporter {
       // Report hardware errors that cannot be fixed to the user
       if (ex?.message?.includes?.('Out of memory at ImageData creation')) {
         if (settings) {
-          settings.setWarning(`Failed to display the ambient light or detect black bars because your graphics card is out of memory. Free your card's memory and refresh the webpage to try it again. \n\nDetailed error message: ${ex.message}`);
+          settings.setWarning(
+            `Failed to display the ambient light or detect black bars because your graphics card is out of memory. Free your card's memory and refresh the webpage to try it again. \n\nDetailed error message: ${ex.message}`,
+          );
         }
         return;
       }
       if (ex?.message?.includes?.('FILE_ERROR_NO_SPACE')) {
         if (settings) {
           if (ex?.stack?.include?.('Storage.set')) {
-            settings.setWarning(`Failed to save the setting(s) to your browser's storage, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`);
+            settings.setWarning(
+              `Failed to save the setting(s) to your browser's storage, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`,
+            );
           } else {
-            settings.setWarning(`Failed to save data to a file, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`);
+            settings.setWarning(
+              `Failed to save data to a file, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`,
+            );
           }
         }
         return;
@@ -204,7 +210,7 @@ export default class SentryReporter {
 
       if (!crashOptions?.crash) {
         console.warn(
-          'Crash reporting is disabled. If you want this error to be fixed, open the extension options to enable crash reporting. Then refresh the page and reproduce the error again to send a crash report.'
+          'Crash reporting is disabled. If you want this error to be fixed, open the extension options to enable crash reporting. Then refresh the page and reproduce the error again to send a crash report.',
         );
         return;
       }
@@ -420,8 +426,8 @@ export default class SentryReporter {
             loggedIn: globalThis.yt
               ? !!globalThis.yt?.config_?.LOGGED_IN
               : document.querySelector('ytd-topbar-menu-button-renderer')
-              ? !!document.querySelector('#avatar-btn')
-              : undefined,
+                ? !!document.querySelector('#avatar-btn')
+                : undefined,
           });
         } catch (ex) {
           setExtra('YouTube (exception)', ex);
@@ -504,7 +510,7 @@ export default class SentryReporter {
 
         try {
           const videoPlayerElem = document.querySelector(
-            '#movie_player, .html5-video-player'
+            '#movie_player, .html5-video-player',
           );
           if (videoPlayerElem?.getStatsForNerds) {
             const stats = videoPlayerElem.getStatsForNerds();
@@ -542,13 +548,13 @@ export default class SentryReporter {
                   document.documentElement[name] === ytdAppElem[name];
                 return list;
               },
-              {}
+              {},
             );
             componentFunctionsAreNative.example =
               document.documentElement.closest?.toString()?.substring(0, 36);
             setExtra(
               'ComponentFunctionsAreNative',
-              componentFunctionsAreNative
+              componentFunctionsAreNative,
             );
           }
         } catch (ex) {
@@ -559,7 +565,7 @@ export default class SentryReporter {
       if (navigator.doNotTrack !== '1' && crashOptions?.video) {
         try {
           const ytdWatchElem = document.querySelector(
-            `${watchSelectors.join(', ')}, .ytd-page-manager`
+            `${watchSelectors.join(', ')}, .ytd-page-manager`,
           );
           if (ytdWatchElem) {
             const videoId = ytdWatchElem?.getAttribute('video-id');

@@ -7,7 +7,12 @@ import {
   off,
   setResourceWarning,
 } from './libs/generic';
-import { appendErrorStack, catchError, setErrorHandler, wrapErrorHandler } from './libs/errors/generic';
+import {
+  appendErrorStack,
+  catchError,
+  setErrorHandler,
+  wrapErrorHandler,
+} from './libs/errors/generic';
 import { ErrorEvents } from './libs/errors/events';
 import {
   getNodeTreeString,
@@ -24,7 +29,7 @@ import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
 import { getVersion } from './libs/utils';
 import { defaultCrashOptions, storage } from './libs/storage';
-import { injectedScript } from './libs/messaging/injected';
+import { mainScript } from './libs/messaging/content-main';
 
 setErrorHandler((ex) => SentryReporter.captureException(ex));
 
@@ -42,7 +47,7 @@ wrapErrorHandler(async function initVersionAndCrashOptions() {
   });
 })();
 
-injectedScript.addMessageListener('error', (injectedEx) => {
+mainScript.addMessageListener('error', (injectedEx) => {
   const ex = new Error(injectedEx.message);
   ex.name = injectedEx.name;
   ex.stack = injectedEx.stack;
@@ -65,8 +70,8 @@ const waitForHtmlElement = async () => {
             observer.disconnect();
             resolve();
           }.bind(this),
-          true
-        )
+          true,
+        ),
       );
       observer.observe(document, { childList: true });
     } catch (ex) {
@@ -84,7 +89,7 @@ const isContentCssLoaded = () =>
 const isInjectedJsLoaded = (() => {
   let loaded = false;
   let onLoaded;
-  injectedScript.addMessageListener('injected-loaded', () => {
+  mainScript.addMessageListener('injected-loaded', () => {
     loaded = true;
     onLoaded?.();
   });
@@ -107,23 +112,24 @@ const isInjectedJsLoaded = (() => {
 const checkResourcesLoaded = async () => {
   if (document.readyState === 'loading') {
     await new Promise((resolve) =>
-      document.addEventListener('DOMContentLoaded', resolve, { once: true })
+      document.addEventListener('DOMContentLoaded', resolve, { once: true }),
     );
   }
   await new Promise((resolve) => setTimeout(resolve, 1));
 
-  const canPost = await injectedScript.postMessage('content-loaded');
+  const canPost = await mainScript.postMessage('content-loaded');
   const missing = [
     !isContentCssLoaded() && 'styles/content.css',
-    !(await isInjectedJsLoaded()) && 'scripts/injected.js',
-    !canPost && '(scripts/content.js cannot communicate with scripts/injected.js)'
+    !(await isInjectedJsLoaded()) && 'scripts/content-main.js',
+    !canPost &&
+      '(scripts/content-isolated.js cannot communicate with scripts/content-main.js)',
   ].filter(Boolean);
   if (!missing.length) return;
 
   setResourceWarning(missing.join(', '));
 };
 
-wrapErrorHandler(async function loadContentScript() {
+wrapErrorHandler(async function loadIsolatedScript() {
   const version = getVersion();
   setVersion(version);
 
@@ -152,7 +158,6 @@ wrapErrorHandler(async function loadContentScript() {
   await checkResourcesLoaded();
 })();
 
-
 let errorEvents;
 wrapErrorHandler(function initErrorEvents() {
   errorEvents = new ErrorEvents();
@@ -175,7 +180,7 @@ const isVideoInKnownInvalidLocation = () => {
     document.querySelector('body > #player > #movie_player video');
   const ytdAppPlayerVideoElem = () =>
     document.querySelector(
-      'ytd-app > #container.ytd-player video.html5-main-video'
+      'ytd-app > #container.ytd-player video.html5-main-video',
     );
   const playerApiVideoElem = () =>
     document.querySelector('#player-api video.html5-main-video');
@@ -189,15 +194,19 @@ const isVideoInKnownInvalidLocation = () => {
     document.querySelector('ytd-miniplayer video.html5-main-video');
   const channelPlayerVideoElem = () =>
     document.querySelector(
-      'ytd-channel-video-player-renderer video.html5-main-video'
+      'ytd-channel-video-player-renderer video.html5-main-video',
     );
   const isInShorts = () =>
-    document.querySelector('ytd-shorts video.html5-main-video, ytd-shorts #shorts-player video');
+    document.querySelector(
+      'ytd-shorts video.html5-main-video, ytd-shorts #shorts-player video',
+    );
   const isControlledByAnotherExtension = () =>
-    document.querySelector('.html5-video-container video.stefanvdvideotop, #bframe video#vframe, html.mobile_mode video');
+    document.querySelector(
+      '.html5-video-container video.stefanvdvideotop, #bframe video#vframe, html.mobile_mode video',
+    );
   const outsideYtdAppVideoElem = () =>
     document.querySelector(
-      'html > *:not(body) video.html5-main-video, body > *:not(ytd-app) video, body > video.html5-main-video'
+      'html > *:not(body) video.html5-main-video, body > *:not(ytd-app) video, body > video.html5-main-video',
     );
   return !!(
     bodyPlayerVideoElem() ||
@@ -241,9 +250,9 @@ const detectDetachedVideo = () => {
               watchSelectors
                 .map(
                   (selector) =>
-                    `ytd-app #content.ytd-app ${selector} video.html5-main-video`
+                    `ytd-app #content.ytd-app ${selector} video.html5-main-video`,
                 )
-                .join(', ')
+                .join(', '),
             )
           : ytdAppElem.querySelector('video.html5-main-video');
       if (!newVideoElem) {
@@ -281,7 +290,7 @@ const detectDetachedVideo = () => {
       if (errorEvents.list.length) {
         errorEvents.list = [];
       }
-    }, true)
+    }, true),
   );
 
   observer.observe(document, {
@@ -322,22 +331,22 @@ const tryInitAmbientlight = async () => {
     '.html5-video-player .ytp-chrome-controls > *:last-child',
   ].join(', ');
   const hasSettingsMenuBtnParent = !!document.querySelector(
-    settingsMenuBtnParentSelector
+    settingsMenuBtnParentSelector,
   );
   if (!hasSettingsMenuBtnParent) {
     logErrorEventWithPageTrees(
-      `initialize - not found yet: ${settingsMenuBtnParentSelector}`
+      `initialize - not found yet: ${settingsMenuBtnParentSelector}`,
     );
     return;
   }
 
   if (isEmbedPageUrl) {
     const videoElem = document.querySelector(
-      '#player .html5-video-player .html5-video-container video.html5-main-video'
+      '#player .html5-video-player .html5-video-container video.html5-main-video',
     );
     if (!videoElem) {
       logErrorEventWithPageTrees(
-        'initialize - not found yet: #player .html5-video-player .html5-video-container video.html5-main-video'
+        'initialize - not found yet: #player .html5-video-player .html5-video-container video.html5-main-video',
       );
       return;
     }
@@ -356,13 +365,13 @@ const tryInitAmbientlight = async () => {
     watchSelectors
       .map(
         (selector) =>
-          `ytd-app #content.ytd-app ${selector} .html5-video-player .html5-video-container video.html5-main-video`
+          `ytd-app #content.ytd-app ${selector} .html5-video-player .html5-video-container video.html5-main-video`,
       )
-      .join(', ')
+      .join(', '),
   );
   if (!videoElem) {
     logErrorEventWithPageTrees(
-      'initialize - not found yet: ytd-app ytd-watch-... .html5-video-player .html5-video-container video.html5-main-video'
+      'initialize - not found yet: ytd-app ytd-watch-... .html5-video-player .html5-video-container video.html5-main-video',
     );
     return;
   }
@@ -380,11 +389,11 @@ const tryInitAmbientlight = async () => {
   }
 
   const ytdWatchElem = document.querySelector(
-    watchSelectors.map((selector) => `ytd-app ${selector}`).join(', ')
+    watchSelectors.map((selector) => `ytd-app ${selector}`).join(', '),
   );
   if (!ytdWatchElem) {
     logErrorEventWithPageTrees(
-      `initialize - not found yet: ytd-app ytd-watch-...`
+      `initialize - not found yet: ytd-app ytd-watch-...`,
     );
     return;
   }
@@ -392,7 +401,7 @@ const tryInitAmbientlight = async () => {
   const mastheadElem = document.querySelector('ytd-app #masthead-container');
   if (!mastheadElem) {
     logErrorEventWithPageTrees(
-      'initialize - not found yet: #masthead-container'
+      'initialize - not found yet: #masthead-container',
     );
     return;
   }
@@ -400,7 +409,7 @@ const tryInitAmbientlight = async () => {
     videoElem,
     ytdAppElem,
     ytdWatchElem,
-    mastheadElem
+    mastheadElem,
   );
 
   errorEvents.list = [];
@@ -420,7 +429,7 @@ const getWatchPageViewObserver = (function initGetWatchPageViewObserver() {
       observer = new MutationObserver(
         wrapErrorHandler(function watchPageViewObserved() {
           startIfWatchPageHasVideo();
-        }, true)
+        }, true),
       );
     }
     return observer;
@@ -441,7 +450,7 @@ const startIfWatchPageHasVideo = () => {
   const videoElem = document.querySelector(
     watchSelectors
       .map((selector) => `ytd-app ${selector} video.html5-main-video`)
-      .join(', ')
+      .join(', '),
   );
   if (!videoElem) return;
 
@@ -469,7 +478,7 @@ const detectPageTransitions = (ytdAppElem) => {
       }
     },
     undefined,
-    true
+    true,
   );
 };
 
@@ -486,11 +495,11 @@ const loadAmbientlight = async () => {
       const otherAppElems = getOtherUnknownAppElems();
       if (otherAppElems.length) {
         const selectorTree = getSelectorTreeString(
-          otherAppElems.map((elem) => elem.tagName).join(',')
+          otherAppElems.map((elem) => elem.tagName).join(','),
         );
         throw new AmbientlightError(
           'Found one or more *-app elements but cannot find desktop app element: ytd-app',
-          selectorTree
+          selectorTree,
         );
       }
       return;
@@ -504,7 +513,7 @@ const loadAmbientlight = async () => {
     await Settings.getStoredSettingsCached();
   } catch (ex) {
     setWarning(
-      `Your previous settings cannot be loaded. Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension. ${'\n\n'}${ex?.toString()}`
+      `Your previous settings cannot be loaded. Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension. ${'\n\n'}${ex?.toString()}`,
     );
 
     if (
@@ -553,7 +562,7 @@ const loadAmbientlight = async () => {
         observer.disconnect();
         throw ex;
       }
-    }, true)
+    }, true),
   );
   observer.observe(observerTarget, {
     childList: true,
