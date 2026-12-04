@@ -21,7 +21,6 @@ import SentryReporter, {
 } from './libs/errors/sentry-reporter';
 import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
-import { contentScript } from './libs/messaging/content';
 import { getVersion } from './libs/utils';
 import { defaultCrashOptions, storage } from './libs/storage';
 import { injectedScript } from './libs/messaging/injected';
@@ -34,10 +33,6 @@ wrapErrorHandler(async function initVersionAndCrashOptions() {
   const crashOptions =
     (await storage.get('crashOptions')) || defaultCrashOptions;
   setCrashOptions(crashOptions);
-  contentScript.addMessageListener('crashOptions', (newCrashOptions) => {
-    setCrashOptions(newCrashOptions);
-  });
-
   storage.addListener(function storageListener(changes) {
     if (!changes.crashOptions?.newValue) return;
 
