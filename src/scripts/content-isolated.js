@@ -359,6 +359,27 @@ const tryInitAmbientlight = async () => {
     errorEvents.list = [];
     detectDetachedVideo();
     return true;
+  } else {
+    // Wait for a visible browsertab. (Prevents initialization on visible browser tab thumbnail)
+    if (document.visibilityState === 'hidden') {
+      await new Promise((r) =>
+        on(
+          document,
+          'visibilitychange',
+          () => {
+            if (document.visibilityState === 'hidden') return;
+
+            r();
+          },
+          {
+            once: true,
+          },
+          false,
+        ),
+      );
+    }
+    // Wait for a rendered browsertab
+    await new Promise((r) => requestAnimationFrame(r));
   }
 
   const videoElem = document.querySelector(
@@ -405,6 +426,7 @@ const tryInitAmbientlight = async () => {
     );
     return;
   }
+
   window.ambientlight = await new Ambientlight(
     videoElem,
     ytdAppElem,

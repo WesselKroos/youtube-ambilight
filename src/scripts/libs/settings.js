@@ -11,7 +11,6 @@ import {
 } from './generic';
 import SettingsConfig, {
   prepareSettingsConfigOnce,
-  WebGLOnlySettings,
 } from './settings-config';
 import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
@@ -146,19 +145,9 @@ But if this happens frequently, here are some possible causes:
       if (!supportsWebGL()) {
         Settings.storedSettingsCached['setting-webGL'] = null;
         SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
-      } else {
-        SettingsConfig.find(
-          (setting) => setting.name === 'saturation'
-        ).advanced = true;
       }
     } else {
       SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
-      for (const settingName of WebGLOnlySettings) {
-        if (
-          Settings.storedSettingsCached[`setting-${settingName}`] !== undefined
-        )
-          delete Settings.storedSettingsCached[`setting-${settingName}`];
-      }
       if (Settings.storedSettingsCached['setting-spread'] > 200)
         Settings.storedSettingsCached['setting-spread'] = 200;
     }
@@ -1828,7 +1817,7 @@ But if this happens frequently, here are some possible causes:
         'vibrance',
         'frameFading',
         'flickerReduction',
-        'fixedPosition',
+        'chromiumBugVideoJitterWorkaround',
       ],
       visible: () => this.webGL,
     },

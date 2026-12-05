@@ -569,6 +569,7 @@ Click on the questionmark for more and updated information about these artifacts
     min: 0,
     max: 200,
     step: 1,
+    advanced: true,
   },
   {
     type: 'section',
@@ -874,29 +875,16 @@ Click on the questionmark for more and updated information about these artifacts
   },
 ];
 
-export const WebGLOnlySettings = [
-  'resolution',
-  'vibrance',
-  'frameFading',
-  'flickerReduction',
-  'fixedPosition',
-  'chromiumBugVideoJitterWorkaround',
-];
-
 let prepared = false;
 export const prepareSettingsConfigOnce = () => {
   if (prepared) return;
 
   const settingsToRemove = [];
   for (const setting of SettingsConfig) {
-    if (supportsWebGL()) {
-      if (setting.name === 'resolution' && getBrowser() === 'Firefox') {
-        setting.default = 50;
-      }
-    } else {
-      if (WebGLOnlySettings.includes(setting.name)) {
-        settingsToRemove.push(setting.name);
-      }
+    if (setting.name === 'resolution' && getBrowser() === 'Firefox') {
+      setting.default = 50;
+    }
+    if (!supportsWebGL()) {
       if (['webGL'].includes(setting.name)) {
         setting.default = false;
         setting.disabled = 'You have disabled WebGL in your browser.';

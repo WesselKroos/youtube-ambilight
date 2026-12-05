@@ -338,7 +338,7 @@ export default class Ambientlight {
   applyChromiumBugVideoJitterWorkaround() {
     try {
       if (!this.enableChromiumBugVideoJitterWorkaround) return;
-      if (!this.settings.chromiumBugVideoJitterWorkaround) {
+      if (!this.settings.chromiumBugVideoJitterWorkaround || !this.settings.webGL) {
         if (this.chromiumBugVideoJitterWorkaround) {
           const { elem, observer } = this.chromiumBugVideoJitterWorkaround;
           observer.disconnect();
