@@ -70,7 +70,7 @@ export default class ProjectorShadow {
         keyframes,
         fadeOutFrom,
         darkest,
-        false
+        false,
       );
       this.drawGradient(video.w, edge.w, keyframes, fadeOutFrom, darkest, true);
     } catch (ex) {
@@ -84,21 +84,35 @@ export default class ProjectorShadow {
     }
 
     // Directions
+
+    this.ctx.fillStyle = '#000000';
+    const blurSize = 1.5;
+    this.ctx.filter = `blur(${blurSize}px)`;
+    const blurGapBridge = blurSize * 2;
+    const canvasBlurGapOvershoot = blurGapBridge * 2;
     const scaleW = WIDTH / (video.w + edge.w + edge.w);
     const scaleH = HEIGHT / (video.h + edge.h + edge.h);
-    this.ctx.fillStyle = '#000000';
+
+    const canvasTop = -canvasBlurGapOvershoot;
+    const canvasLeft = -canvasBlurGapOvershoot;
+    const canvasBottom = scaleH * (edge.h + video.h + edge.h) + canvasBlurGapOvershoot;
+    const canvasRight = scaleW * (edge.w + video.w + edge.w) + canvasBlurGapOvershoot;
+
+    const videoTop = scaleH * edge.h;
+    const videoLeft = scaleW * edge.w;
+    const videoBottom = scaleH * (edge.h + video.h);
+    const videoRight = scaleW * (edge.w + video.w);
+    const videoCenterX = scaleW * (edge.w + video.w / 2);
+    const videoCenterY = scaleH * (edge.h + video.h / 2);
 
     if (!directionTopEnabled) {
       this.ctx.beginPath();
 
-      this.ctx.moveTo(0, 0);
-      this.ctx.lineTo(scaleW * edge.w, scaleH * edge.h);
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w / 2),
-        scaleH * (edge.h + video.h / 2)
-      );
-      this.ctx.lineTo(scaleW * (edge.w + video.w), scaleH * edge.h);
-      this.ctx.lineTo(scaleW * (edge.w + video.w + edge.w), 0);
+      this.ctx.moveTo(canvasLeft - blurGapBridge, canvasTop);
+      this.ctx.lineTo(videoLeft - blurGapBridge, videoTop);
+      this.ctx.lineTo(videoCenterX, videoCenterY);
+      this.ctx.lineTo(videoRight + blurGapBridge, videoTop);
+      this.ctx.lineTo(canvasRight + blurGapBridge, canvasTop);
 
       this.ctx.fill();
     }
@@ -106,17 +120,11 @@ export default class ProjectorShadow {
     if (!directionRightEnabled) {
       this.ctx.beginPath();
 
-      this.ctx.lineTo(scaleW * (edge.w + video.w + edge.w), 0);
-      this.ctx.lineTo(scaleW * (edge.w + video.w), scaleH * edge.h);
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w / 2),
-        scaleH * (edge.h + video.h / 2)
-      );
-      this.ctx.lineTo(scaleW * (edge.w + video.w), scaleH * (edge.h + video.h));
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w + edge.w),
-        scaleH * (edge.h + video.h + edge.h)
-      );
+      this.ctx.lineTo(canvasRight, canvasTop - blurGapBridge);
+      this.ctx.lineTo(videoRight, videoTop - blurGapBridge);
+      this.ctx.lineTo(videoCenterX, videoCenterY);
+      this.ctx.lineTo(videoRight, videoBottom + blurGapBridge);
+      this.ctx.lineTo(canvasRight, canvasBottom + blurGapBridge);
 
       this.ctx.fill();
     }
@@ -124,17 +132,11 @@ export default class ProjectorShadow {
     if (!directionBottomEnabled) {
       this.ctx.beginPath();
 
-      this.ctx.moveTo(0, scaleH * (edge.h + video.h + edge.h));
-      this.ctx.lineTo(scaleW * edge.w, scaleH * (edge.h + video.h));
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w / 2),
-        scaleH * (edge.h + video.h / 2)
-      );
-      this.ctx.lineTo(scaleW * (edge.w + video.w), scaleH * (edge.h + video.h));
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w + edge.w),
-        scaleH * (edge.h + video.h + edge.h)
-      );
+      this.ctx.moveTo(canvasLeft - blurGapBridge, canvasBottom);
+      this.ctx.lineTo(videoLeft - blurGapBridge, videoBottom);
+      this.ctx.lineTo(videoCenterX, videoCenterY);
+      this.ctx.lineTo(videoRight + blurGapBridge, videoBottom);
+      this.ctx.lineTo(canvasRight + blurGapBridge, canvasBottom);
 
       this.ctx.fill();
     }
@@ -142,17 +144,16 @@ export default class ProjectorShadow {
     if (!directionLeftEnabled) {
       this.ctx.beginPath();
 
-      this.ctx.moveTo(0, 0);
-      this.ctx.lineTo(scaleW * edge.w, scaleH * edge.h);
-      this.ctx.lineTo(
-        scaleW * (edge.w + video.w / 2),
-        scaleH * (edge.h + video.h / 2)
-      );
-      this.ctx.lineTo(scaleW * edge.w, scaleH * (edge.h + video.h));
-      this.ctx.lineTo(0, scaleH * (edge.h + video.h + edge.h));
+      this.ctx.moveTo(canvasLeft, canvasTop - blurGapBridge);
+      this.ctx.lineTo(videoLeft, videoTop - blurGapBridge);
+      this.ctx.lineTo(videoCenterX, videoCenterY);
+      this.ctx.lineTo(videoLeft, videoBottom + blurGapBridge);
+      this.ctx.lineTo(canvasLeft, canvasBottom + blurGapBridge);
 
       this.ctx.fill();
     }
+
+    this.ctx.filter = 'none';
 
     this.cacheKey = cacheKey;
   }
@@ -178,7 +179,7 @@ export default class ProjectorShadow {
     const points = [
       0,
       ...keyframes.map((e) =>
-        Math.max(0, edge - edge * e.p - edge * fadeOutFrom * (1 - e.p))
+        Math.max(0, edge - edge * e.p - edge * fadeOutFrom * (1 - e.p)),
       ),
       edge - edge * fadeOutFrom,
       edge + size + edge * fadeOutFrom,
@@ -187,8 +188,8 @@ export default class ProjectorShadow {
         .map((e) =>
           Math.min(
             edge + size + edge,
-            edge + size + edge * e.p + edge * fadeOutFrom * (1 - e.p)
-          )
+            edge + size + edge * e.p + edge * fadeOutFrom * (1 - e.p),
+          ),
         ),
       edge + size + edge,
     ];
@@ -244,7 +245,7 @@ export default class ProjectorShadow {
       0,
       0,
       horizontal ? WIDTH : 0,
-      !horizontal ? HEIGHT : 0
+      !horizontal ? HEIGHT : 0,
     );
 
     for (let i = 0; i < gradientStops.length; i++) {
