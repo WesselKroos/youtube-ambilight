@@ -1,7 +1,7 @@
 import { wrapErrorHandler } from '../errors/generic';
 import { extensionId, isSameWindowMessage } from './utils';
 
-class ContentScript {
+class IsolatedScript {
   globalListener;
   listeners = [];
 
@@ -10,13 +10,13 @@ class ContentScript {
     if (!this.globalListener) {
       // console.log('content addMessageListenerGlobal')
       this.globalListener = wrapErrorHandler(
-        function contentScriptMessageListenerGlobal(event) {
+        function isolatedScriptMessageListenerGlobal(event) {
           if (!event.detail || typeof event.detail !== 'string') return;
           const detail = JSON.parse(event.detail);
-          // console.log('received in injectedScript', event.detail?.type, event.detail?.contentScript, event, '|', event.detail?.injectedScript);
+          // console.log('received in mainScript', event.detail?.type, event.detail?.isolatedScript, event, '|', event.detail?.mainScript);
           if (
             !isSameWindowMessage ||
-            detail?.contentScript !== extensionId ||
+            detail?.isolatedScript !== extensionId ||
             !detail?.type
           )
             return;
@@ -25,20 +25,20 @@ class ContentScript {
             listener(detail);
           }
         }.bind(this),
-        true
+        true,
       );
       document.addEventListener('ytal-message', this.globalListener);
     }
 
     const listener = wrapErrorHandler(
-      function contentScriptMessageListener(detail) {
+      function isolatedScriptMessageListener(detail) {
         // console.log('content message?', type, event.detail?.type)
         if (detail.type !== type) return;
 
         // console.log('content message!', type)
         handler(detail?.message);
       }.bind(this),
-      true
+      true,
     );
 
     this.listeners.push(listener);
@@ -64,11 +64,11 @@ class ContentScript {
       detail: JSON.stringify({
         type,
         message,
-        injectedScript: extensionId,
+        mainScript: extensionId,
       }),
     });
-    // console.log('dispatched from injectedScript', type, extensionId);
+    // console.log('dispatched from mainScript', type, extensionId);
     return document.dispatchEvent(event);
   };
 }
-export const contentScript = new ContentScript();
+export const isolatedScript = new IsolatedScript();

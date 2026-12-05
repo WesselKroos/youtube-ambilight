@@ -1,7 +1,7 @@
 import { wrapErrorHandler } from '../errors/generic';
 import { extensionId, isSameWindowMessage } from './utils';
 
-class InjectedScript {
+class MainScript {
   globalListener;
   listeners = [];
 
@@ -10,13 +10,13 @@ class InjectedScript {
     if (!this.globalListener) {
       // console.log('injected addMessageListenerGlobal')
       this.globalListener = wrapErrorHandler(
-        function injectedScriptMessageListenerGlobal(event) {
+        function mainScriptMessageListenerGlobal(event) {
           if (!event.detail || typeof event.detail !== 'string') return;
           const detail = JSON.parse(event.detail);
-          // console.log('received in contentScript', event.detail?.type, event.detail?.injectedScript, event, '|', event.detail?.contentScript);
+          // console.log('received in isolatedScript', event.detail?.type, event.detail?.mainScript, event, '|', event.detail?.isolatedScript);
           if (
             !isSameWindowMessage ||
-            detail?.injectedScript !== extensionId ||
+            detail?.mainScript !== extensionId ||
             !detail?.type
           )
             return;
@@ -25,20 +25,20 @@ class InjectedScript {
             listener(detail);
           }
         }.bind(this),
-        true
+        true,
       );
       document.addEventListener('ytal-message', this.globalListener);
     }
 
     const listener = wrapErrorHandler(
-      function injectedScriptMessageListener(detail) {
+      function mainScriptMessageListener(detail) {
         // console.log('injected message?', type, event.detail?.type)
         if (detail.type !== type) return;
 
         // console.log('injected message!', type)
         handler(detail?.message);
       }.bind(this),
-      true
+      true,
     );
 
     this.listeners.push(listener);
@@ -65,10 +65,10 @@ class InjectedScript {
       detail: JSON.stringify({
         type,
         message,
-        contentScript: extensionId,
+        isolatedScript: extensionId,
       }),
     });
-    // console.log('dispatched from contentScript', type, extensionId);
+    // console.log('dispatched from isolatedScript', type, extensionId);
     return document.dispatchEvent(event);
   }
 
@@ -77,21 +77,21 @@ class InjectedScript {
       try {
         const receivedMessage = function reveicedMessage(message) {
           clearTimeout(timeoutId);
-          injectedScript.removeMessageListener(changedListener);
+          mainScript.removeMessageListener(changedListener);
           resolve(message);
         }.bind(this);
 
         const receiveMessageTimeout = function receiveMessageTimeout() {
           console.warn(
-            `Never received a response message for "${type}" after ${timeout}ms`
+            `Never received a response message for "${type}" after ${timeout}ms`,
           );
           receivedMessage();
         }.bind(this);
 
         const timeoutId = setTimeout(receiveMessageTimeout, timeout); // Fallback in case messaging fails
-        const changedListener = injectedScript.addMessageListener(
+        const changedListener = mainScript.addMessageListener(
           type,
-          receivedMessage
+          receivedMessage,
         );
       } catch (ex) {
         reject(ex);
@@ -104,4 +104,4 @@ class InjectedScript {
     return await receiveMessagePromise;
   };
 }
-export const injectedScript = new InjectedScript();
+export const mainScript = new MainScript();

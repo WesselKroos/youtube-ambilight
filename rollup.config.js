@@ -20,7 +20,7 @@ const injectNoiseVars = () => {
   const cssPath = './dist/styles/content.css';
   if (!fs.existsSync(cssPath)) {
     throw new Error(
-      'dist/styles/content.css not found. Run "npm run build:styles" before rollup.'
+      'dist/styles/content.css not found. Run "npm run build:styles" before rollup.',
     );
   }
 
@@ -35,18 +35,21 @@ const injectNoiseVars = () => {
 
   const css = fs.readFileSync(cssPath, 'utf8');
   const marker = new RegExp(
-    `${escapeRegExp(NOISE_START)}[\\s\\S]*?${escapeRegExp(NOISE_END)}`
+    `${escapeRegExp(NOISE_START)}[\\s\\S]*?${escapeRegExp(NOISE_END)}`,
   );
 
   if (!marker.test(css)) {
     throw new Error(
-      `Markers not found in ${cssPath}. Check content.scss and that Sass output is not compressed.`
+      `Markers not found in ${cssPath}. Check content.scss and that Sass output is not compressed.`,
     );
   }
 
   fs.writeFileSync(
     cssPath,
-    css.replace(marker, () => `${NOISE_START}\n  ${declarations}\n  ${NOISE_END}`)
+    css.replace(
+      marker,
+      () => `${NOISE_START}\n  ${declarations}\n  ${NOISE_END}`,
+    ),
   );
 };
 injectNoiseVars();
@@ -104,8 +107,8 @@ const common = {
 const scripts = [
   'background',
   'options',
-  'content',
-  'injected',
+  'content-isolated',
+  'content-main',
   'live-chat',
 ];
 
@@ -123,6 +126,6 @@ export default scripts.map((script) =>
           .replaceAll(/.*\/\/ eslint-disable.*/g, ''),
       },
     },
-    common
-  )
+    common,
+  ),
 );

@@ -21,9 +21,7 @@ import {
   setStyleProperty,
   setWarning,
 } from './generic';
-import {
-  parseSettingsToSentry,
-} from './errors/sentry-reporter';
+import { parseSettingsToSentry } from './errors/sentry-reporter';
 import BarDetection from './bar-detection';
 import Settings, {
   DEBANDING_BLEND_MODE_LCD,
@@ -42,7 +40,7 @@ import {
 import Theming from './theming';
 import Stats from './stats';
 import { getBrowser } from './utils';
-import { injectedScript } from './messaging/injected';
+import { mainScript } from './messaging/content-main';
 import { getNodeTreeString, getPageElems } from './errors/dom';
 import { catchError, wrapErrorHandler } from './errors/generic';
 
@@ -128,17 +126,21 @@ export default class Ambientlight {
       await this.initListeners();
 
       new Promise((resolve) =>
-        wrapErrorHandler(function activateSettingsMenu() {
-          this.initializedTime = performance.now();
-          this.settings.onLoaded();
-          resolve();
-        }.bind(this))()
+        wrapErrorHandler(
+          function activateSettingsMenu() {
+            this.initializedTime = performance.now();
+            this.settings.onLoaded();
+            resolve();
+          }.bind(this),
+        )(),
       );
 
       if (this.settings.enabled) {
-        await wrapErrorHandler(async function enableFirstTime(){
-          await this.enable(true);
-        }.bind(this))();
+        await wrapErrorHandler(
+          async function enableFirstTime() {
+            await this.enable(true);
+          }.bind(this),
+        )();
       }
 
       return this;
@@ -149,7 +151,7 @@ export default class Ambientlight {
     return document.querySelector(
       watchSelectors
         .map((selector) => `${selector} #player-container-inner`)
-        .join(', ')
+        .join(', '),
     );
   }
 
@@ -157,7 +159,7 @@ export default class Ambientlight {
     return document.querySelector(
       watchSelectors
         .map((selector) => `${selector} #full-bleed-container`)
-        .join(', ')
+        .join(', '),
     );
   }
 
@@ -174,7 +176,7 @@ export default class Ambientlight {
       this._thumbnailOverlayElem = document.querySelector(
         watchSelectors
           .map((selector) => `${selector} .ytp-cued-thumbnail-overlay`)
-          .join(', ')
+          .join(', '),
       );
     return this._thumbnailOverlayElem;
   }
@@ -183,7 +185,7 @@ export default class Ambientlight {
     this.videoPlayerElem = videoElem.closest('.html5-video-player');
     if (!this.videoPlayerElem) {
       const error = new Error(
-        'Cannot find videoPlayerElem: .html5-video-player'
+        'Cannot find videoPlayerElem: .html5-video-player',
       );
       error.details = getPageElems();
       error.details.videoIsInDocument = document.contains(videoElem);
@@ -201,11 +203,11 @@ export default class Ambientlight {
     this.videoContainerElem = videoElem.closest('.html5-video-container');
 
     this.settingsMenuBtnParent = this.videoPlayerElem.querySelector(
-      '.ytp-right-controls, .ytp-chrome-controls > *:last-child'
+      '.ytp-right-controls, .ytp-chrome-controls > *:last-child',
     );
     if (!this.settingsMenuBtnParent) {
       const error = new Error(
-        'Cannot find settingsMenuBtnParent: .ytp-right-controls, .ytp-chrome-controls > *:last-child'
+        'Cannot find settingsMenuBtnParent: .ytp-right-controls, .ytp-chrome-controls > *:last-child',
       );
       error.details = getPageElems();
       setWarning(`Failed to load.\n${error.message}`);
@@ -239,8 +241,7 @@ export default class Ambientlight {
   shouldDrawDirectlyFromVideoElem = () =>
     this.enableMozillaBugReadPixelsWorkaround &&
     this.projector.webGLVersion === 2 &&
-    !this.settings.flickerReduction // requires a videobuffer
-    ;
+    !this.settings.flickerReduction; // requires a videobuffer
 
   // FireFox workaround: Force to rerender the outer blur of the canvasses
   // https://bugzilla.mozilla.org/show_bug.cgi?id=1606251
@@ -267,7 +268,7 @@ export default class Ambientlight {
   applyChromiumBug1142112Workaround() {
     if (!this.enableChromiumBug1142112Workaround) return;
 
-    injectedScript.postMessage('apply-chromium-bug-1142112-workaround');
+    mainScript.postMessage('apply-chromium-bug-1142112-workaround');
   }
 
   // Chromium workaround: Force to render the blur originating from the canvasses past the browser window
@@ -330,7 +331,7 @@ export default class Ambientlight {
     this.videoElem.classList.toggle(
       'ambientlight__chromium-bug-direct-video-overlay-workaround',
       this.enableChromiumBugDirectVideoOverlayWorkaround &&
-        this.settings.chromiumDirectVideoOverlayWorkaround
+        this.settings.chromiumDirectVideoOverlayWorkaround,
     );
   }
 
@@ -371,7 +372,7 @@ export default class Ambientlight {
             elem.parentElement.removeChild(elem);
           }
         }.bind(this),
-        true
+        true,
       );
 
       const observer = new MutationObserver(
@@ -390,8 +391,8 @@ export default class Ambientlight {
               update(isPlaying);
             }
           }.bind(this),
-          true
-        )
+          true,
+        ),
       );
       observer.observe(this.videoPlayerElem, {
         attributes: true,
@@ -408,7 +409,7 @@ export default class Ambientlight {
       update(this.videoPlayerElem.classList.contains('playing-mode'));
     } catch (ex) {
       console.warn(
-        'applyChromiumBugVideoJitterWorkaround error. Continuing ambientlight initialization...'
+        'applyChromiumBugVideoJitterWorkaround error. Continuing ambientlight initialization...',
       );
       catchError(ex);
       this.enableChromiumBugVideoJitterWorkaround = false; // Prevent retries
@@ -438,11 +439,11 @@ export default class Ambientlight {
       });
 
       await new Promise((resolve) =>
-        requestIdleCallback(resolve, { timeout: 1000 })
+        requestIdleCallback(resolve, { timeout: 1000 }),
       ); // Buffering/rendering budget for low-end devices
     } else {
       await new Promise((resolve) =>
-        requestIdleCallback(resolve, { timeout: 2000 })
+        requestIdleCallback(resolve, { timeout: 2000 }),
       ); // Buffering/rendering budget for low-end devices
     }
 
@@ -482,7 +483,7 @@ export default class Ambientlight {
           this.resetAverageVideoFramesDifference();
         },
         undefined,
-        true
+        true,
       );
       on(
         document,
@@ -493,7 +494,7 @@ export default class Ambientlight {
           this.calculateAverageVideoFramesDifference();
         },
         undefined,
-        true
+        true,
       );
     } catch (ex) {
       catchError(ex);
@@ -513,8 +514,8 @@ export default class Ambientlight {
     if (!this.settings.energySaver || !this.videoPlayerElem) return;
 
     try {
-      const format = await injectedScript.postAndReceiveMessage(
-        'player-storyboard-format'
+      const format = await mainScript.postAndReceiveMessage(
+        'player-storyboard-format',
       );
       if (!format) return;
 
@@ -607,7 +608,7 @@ export default class Ambientlight {
           'Unable to display an ambient light because YouTube has applied DRM protection to this video',
           true,
           true,
-          'encrypted'
+          'encrypted',
         );
       },
       loadeddata: async () => {
@@ -713,7 +714,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         {
           rootMargin: '-70px 0px 0px 0px', // masthead height (56px) + additional pixel to be safe
           threshold: 0.0001, // Because sometimes a pixel in not visible on screen but the intersectionRatio is already 0
-        }
+        },
       );
     }
     this.videoObserver.observe(this.videoElem);
@@ -739,7 +740,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         document.head?.querySelector('meta[name="keywords"]')?.content ?? '';
       if (
         !this.ytScalingBaseKeywords.some((baseKeyword) =>
-          keywords.includes(baseKeyword)
+          keywords.includes(baseKeyword),
         )
       )
         return;
@@ -749,14 +750,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         keywords = keywords.filter(
           (keyword) =>
             !this.ytScalingBaseKeywords.some((baseKeyword) =>
-              keyword.startsWith(baseKeyword)
-            )
+              keyword.startsWith(baseKeyword),
+            ),
         );
       }
       keywords = keywords.join(',');
-      injectedScript.postMessage(
+      mainScript.postMessage(
         'video-player-update-video-data-keywords',
-        keywords
+        keywords,
       );
     } catch (ex) {
       catchError(ex);
@@ -769,7 +770,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       return;
     }
 
-    await injectedScript.postAndReceiveMessage('video-player-set-size');
+    await mainScript.postAndReceiveMessage('video-player-set-size');
   };
 
   async initListeners() {
@@ -792,7 +793,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       document,
       'visibilitychange',
       this.handleDocumentVisibilityChange,
-      false
+      false,
     );
     on(
       document,
@@ -800,7 +801,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       async function fullscreenchange() {
         await this.updateSizes();
       }.bind(this),
-      false
+      false,
     );
 
     on(document, 'keydown', this.handleKeyDown);
@@ -825,7 +826,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         }, true),
         {
           threshold: 0.0001, // Because sometimes a pixel in not visible on screen but the intersectionRatio is already 0
-        }
+        },
       );
       this.topElemObserver.observe(this.topElem);
       this.atTop = window.scrollY === 0;
@@ -853,8 +854,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           previousHtmlRect = rect;
           this.resize(); // Because the video position could be shifted
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     this.htmlResizeObserver.observe(document.documentElement);
 
@@ -891,14 +892,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             this.videoPlayerResizeToFullscreen
               ? 0
               : this.videoPlayerResizeFromFullscreen
-              ? 0
-              : 0
+                ? 0
+                : 0,
           );
           this.videoPlayerResizeFromFullscreen = false;
           this.videoPlayerResizeToFullscreen = false;
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     this.videoPlayerResizeObserver.observe(this.videoPlayerElem);
 
@@ -925,12 +926,12 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           previousVideoRect = rect;
           this.resize();
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     this.videoResizeObserver.observe(this.videoElem);
 
-    injectedScript.addMessageListener('sizes-changed', () => {
+    mainScript.addMessageListener('sizes-changed', () => {
       this.sizesChanged = true;
     });
 
@@ -961,8 +962,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             await this.optionalFrame();
           }
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     this.updateIsVideoHiddenOnWatchPage();
 
@@ -984,8 +985,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           await this.updateView();
           await this.optionalFrame();
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     const playerContainersObserverOptions = {
       childList: true,
@@ -995,14 +996,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (playerTheaterContainerElem) {
       playerContainersObserver.observe(
         playerTheaterContainerElem,
-        playerContainersObserverOptions
+        playerContainersObserverOptions,
       );
     }
     const playerSmallContainerElem = this.playerSmallContainerElem;
     if (playerSmallContainerElem) {
       playerContainersObserver.observe(
         playerSmallContainerElem,
-        playerContainersObserverOptions
+        playerContainersObserverOptions,
       );
     }
 
@@ -1110,7 +1111,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           // Set canvas sizes & textures to 1x1 to clear GPU memory
           this.clear();
         }.bind(this),
-        3000
+        3000,
       );
     } else {
       this.pageShownTime = performance.now();
@@ -1158,7 +1159,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         } else {
           window.scrollTo(window.scrollX, startTop);
         }
-      }.bind(this)
+      }.bind(this),
     );
   };
 
@@ -1202,7 +1203,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       !this.crossOriginApplied
     ) {
       console.warn(
-        `Detected cross origin video. Applying workaround... ${this.videoElem.src}, ${this.videoElem.crossOrigin}`
+        `Detected cross origin video. Applying workaround... ${this.videoElem.src}, ${this.videoElem.crossOrigin}`,
       );
       this.crossOriginApplied = true;
 
@@ -1211,14 +1212,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this.videoElem.crossOrigin = 'use-credentials';
 
         // Refresh auto quality setting range above 480p
-        await injectedScript.postAndReceiveMessage(
-          'video-player-reload-video-by-id'
+        await mainScript.postAndReceiveMessage(
+          'video-player-reload-video-by-id',
         );
 
         this.videoElem.currentTime = currentTime;
       } catch {
         console.warn(
-          `Detected cross origin video. Failed to apply workaround...  ${this.videoElem.src}, ${this.videoElem.crossOrigin}`
+          `Detected cross origin video. Failed to apply workaround...  ${this.videoElem.src}, ${this.videoElem.crossOrigin}`,
         );
       }
     }
@@ -1259,7 +1260,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (this.enableChromiumBug1123708Workaround) {
       this.chromiumBug1123708WorkaroundElem = new Canvas(1, 1, true);
       this.chromiumBug1123708WorkaroundElem.classList.add(
-        'ambientlight__chromium-bug-1123708-workaround'
+        'ambientlight__chromium-bug-1123708-workaround',
       );
       this.filterElem.prepend(this.chromiumBug1123708WorkaroundElem);
     }
@@ -1318,7 +1319,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           this,
           this.projectorListElem,
           this.initProjectorListeners,
-          this.settings
+          this.settings,
         );
       } catch (ex) {
         this.projector = undefined;
@@ -1337,7 +1338,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this,
         this.projectorListElem,
         this.initProjectorListeners,
-        this.settings
+        this.settings,
       );
     }
     this.initProjectorListeners();
@@ -1362,7 +1363,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         }, true),
         {
           threshold: 0.0001, // Because sometimes a pixel in not visible on screen but the intersectionRatio is already 0
-        }
+        },
       );
     }
     this.ambientlightObserver.observe(this.projector.boundaryElem);
@@ -1383,11 +1384,11 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           1,
           1,
           this,
-          this.settings
+          this.settings,
         );
         projectorsBufferCtx = await projectorsBufferElem.getContext(
           '2d',
-          ctxOptions
+          ctxOptions,
         );
 
         if (this.settings.webGLCrashDate) {
@@ -1429,7 +1430,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const hdrProjectorsBufferElem = new SafeOffscreenCanvas(1, 1, true);
     const hdrProjectorsBufferCtx = hdrProjectorsBufferElem.getContext(
       '2d',
-      ctxOptions
+      ctxOptions,
     );
 
     if (hdrProjectorsBufferElem.tagName === 'CANVAS') {
@@ -1445,7 +1446,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     this.settings = await new Settings(
       this,
       this.settingsMenuBtnParent,
-      this.videoPlayerElem
+      this.videoPlayerElem,
     );
     parseSettingsToSentry(this.settings);
   }
@@ -1464,7 +1465,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const previousProjectorsBufferElem = new Canvas(
       this.projectorBuffer.elem.width,
       this.projectorBuffer.elem.height,
-      true
+      true,
     );
     if (previousProjectorsBufferElem.tagName === 'CANVAS') {
       this.buffersWrapperElem.appendChild(previousProjectorsBufferElem);
@@ -1478,7 +1479,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const blendedProjectorsBufferElem = new Canvas(
       this.projectorBuffer.elem.width,
       this.projectorBuffer.elem.height,
-      true
+      true,
     );
     if (blendedProjectorsBufferElem.tagName === 'CANVAS') {
       this.buffersWrapperElem.appendChild(blendedProjectorsBufferElem);
@@ -1494,7 +1495,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const videoOverlayBufferElem = new Canvas(
       this.srcVideoOffset.width,
       this.srcVideoOffset.height,
-      true
+      true,
     );
     if (videoOverlayBufferElem.tagName === 'CANVAS') {
       this.buffersWrapperElem.appendChild(videoOverlayBufferElem);
@@ -1507,7 +1508,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const previousVideoOverlayBufferElem = new Canvas(
       this.srcVideoOffset.width,
       this.srcVideoOffset.height,
-      true
+      true,
     );
     if (previousVideoOverlayBufferElem.tagName === 'CANVAS') {
       this.buffersWrapperElem.appendChild(previousVideoOverlayBufferElem);
@@ -1554,7 +1555,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       2,
       Math.round(this.settings.spread / this.settings.edge) +
         this.innerStrength +
-        1
+        1,
     );
     if (this.projector.recreate) {
       this.projector.recreate(this.levels);
@@ -1607,7 +1608,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   updateVideoScale() {
     let videoScale = this.isVrVideo
       ? 100
-      : this.settings[`videoScale.${this.view}`] ?? 100;
+      : (this.settings[`videoScale.${this.view}`] ?? 100);
 
     if (
       this.settings.detectVideoFillScaleEnabled &&
@@ -1650,7 +1651,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     setStyleProperty(
       document.body,
       '--ytal-html5-video-player-overflow',
-      this.videoScale > 100 ? 'visible' : ''
+      this.videoScale > 100 ? 'visible' : '',
     );
   }
 
@@ -1680,16 +1681,16 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.settings.setWarning(
         'Ambient light does not support VR videos',
         false,
-        false
+        false,
       );
     } else {
       this.vrVideoElem = this.videoPlayerElem.querySelector('.webgl canvas');
       this.vrVideoElem.dataset.ytalElem = 'vr-video';
-      this.nextVrFrameListener = injectedScript.addMessageListener(
+      this.nextVrFrameListener = mainScript.addMessageListener(
         'next-vr-frame',
-        this.drawVR
+        this.drawVR,
       );
-      injectedScript.postMessage('init-vr-video');
+      mainScript.postMessage('init-vr-video');
     }
 
     this.settings.updateVisibility();
@@ -1697,10 +1698,10 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
   disposeVR = () => {
     if (this.nextVrFrameListener) {
-      injectedScript.removeMessageListener(this.nextVrFrameListener);
+      mainScript.removeMessageListener(this.nextVrFrameListener);
       this.nextVrFrameListener = undefined;
     }
-    injectedScript.postMessage('dispose-vr-video');
+    mainScript.postMessage('dispose-vr-video');
 
     this.vrVideoElem = undefined;
     if (getBrowser() === 'Firefox') {
@@ -1716,7 +1717,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
   updateView = async (skipUpdateImmersiveMode = false) => {
     const isVrVideo = this.videoPlayerElem?.classList?.contains(
-      'ytp-webgl-spherical'
+      'ytp-webgl-spherical',
     );
     if (isVrVideo != this.isVrVideo) {
       this.isVrVideo = isVrVideo;
@@ -1783,14 +1784,20 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   };
 
   isInEnabledView = () => {
-    const chargingOrEnabledWhileDischarging = (this.settings.enableWhileDischarging ?? true) || (this.battery?.charging ?? true);
+    const chargingOrEnabledWhileDischarging =
+      (this.settings.enableWhileDischarging ?? true) ||
+      (this.battery?.charging ?? true);
     if (!chargingOrEnabledWhileDischarging) return false;
 
     const enableInViews = this.settings.enableInViews;
-    const enabledInView = (this.view === VIEW_SMALL) ? enableInViews <= 2
-      : (this.view === VIEW_THEATER) ? enableInViews === 0 || (enableInViews >= 2 && enableInViews <= 4)
-      : (this.view === VIEW_FULLSCREEN) ? enableInViews === 0 || enableInViews >= 4
-      : false;
+    const enabledInView =
+      this.view === VIEW_SMALL
+        ? enableInViews <= 2
+        : this.view === VIEW_THEATER
+          ? enableInViews === 0 || (enableInViews >= 2 && enableInViews <= 4)
+          : this.view === VIEW_FULLSCREEN
+            ? enableInViews === 0 || enableInViews >= 4
+            : false;
 
     if (isEmbedPageUrl) {
       return (
@@ -1857,14 +1864,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         scale(${this.clippedVideoScale[0]}, ${this.clippedVideoScale[1]})
       `;
       const videoClipScale = this.clippedVideoScale.map(
-        (scale) => Math.round(1000 * (1 / scale)) / 1000
+        (scale) => Math.round(1000 * (1 / scale)) / 1000,
       );
       setStyleProperty(
         videoParentElem,
         '--video-transform',
         `translate(${-left}px, ${-top}px) scale(${videoClipScale[0]}, ${
           videoClipScale[1]
-        })`
+        })`,
       );
     } else {
       this.resetVideoParentElemStyle();
@@ -1879,7 +1886,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     }
 
     this.videoOffset = this.getElemRect(
-      this.isVrVideo ? this.vrVideoElem : this.videoElem
+      this.isVrVideo ? this.vrVideoElem : this.videoElem,
     );
     this.isFillingFullscreen =
       this.isFullscreen &&
@@ -1897,15 +1904,15 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       return false; //Not ready
 
     const unscaledWidth = Math.round(
-      this.videoOffset.width / (this.videoScale / 100)
+      this.videoOffset.width / (this.videoScale / 100),
     );
     const unscaledHeight = Math.round(
-      this.videoOffset.height / (this.videoScale / 100)
+      this.videoOffset.height / (this.videoScale / 100),
     );
     const unscaledLeft = Math.round(
       this.videoOffset.left +
         window.scrollX -
-        (unscaledWidth - this.videoOffset.width) / 2
+        (unscaledWidth - this.videoOffset.width) / 2,
     );
     const scrollYCorrection =
       this.ytdWatchElem?.tagName === 'YTD-WATCH-FIXIE' &&
@@ -1915,7 +1922,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const unscaledTop = Math.round(
       this.videoOffset.top -
         scrollYCorrection -
-        (unscaledHeight - this.videoOffset.height) / 2
+        (unscaledHeight - this.videoOffset.height) / 2,
     );
 
     this.projectorsElem.style.left = `${unscaledLeft}px`;
@@ -1944,12 +1951,12 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.videoShadowElem.style.transform = `
         translate3d(0,0,0)
         translate(${unscaledWidth * this.barsClip[0]}px, ${
-        unscaledHeight * this.barsClip[1]
-      }px)
+          unscaledHeight * this.barsClip[1]
+        }px)
         scale(${this.videoScale / 100})
       `;
       this.videoShadowElem.style.borderRadius = this.ytdPlayerElem
-        ? getComputedStyle(this.ytdPlayerElem).borderRadius ?? ''
+        ? (getComputedStyle(this.ytdPlayerElem).borderRadius ?? '')
         : '';
     } else {
       this.videoShadowElem.style.display = '';
@@ -1968,7 +1975,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       ${
         !this.settings.webGL && blur != 0
           ? `blur(${Math.round(
-              this.videoOffset.height * 0.0025 * this.settings.blur2
+              this.videoOffset.height * 0.0025 * this.settings.blur2,
             )}px)`
           : ''
       }
@@ -1999,33 +2006,33 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this.settings.detectVerticalBarSizeEnabled
           ? 256
           : relativeBlur >= 20
-          ? 128
-          : relativeBlur >= 10
-          ? 192
-          : 256);
+            ? 128
+            : relativeBlur >= 10
+              ? 192
+              : 256);
       if (this.settings.spread > 200) pMinSize = pMinSize / 2;
 
       pScale = Math.min(
         0.5,
         Math.max(
           pMinSize / this.srcVideoOffset.width,
-          pMinSize / this.srcVideoOffset.height
+          pMinSize / this.srcVideoOffset.height,
         ),
         Math.min(
           1024 / this.srcVideoOffset.width,
-          1024 / this.srcVideoOffset.height
-        )
+          1024 / this.srcVideoOffset.height,
+        ),
       );
     } else {
       // A size of 512 videoWidth/videoHeight is required to prevent pixel flickering because CanvasContext2D uses no mipmaps
       // A CanvasContext2D size of > 256 is required to enable GPU acceleration in Chrome
       const pMinSize = Math.max(
         257,
-        Math.min(512, this.srcVideoOffset.width, this.srcVideoOffset.height)
+        Math.min(512, this.srcVideoOffset.width, this.srcVideoOffset.height),
       );
       pScale = Math.max(
         pMinSize / this.srcVideoOffset.width,
-        pMinSize / this.srcVideoOffset.height
+        pMinSize / this.srcVideoOffset.height,
       );
     }
     const p = {
@@ -2041,11 +2048,11 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (this.projector.webGLVersion === 1) {
       const pbSize = Math.min(
         512,
-        Math.max(this.srcVideoOffset.width, this.srcVideoOffset.height)
+        Math.max(this.srcVideoOffset.width, this.srcVideoOffset.height),
       );
       const pbSizePowerOf2 = Math.pow(
         2,
-        1 + Math.ceil(Math.log(pbSize / 2) / Math.log(2))
+        1 + Math.ceil(Math.log(pbSize / 2) / Math.log(2)),
       ); // projectorBuffer size must always be a power of 2 for WebGL1 mipmap generation in projector
       this.projectorBuffer.elem.width = pbSizePowerOf2;
       this.projectorBuffer.elem.height = pbSizePowerOf2;
@@ -2098,14 +2105,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         if (!this.videoContainerElemMissingThrown) {
           catchError(
             new Error(
-              'VideoOverlayEnabled but the .html5-video-container element does not exist'
-            )
+              'VideoOverlayEnabled but the .html5-video-container element does not exist',
+            ),
           );
           this.videoContainerElemMissingThrown = true;
         }
         this.videoContainerElemMissingWarning = true;
         this.settings.setWarning(
-          'Unable to sync the video with the ambient light. The html5-video-container element does not exist on the page. This is likely due to a update of the YouTube design. This will probably soon be fixed in a new version.'
+          'Unable to sync the video with the ambient light. The html5-video-container element does not exist on the page. This is likely due to a update of the YouTube design. This will probably soon be fixed in a new version.',
         );
       }
     } else if (
@@ -2131,9 +2138,12 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     if (this.chromiumBug477806716WorkaroundElem) {
       const debandingStrength = parseFloat(this.settings.debandingStrength);
-      const shouldShow = debandingStrength && this.isFullscreen && !this.isFillingFullscreen;
+      const shouldShow =
+        debandingStrength && this.isFullscreen && !this.isFillingFullscreen;
       if (shouldShow && !this.chromiumBug477806716WorkaroundElem.isConnected) {
-        this.videoContainerElem.appendChild(this.chromiumBug477806716WorkaroundElem);
+        this.videoContainerElem.appendChild(
+          this.chromiumBug477806716WorkaroundElem,
+        );
       }
       if (!shouldShow && this.chromiumBug477806716WorkaroundElem.isConnected) {
         this.chromiumBug477806716WorkaroundElem.remove();
@@ -2151,14 +2161,14 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           videoOverlayWidth = Math.min(
             this.srcVideoOffset.width,
             Math.round(
-              parseInt(this.videoElem.style.width) * window.devicePixelRatio
-            ) || this.videoElem.clientWidth
+              parseInt(this.videoElem.style.width) * window.devicePixelRatio,
+            ) || this.videoElem.clientWidth,
           );
           videoOverlayHeight = Math.min(
             this.srcVideoOffset.height,
             Math.round(
-              parseInt(this.videoElem.style.height) * window.devicePixelRatio
-            ) || this.videoElem.clientHeight
+              parseInt(this.videoElem.style.height) * window.devicePixelRatio,
+            ) || this.videoElem.clientHeight,
           );
         } catch {}
 
@@ -2201,7 +2211,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.ytdWatchElem?.tagName === 'YTD-WATCH-FIXIE' &&
       this.view === VIEW_SMALL;
     const enable = this.settings.fixedPosition || fixedLayout;
-    if(document.body) document.body.toggleAttribute('data-ambientlight-fixed', enable);
+    if (document.body)
+      document.body.toggleAttribute('data-ambientlight-fixed', enable);
   }
 
   updateStyles() {
@@ -2215,7 +2226,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     setStyleProperty(
       document.body,
       '--ytal-page-background-greyness',
-      pageBackgroundGreyness
+      pageBackgroundGreyness,
     );
 
     // Fill transparency
@@ -2231,11 +2242,11 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       setStyleProperty(
         this.mastheadElem,
         '--ytal-fill-opacity',
-        headerFillOpacity
+        headerFillOpacity,
       );
       this.mastheadElem.classList.toggle(
         'ytal-header-transparent',
-        headerFillOpacity !== ''
+        headerFillOpacity !== '',
       );
     }
 
@@ -2251,7 +2262,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       setStyleProperty(
         this.mastheadElem,
         '--ytal-image-opacity',
-        headerImageOpacity
+        headerImageOpacity,
       );
     }
 
@@ -2280,7 +2291,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       const headerShadowOpacity = this.settings.headerShadowOpacity / 100;
       this.mastheadElem.classList.toggle(
         'ytal-header-shadow',
-        headerShadowSize && headerShadowOpacity
+        headerShadowSize && headerShadowOpacity,
       );
 
       const getHeaderFilterShadow = (color) =>
@@ -2292,39 +2303,39 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       setStyleProperty(
         this.mastheadElem,
         `--ytal-filter-shadow`,
-        !textAndBtnOnly ? getHeaderFilterShadow('0,0,0') : ''
+        !textAndBtnOnly ? getHeaderFilterShadow('0,0,0') : '',
       );
       setStyleProperty(
         this.mastheadElem,
         `--ytal-filter-shadow-inverted`,
-        !textAndBtnOnly ? getHeaderFilterShadow('255,255,255') : ''
+        !textAndBtnOnly ? getHeaderFilterShadow('255,255,255') : '',
       );
 
       // Header textAndBtnOnly
       setStyleProperty(
         this.mastheadElem,
         `--ytal-button-shadow`,
-        textAndBtnOnly ? getHeaderFilterShadow('0,0,0') : ''
+        textAndBtnOnly ? getHeaderFilterShadow('0,0,0') : '',
       );
       setStyleProperty(
         this.mastheadElem,
         `--ytal-button-shadow-inverted`,
-        textAndBtnOnly ? getHeaderFilterShadow('255,255,255') : ''
+        textAndBtnOnly ? getHeaderFilterShadow('255,255,255') : '',
       );
 
       setStyleProperty(
         this.mastheadElem,
         '--ytal-text-shadow',
-        textAndBtnOnly ? getHeaderTextShadow('0,0,0') : ''
+        textAndBtnOnly ? getHeaderTextShadow('0,0,0') : '',
       );
       setStyleProperty(
         this.mastheadElem,
         '--ytal-text-shadow-inverted',
-        textAndBtnOnly ? getHeaderTextShadow('255,255,255') : ''
+        textAndBtnOnly ? getHeaderTextShadow('255,255,255') : '',
       );
       this.mastheadElem.toggleAttribute(
         'data-ambientlight-text-shadow',
-        textAndBtnOnly
+        textAndBtnOnly,
       );
     }
 
@@ -2341,40 +2352,41 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     setStyleProperty(
       document.body,
       `--ytal-filter-shadow`,
-      !textAndBtnOnly ? getContentFilterShadow('0,0,0') : ''
+      !textAndBtnOnly ? getContentFilterShadow('0,0,0') : '',
     );
     setStyleProperty(
       document.body,
       `--ytal-filter-shadow-inverted`,
-      !textAndBtnOnly ? getContentFilterShadow('255,255,255') : ''
+      !textAndBtnOnly ? getContentFilterShadow('255,255,255') : '',
     );
 
     // Content textAndBtnOnly
     setStyleProperty(
       document.body,
       `--ytal-button-shadow`,
-      textAndBtnOnly ? getContentFilterShadow('0,0,0') : ''
+      textAndBtnOnly ? getContentFilterShadow('0,0,0') : '',
     );
     setStyleProperty(
       document.body,
       `--ytal-button-shadow-inverted`,
-      textAndBtnOnly ? getContentFilterShadow('255,255,255') : ''
+      textAndBtnOnly ? getContentFilterShadow('255,255,255') : '',
     );
 
     setStyleProperty(
       document.body,
       '--ytal-text-shadow',
-      textAndBtnOnly ? getContentTextShadow('0,0,0') : ''
+      textAndBtnOnly ? getContentTextShadow('0,0,0') : '',
     );
     setStyleProperty(
       document.body,
       '--ytal-text-shadow-inverted',
-      textAndBtnOnly ? getContentTextShadow('255,255,255') : ''
+      textAndBtnOnly ? getContentTextShadow('255,255,255') : '',
     );
-    if(document.body) document.body.toggleAttribute(
-      'data-ambientlight-text-shadow',
-      textAndBtnOnly
-    );
+    if (document.body)
+      document.body.toggleAttribute(
+        'data-ambientlight-text-shadow',
+        textAndBtnOnly,
+      );
 
     // Video shadow
     const videoShadowSize =
@@ -2387,7 +2399,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       '--ytal-video-shadow-background',
       videoShadowSize && videoShadowOpacity
         ? `rgba(0,0,0,${videoShadowOpacity})`
-        : ''
+        : '',
     );
     setStyleProperty(
       document.body,
@@ -2397,12 +2409,12 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           rgba(0,0,0,${videoShadowOpacity}) 0 0 ${videoShadowSize}px,
           rgba(0,0,0,${videoShadowOpacity}) 0 0 ${videoShadowSize}px
         `
-        : ''
+        : '',
     );
 
     // Video Debanding
     const videoDebandingStrength = parseFloat(
-      this.settings.videoDebandingStrength
+      this.settings.videoDebandingStrength,
     );
     if (videoDebandingStrength) {
       if (!this.videoDebandingElem) {
@@ -2411,7 +2423,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       }
       this.videoDebandingElem.setAttribute(
         'style',
-        this.videoElem.getAttribute('style') || ''
+        this.videoElem.getAttribute('style') || '',
       );
       if (!this.videoDebandingElem.isConnected) {
         this.videoContainerElem.appendChild(this.videoDebandingElem);
@@ -2428,20 +2440,18 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       (videoDebandingStrength > 75
         ? 100
         : videoDebandingStrength > 50
-        ? 75
-        : 50);
+          ? 75
+          : 50);
 
     setStyleProperty(
       document.body,
       '--ytal-video-debanding-background',
-      videoDebandingStrength
-        ? `var(--ytal-noise-${videoNoiseImageIndex})`
-        : ''
+      videoDebandingStrength ? `var(--ytal-noise-${videoNoiseImageIndex})` : '',
     );
     setStyleProperty(
       document.body,
       '--ytal-video-debanding-opacity',
-      videoDebandingStrength ? videoNoiseOpacity : ''
+      videoDebandingStrength ? videoNoiseOpacity : '',
     );
 
     // Debanding
@@ -2455,32 +2465,34 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     setStyleProperty(
       document.body,
       '--ytal-debanding-content',
-      debandingStrength ? `''` : ''
+      debandingStrength ? `''` : '',
     );
     setStyleProperty(
       document.body,
       '--ytal-debanding-background',
-      debandingStrength
-        ? `var(--ytal-noise-${noiseImageIndex})`
-        : ''
+      debandingStrength ? `var(--ytal-noise-${noiseImageIndex})` : '',
     );
     setStyleProperty(
       document.body,
       '--ytal-debanding-opacity',
-      debandingStrength ? noiseOpacity : ''
+      debandingStrength ? noiseOpacity : '',
     );
     setStyleProperty(
       document.body,
       '--ytal-debanding-blend-mode',
-      this.settings.debandingBlendMode === DEBANDING_BLEND_MODE_OLED ? 'overlay'
-      : this.settings.debandingBlendMode === DEBANDING_BLEND_MODE_LCD ? ''
-      : ''
+      this.settings.debandingBlendMode === DEBANDING_BLEND_MODE_OLED
+        ? 'overlay'
+        : this.settings.debandingBlendMode === DEBANDING_BLEND_MODE_LCD
+          ? ''
+          : '',
     );
-    
+
     if (this.enableChromiumBug477806716Workaround && debandingStrength) {
       if (!this.chromiumBug477806716WorkaroundElem) {
         this.chromiumBug477806716WorkaroundElem = document.createElement('div');
-        this.chromiumBug477806716WorkaroundElem.classList.add('ambientlight__chromium-bug-477806716-workaround');
+        this.chromiumBug477806716WorkaroundElem.classList.add(
+          'ambientlight__chromium-bug-477806716-workaround',
+        );
       }
     } else if (this.chromiumBug477806716WorkaroundElem) {
       this.chromiumBug477806716WorkaroundElem.remove();
@@ -2555,7 +2567,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       lastScale,
       projectorSize,
       this.barsClip,
-      this.settings
+      this.settings,
     );
   }
 
@@ -2637,7 +2649,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (checkPosition) {
       const projectorsElemRect = this.getElemRect(this.projectorsElem);
       const videoElemRect = this.getElemRect(
-        this.vrVideoElem || this.videoElem
+        this.vrVideoElem || this.videoElem,
       );
       const topExtraOffset =
         !this.isVrVideo && this.settings.horizontalBarsClipPercentage
@@ -2708,7 +2720,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       const realFramerateLimit = this.getRealFramerateLimit();
       const frameRate = Math.min(
         Math.max(this.videoFrameRate || 30),
-        realFramerateLimit
+        realFramerateLimit,
       );
       setTimeout(this.scheduleNextFrameDelayed, frameRate);
     }
@@ -2783,7 +2795,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const realFramerateLimit = this.getRealFramerateLimit();
     this.nextFrameTime = Math.max(
       (this.nextFrameTime || time) + 1000 / realFramerateLimit,
-      time
+      time,
     );
   };
 
@@ -2813,7 +2825,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.settings.webGL && frameFading > frameFadingMax
         ? Math.max(
             1,
-            (frameFadingMax / (frameFading || 1)) * this.settings.framerateLimit
+            (frameFadingMax / (frameFading || 1)) *
+              this.settings.framerateLimit,
           )
         : this.settings.framerateLimit;
     return realFramerateLimit;
@@ -2919,7 +2932,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
       this.afterNextFrameIdleCallback = requestIdleCallback(
         this.afterNextFrame,
-        { timeout: 1000 / 30 }
+        { timeout: 1000 / 30 },
       );
     } catch (ex) {
       this.setDrawWarning(ex);
@@ -2952,7 +2965,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         : `A refresh of the page might help. If not, there could be a specific problem with this YouTube video. Or searching the error message below might help.\n\nError: ${ex.name}\nReason: ${ex.message}`;
 
     this.settings.setWarning(
-      `Failed to display the ambient light\n\n${message}`
+      `Failed to display the ambient light\n\n${message}`,
     );
   };
 
@@ -2986,7 +2999,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             }
             this.stats.update();
           }.bind(this),
-          { timeout: 100 }
+          { timeout: 100 },
         );
       }
     } catch (ex) {
@@ -3019,7 +3032,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         const previous = list[0];
         fps = Math.max(
           0,
-          (count - previous.count) / ((time - previous.time) / 1000)
+          (count - previous.count) / ((time - previous.time) / 1000),
         );
       }
     }
@@ -3050,11 +3063,11 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     const difference = Math.min(
       5,
-      aligableList[aligableList.length - 1].fps - aligableList[0].fps
+      aligableList[aligableList.length - 1].fps - aligableList[0].fps,
     );
     const deleteCount = Math.min(
       aligableList.length - 2,
-      Math.max(0, Math.floor(aligableList.length * (difference / 5) - 2))
+      Math.max(0, Math.floor(aligableList.length * (difference / 5) - 2)),
     );
     if (deleteCount) {
       aligableList.sort((a, b) => a.time - b.time);
@@ -3086,7 +3099,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.getVideoFrameCount(),
       this.videoFrameRate,
       this.videoFrameTime,
-      update
+      update,
     );
     this.videoFrameTime = undefined;
   }
@@ -3099,7 +3112,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.displayFrameCount,
       this.displayFrameRate,
       this.displayFrameTime,
-      update
+      update,
     );
     this.displayFrameTime = undefined;
   };
@@ -3111,7 +3124,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.ambientlightFrameCount,
       this.ambientlightFrameRate,
       this.ambientlightFrameTime,
-      update
+      update,
     );
     this.ambientlightFrameTime = undefined;
   }
@@ -3257,20 +3270,20 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             this.previousVideoOverlayBuffer.ctx.drawImage(
               this.videoOverlayBuffer.elem,
               0,
-              0
+              0,
             );
             this.videoOverlayBuffer.ctx.drawImage(
               this.vrVideoElem ?? this.videoElem,
               0,
               0,
               this.videoOverlayBuffer.elem.width,
-              this.videoOverlayBuffer.elem.height
+              this.videoOverlayBuffer.elem.height,
             );
             if (this.buffersCleared) {
               this.previousVideoOverlayBuffer.ctx.drawImage(
                 this.videoOverlayBuffer.elem,
                 0,
-                0
+                0,
               );
             }
           }
@@ -3280,7 +3293,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
               this.previousProjectorBuffer.ctx.drawImage(
                 this.projectorBuffer.elem,
                 0,
-                0
+                0,
               );
             }
             // Prevent adjusted barsClipPx from leaking previous frame into the frame
@@ -3288,7 +3301,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
               0,
               0,
               this.projectorBuffer.elem.width,
-              this.projectorBuffer.elem.height
+              this.projectorBuffer.elem.height,
             );
 
             this.projectorBuffer.ctx.drawImage(
@@ -3296,13 +3309,13 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
               0,
               0,
               this.projectorBuffer.elem.width,
-              this.projectorBuffer.elem.height
+              this.projectorBuffer.elem.height,
             );
             if (this.buffersCleared) {
               this.previousProjectorBuffer.ctx.drawImage(
                 this.projectorBuffer.elem,
                 0,
-                0
+                0,
               );
             }
           }
@@ -3330,7 +3343,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
                 frameToDrawDuration /
                   (1000 /
                     (this.videoFrameRate /
-                      (this.settings.frameBlendingSmoothness / 100) || 1))
+                      (this.settings.frameBlendingSmoothness / 100) || 1)),
               );
             }
           }
@@ -3353,7 +3366,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             this.videoOverlay.ctx.drawImage(
               this.previousVideoOverlayBuffer.elem,
               0,
-              0
+              0,
             );
           }
           if (alpha > 0.005) {
@@ -3373,7 +3386,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             this.blendedProjectorBuffer.ctx.drawImage(
               this.previousProjectorBuffer.elem,
               0,
-              0
+              0,
             );
           }
           if (alpha > 0.005) {
@@ -3381,7 +3394,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             this.blendedProjectorBuffer.ctx.drawImage(
               this.projectorBuffer.elem,
               0,
-              0
+              0,
             );
           }
           this.blendedProjectorBuffer.ctx.globalAlpha = 1;
@@ -3402,7 +3415,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             0,
             0,
             this.videoOverlay.elem.width,
-            this.videoOverlay.elem.height
+            this.videoOverlay.elem.height,
           );
         }
         this.videoOverlay.ctx.drawImage(
@@ -3410,7 +3423,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           0,
           0,
           this.videoOverlay.elem.width,
-          this.videoOverlay.elem.height
+          this.videoOverlay.elem.height,
         );
       }
 
@@ -3424,7 +3437,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
             0,
             0,
             this.projectorBuffer.elem.width,
-            this.projectorBuffer.elem.height
+            this.projectorBuffer.elem.height,
           );
         }
 
@@ -3481,7 +3494,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this.settings.barSizeDetectionAllowedElementsPercentage || 20,
         this.settings.barSizeDetectionAllowedUnevenBarsPercentage || 20,
         wrapErrorHandler(this.scheduleBarSizeDetectionCallback),
-        this.settings.setWarning
+        this.settings.setWarning,
       );
     } catch (ex) {
       if (!this.showedDetectBarSizeWarning) {
@@ -3493,7 +3506,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
   scheduleBarSizeDetectionCallback = async (
     horizontalPercentage,
-    verticalPercentage
+    verticalPercentage,
   ) => {
     const horizontalBarChanged =
       this.settings.detectHorizontalBarSizeEnabled &&
@@ -3530,7 +3543,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const newFramesDropped = Math.max(
       0,
       this.ambientlightVideoDroppedFrameCount -
-        prevAmbientlightVideoDroppedFrameCount
+        prevAmbientlightVideoDroppedFrameCount,
     );
     this.hideVideoOverlayCache.prevAmbientlightVideoDroppedFrameCount =
       this.ambientlightVideoDroppedFrameCount;
@@ -3554,7 +3567,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       } else {
         const droppedFramesCount = framesInfo.reduce(
           (sum, info) => sum + info.framesDropped,
-          0
+          0,
         );
         const droppedFramesThreshold =
           this.videoFrameRate * 2 * (syncThreshold / 100);
@@ -3565,7 +3578,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (hide) {
       if (!this.videoOverlay.isHidden) {
         this.videoOverlay.elem.classList.add(
-          'ambientlight__video-overlay--hide'
+          'ambientlight__video-overlay--hide',
         );
         this.videoOverlay.isHidden = true;
         this.hideVideoOverlayCache.isHiddenChangeTimestamp = performance.now();
@@ -3577,7 +3590,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     ) {
       if (this.videoOverlay.isHidden) {
         this.videoOverlay.elem.classList.remove(
-          'ambientlight__video-overlay--hide'
+          'ambientlight__video-overlay--hide',
         );
         this.videoOverlay.isHidden = false;
         this.hideVideoOverlayCache.isHiddenChangeTimestamp = performance.now();
@@ -3712,7 +3725,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           isHdr = videoFrame?.colorSpace?.primaries === 'bt2020'; // https://w3c.github.io/webcodecs/#videocolorspace
           videoFrame.close();
         } else {
-          isHdr = await injectedScript.postAndReceiveMessage('is-hdr-video');
+          isHdr = await mainScript.postAndReceiveMessage('is-hdr-video');
         }
 
         if (this.isHdr === isHdr) return;
@@ -3732,12 +3745,12 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
           `Failed to detect video color space:\n${
             ex.message
           }\n${''}(ReadyState: ${readyStateToString(
-            this.videoElem?.readyState
-          )})`
+            this.videoElem?.readyState,
+          )})`,
         );
       }
     }.bind(this),
-    true
+    true,
   );
 
   cancelScheduledRequestVideoFrame = () => {
@@ -3746,11 +3759,11 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (this.videoElem?.cancelVideoFrameCallback) {
       try {
         this.videoElem.cancelVideoFrameCallback(
-          this.requestVideoFrameCallbackId
+          this.requestVideoFrameCallbackId,
         );
       } catch {
         console.warn(
-          `Failed to cancel current requested videoFrameCallback: ${this.requestVideoFrameCallbackId}`
+          `Failed to cancel current requested videoFrameCallback: ${this.requestVideoFrameCallbackId}`,
         );
       }
     }
@@ -3768,7 +3781,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       return;
 
     this.requestVideoFrameCallbackId = this.videoElem.requestVideoFrameCallback(
-      this.onVideoFrame
+      this.onVideoFrame,
     );
   };
 
@@ -3776,7 +3789,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     async function onVideoFrame(compose, info) {
       if (!this.requestVideoFrameCallbackId) {
         console.warn(
-          `Old rvfc fired. Ignoring a possible duplicate. ${this.requestVideoFrameCallbackId} | ${compose} | ${info}`
+          `Old rvfc fired. Ignoring a possible duplicate. ${this.requestVideoFrameCallbackId} | ${compose} | ${info}`,
         );
         return;
       }
@@ -3793,7 +3806,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
       await this.onNextFrame();
     }.bind(this),
-    true
+    true,
   );
 
   async hide() {
@@ -3804,7 +3817,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.chromiumBugVideoJitterWorkaround.update();
 
     const toDark = this.theming.shouldBeDarkTheme(false);
-    await injectedScript.postAndReceiveMessage('hide', {
+    await mainScript.postAndReceiveMessage('hide', {
       toDark,
       // Todo: Set to the correct pageBackgroundGreyness setting value
       ytdAppElemBackground: toDark ? '#000' : '#fff',
@@ -3843,18 +3856,18 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     if (enabled) {
       html.setAttribute(
         'data-ambientlight-layout-performance-improvements',
-        true
+        true,
       );
       if (liveChatHtml)
         liveChatHtml.setAttribute(
           'data-ambientlight-layout-performance-improvements',
-          true
+          true,
         );
     } else {
       html.removeAttribute('data-ambientlight-layout-performance-improvements');
       if (liveChatHtml)
         liveChatHtml.removeAttribute(
-          'data-ambientlight-layout-performance-improvements'
+          'data-ambientlight-layout-performance-improvements',
         );
     }
   }, true);
@@ -3865,7 +3878,10 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     const enableWhileDischarging = this.settings.enableWhileDischarging ?? true;
     if (enableWhileDischarging) {
       if (this.battery && this.chargingListener) {
-        this.battery.removeEventListener('chargingchange', this.chargingListener);
+        this.battery.removeEventListener(
+          'chargingchange',
+          this.chargingListener,
+        );
         this.chargingListener = undefined;
         this.battery = undefined;
       }
@@ -3874,12 +3890,16 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     try {
       this.battery ??= await navigator.getBattery();
-      this.chargingListener = wrapErrorHandler(async function onChargingchange() {
-        await this.optionalFrame();
-      }.bind(this));
+      this.chargingListener = wrapErrorHandler(
+        async function onChargingchange() {
+          await this.optionalFrame();
+        }.bind(this),
+      );
       this.battery.addEventListener('chargingchange', this.chargingListener);
     } catch (ex) {
-      this.settings.setWarning(`Failed to detect your battery charging status to disable the ambient light while charging.\n\n${ex.name} ${ex.message}`);
+      this.settings.setWarning(
+        `Failed to detect your battery charging status to disable the ambient light while charging.\n\n${ex.name} ${ex.message}`,
+      );
     }
   });
 
@@ -3906,7 +3926,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     //   html.setAttribute('data-ambientlight-related-scrollbar', true);
 
     const toDark = this.theming.shouldBeDarkTheme(true);
-    await injectedScript.postAndReceiveMessage('show', {
+    await mainScript.postAndReceiveMessage('show', {
       // Todo: Set to the correct pageBackgroundGreyness setting value
       toDark,
       ytdAppElemBackground: toDark ? '#000' : '#fff',
@@ -3952,7 +3972,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         try {
           await new Promise((resolve) => raf(resolve));
           const menu = document.querySelector(
-            'ytd-menu-renderer[has-flexible-items]'
+            'ytd-menu-renderer[has-flexible-items]',
           );
           if (menu?.onStamperFinished) {
             menu.onStamperFinished();
@@ -3961,7 +3981,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
         if (this.chromiumBugVideoJitterWorkaround?.update)
           this.chromiumBugVideoJitterWorkaround.update();
-      }.bind(this)
+      }.bind(this),
     )();
   }
 
@@ -3982,6 +4002,6 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     if (enabled === enable) return;
 
-    await injectedScript.postAndReceiveMessage('update-immersive-mode', enable);
+    await mainScript.postAndReceiveMessage('update-immersive-mode', enable);
   }
 }

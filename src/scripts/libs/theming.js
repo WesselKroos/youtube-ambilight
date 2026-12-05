@@ -6,7 +6,7 @@ import {
   on,
   requestIdleCallback,
 } from './generic';
-import { injectedScript } from './messaging/injected';
+import { mainScript } from './messaging/content-main';
 import { storage } from './storage';
 
 const THEME_LIGHT = -1;
@@ -47,12 +47,12 @@ export default class Theming {
 
               this.updateLiveChatTheme();
             }.bind(this),
-            { timeout: 1 }
+            { timeout: 1 },
           );
         }
       },
       undefined,
-      true
+      true,
     );
 
     try {
@@ -67,7 +67,7 @@ export default class Theming {
               this.youtubeTheme = await this.prefCookieToTheme(change.value);
               this.updateTheme();
             }
-          }, true)
+          }, true),
         );
       }
       matchMedia('(prefers-color-scheme: dark)').addEventListener(
@@ -75,7 +75,7 @@ export default class Theming {
         wrapErrorHandler(async () => {
           this.youtubeTheme = await this.prefCookieToTheme();
           this.updateTheme();
-        }, true)
+        }, true),
       );
     } catch (ex) {
       catchError(ex);
@@ -91,8 +91,8 @@ export default class Theming {
           this.updateTheme();
           if (themeCorrections === 5) this.themeObserver.disconnect();
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     this.themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -116,8 +116,8 @@ export default class Theming {
     }
     f6 = f6 || 0;
 
-    if (f6 & (1 << 165 % 31)) return THEME_DARK;
-    if (f6 & (1 << 174 % 31)) return THEME_LIGHT;
+    if (f6 & (1 << (165 % 31))) return THEME_DARK;
+    if (f6 & (1 << (174 % 31))) return THEME_LIGHT;
     if (matchMedia('(prefers-color-scheme: dark)').matches) return THEME_DARK;
     return THEME_LIGHT;
   };
@@ -125,7 +125,9 @@ export default class Theming {
   isDarkTheme = () => document.documentElement.getAttribute('dark') != null;
 
   get theme() {
-    return this.settings[`theme.${this.ambientlight.view}`] ?? this.settings.theme;
+    return (
+      this.settings[`theme.${this.ambientlight.view}`] ?? this.settings.theme
+    );
   }
 
   shouldBeDarkTheme = (enabledAndVisible) => {
@@ -134,9 +136,7 @@ export default class Theming {
         ? !this.settings.enabled || this.ambientlight.isHidden
         : !enabledAndVisible;
     const toTheme =
-      enabled || this.theme === THEME_DEFAULT
-        ? this.youtubeTheme
-        : this.theme;
+      enabled || this.theme === THEME_DEFAULT ? this.youtubeTheme : this.theme;
     return toTheme === THEME_DARK;
   };
 
@@ -173,7 +173,7 @@ export default class Theming {
             } catch (ex) {
               reject(ex);
             }
-          }
+          },
         );
 
         if (lastFailedThemeToggle) {
@@ -183,7 +183,7 @@ export default class Theming {
             this.settings.setWarning(
               `Because the previous theme toggle attempt failed to prevent repeated page refreshes, the automatic toggle to the ${
                 this.isDarkTheme() ? 'light' : 'dark'
-              } appearance has been disabled for 10 seconds.\n\nSet the "Appearance (theme)" setting to "Default" to disable the automatic appearance toggle permanently if it keeps on failing.\n(And let me know via the feedback form that it failed so that I can fix it in the next version of the extension)`
+              } appearance has been disabled for 10 seconds.\n\nSet the "Appearance (theme)" setting to "Default" to disable the automatic appearance toggle permanently if it keeps on failing.\n(And let me know via the feedback form that it failed so that I can fix it in the next version of the extension)`,
             );
             this.updatingTheme = false;
             return;
@@ -204,11 +204,11 @@ export default class Theming {
       await this.toggleDarkTheme();
       this.updatingTheme = false;
     }.bind(this),
-    true
+    true,
   );
 
   async updateDocumentTheme(toDark) {
-    await injectedScript.postAndReceiveMessage('update-theme', toDark);
+    await mainScript.postAndReceiveMessage('update-theme', toDark);
   }
 
   async toggleDarkTheme() {
@@ -228,7 +228,7 @@ export default class Theming {
         wasDark ? 'dark' : 'light'
       } to ${
         isDark ? 'dark' : 'light'
-      } mode.\n\nSet the "Appearance (theme)" setting to "Default" to disable the automatic appearance toggle permanently if it keeps on failing.\n(And let me know via the feedback form that it failed so that I can fix it in the next version of the extension)`
+      } mode.\n\nSet the "Appearance (theme)" setting to "Default" to disable the automatic appearance toggle permanently if it keeps on failing.\n(And let me know via the feedback form that it failed so that I can fix it in the next version of the extension)`,
     );
   }
 
@@ -244,8 +244,8 @@ export default class Theming {
 
           observer.disconnect();
         }.bind(this),
-        true
-      )
+        true,
+      ),
     );
     observer.observe(this.ambientlight.ytdAppElem, {
       childList: true,
@@ -259,7 +259,7 @@ export default class Theming {
 
     this.initLiveChatElem();
     const observer = new MutationObserver(
-      wrapErrorHandler(this.initLiveChatElem)
+      wrapErrorHandler(this.initLiveChatElem),
     );
     observer.observe(this.secondaryElem, {
       childList: true,
@@ -275,7 +275,7 @@ export default class Theming {
 
     this.initLiveChatIframe();
     const observer = new MutationObserver(
-      wrapErrorHandler(this.initLiveChatIframe)
+      wrapErrorHandler(this.initLiveChatIframe),
     );
     observer.observe(liveChatElem, {
       childList: true,
@@ -284,7 +284,7 @@ export default class Theming {
 
   initLiveChatIframe = () => {
     const iframeElem = document.querySelector(
-      'ytd-app ytd-live-chat-frame iframe'
+      'ytd-app ytd-live-chat-frame iframe',
     );
     if (!iframeElem || this.liveChatIframeElem === iframeElem) return;
 
@@ -307,7 +307,7 @@ export default class Theming {
       if (!this.ambientlight.isOnVideoPage) return;
 
       const toDark = this.shouldBeDarkTheme();
-      injectedScript.postMessage('set-live-chat-theme', toDark);
+      mainScript.postMessage('set-live-chat-theme', toDark);
     }.bind(this);
 
     if (this.updateLiveChatThemeThrottle.updateTime > performance.now() - 500) {
