@@ -130,9 +130,9 @@ export default class ProjectorWebGL {
       this.ctx.uniform1f(this.fTextureMipmapLevelLoc, textureMipmapLevel);
     }
 
-     if (this.projectorsCount > 1) {
+    if (this.projectorsCount > 1) {
       // Because 4 or 9 video frames are on one texture and CLAMP_TO_EDGE only clamps one texture
-      // we need select texture pixels with a margin between the videoframes to prevent the left side 
+      // we need select texture pixels with a margin between the videoframes to prevent the left side
       // of the second videoframe from appearing on the right side of the first videoframe
       const marginPx = Math.pow(2, Math.ceil(textureMipmapLevel));
       const marginX = Math.min(0.49, marginPx / srcWidth);
@@ -183,7 +183,8 @@ export default class ProjectorWebGL {
 
       const opacity = this.fTextureOpacity;
       const projectorsCurrentIndex = this.projectorsCount - 1 - this.drawIndex;
-      const projectorsFilledLength = this.projectorsCount - projectorsCurrentIndex;
+      const projectorsFilledLength =
+        this.projectorsCount - projectorsCurrentIndex;
 
       let opacities = this.opacityBuffer;
       if (opacities?.length !== this.projectorsCount) {
@@ -203,7 +204,9 @@ export default class ProjectorWebGL {
         opacities[i] = opacity[projectorsCurrentIndex + i];
       }
       for (let i = 0; i < projectorsCurrentIndex; i++) {
-        opacities[projectorsFilledLength + i] = this.drawInitial ? 0 : opacity[i];
+        opacities[projectorsFilledLength + i] = this.drawInitial
+          ? 0
+          : opacity[i];
       }
 
       // Draw texture
@@ -1306,7 +1309,7 @@ export default class ProjectorWebGL {
     );
     this.ctx.uniform2fv(this.fCropScaleUVLoc, new Float32Array([0, 0]));
 
-if (this.projectorsCount > 1) {
+    if (this.projectorsCount > 1) {
       this.fTextureOpacityLoc = this.ctx.getUniformLocation(
         this.program,
         'fTextureOpacity',
@@ -1334,10 +1337,18 @@ if (this.projectorsCount > 1) {
       this.shadow.rescale(lastScale, projectorSize, settings);
     }
 
-    this.scaleStep = {
-      x: scales[2]?.x - scales[1]?.x,
-      y: scales[2]?.y - scales[1]?.y,
-    };
+    if (scales.length > 1) {
+      const secondToLastScale = scales[scales.length - 2];
+      this.scaleStep = {
+        x: lastScale?.x - secondToLastScale?.x,
+        y: lastScale?.y - secondToLastScale?.y,
+      };
+    } else {
+      this.scaleStep = {
+        x: 1,
+        y: 1,
+      };
+    }
     this.scale = lastScale;
     this.scalesLength = scales.length;
     this.crop = crop;

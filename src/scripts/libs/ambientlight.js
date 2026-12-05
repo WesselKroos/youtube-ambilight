@@ -338,7 +338,10 @@ export default class Ambientlight {
   applyChromiumBugVideoJitterWorkaround() {
     try {
       if (!this.enableChromiumBugVideoJitterWorkaround) return;
-      if (!this.settings.chromiumBugVideoJitterWorkaround || !this.settings.webGL) {
+      if (
+        !this.settings.chromiumBugVideoJitterWorkaround ||
+        !this.settings.webGL
+      ) {
         if (this.chromiumBugVideoJitterWorkaround) {
           const { elem, observer } = this.chromiumBugVideoJitterWorkaround;
           observer.disconnect();
@@ -2550,15 +2553,15 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       if (pos < 0) {
         scaleX = 1 - scaleStep * ratio.x * -pos;
         scaleY = 1 - scaleStep * ratio.y * -pos;
-        if (scaleX < 0) scaleX = 0;
-        if (scaleY < 0) scaleY = 0;
       }
+
+      if (scaleX <= minScale.x || scaleY <= minScale.y) continue; // A canvas without a size will not be visible
+
       lastScale.x = scaleX;
       lastScale.y = scaleY;
-
       scales.push({
-        x: Math.max(minScale.x, scaleX),
-        y: Math.max(minScale.y, scaleY),
+        x: scaleX,
+        y: scaleY,
       });
     }
 
