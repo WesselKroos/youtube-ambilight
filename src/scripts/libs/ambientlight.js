@@ -3248,7 +3248,9 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     const dontDrawAmbientlight =
       (this.atTop && this.isFillingFullscreen) ||
-      (this.settings.spread === 0 && this.settings.blur2 === 0);
+      (this.settings.spread === 0 &&
+        this.settings.blur2 === 0 &&
+        (!this.settings.fixedPosition || this.atTop));
 
     const dontDrawBuffer = dontDrawAmbientlight && !detectBarSize;
 

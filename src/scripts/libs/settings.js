@@ -150,6 +150,10 @@ But if this happens frequently, here are some possible causes:
       SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
       if (Settings.storedSettingsCached['setting-spread'] > 200)
         Settings.storedSettingsCached['setting-spread'] = 200;
+
+      SettingsConfig.find((setting) => setting.name === 'edge').min = 1;
+      if (Settings.storedSettingsCached['setting-edge'] < 1)
+        Settings.storedSettingsCached['setting-edge'] = 1;
     }
 
     return Settings.storedSettingsCached;
