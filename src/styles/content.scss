@@ -271,12 +271,22 @@ html[data-ambientlight-enabled] {
     --t4a6da19e16bf221a: var(--yt-spec-text-secondary);
     --yt-spec-text-secondary-inverse: rgba(245, 245, 245, 0.8);
     
+    --yt-spec-background: #fff;
+    --t3e41d7b17b187f69: var(--yt-spec-background); // --yt-spec-background
+    --t08a7c6c176cbc5c2: var(--yt-spec-background); // ytd-multi-page-menu-renderer background
     --yt-spec-inverted-background: var(--yt-spec-text-primary);
 
+    --t1405e70a39276293: #0f0f0f; // snackbar-view-model background
+
     --yt-spec-icon-inactive: rgba(10, 10, 10, 0.65);
+
     --yt-spec-10-percent-layer: rgba(0, 0, 0, .1);
     --yt-spec-outline: var(--yt-spec-10-percent-layer);
+    --tf3fc855af2285f5f: var(--yt-spec-10-percent-layer);
+    --t416e5931fc464589: var(--yt-spec-10-percent-layer); // buttons under player hover background
 
+    --yt-spec-5-percent-layer: rgba(0, 0, 0, .05);
+    --t7f4f2c6d54836ce0: var(--yt-spec-5-percent-layer);
 
     --ytal-text-rgb: 10;
     --ytal-background: rgba(0,0,0,.1); // fallback
@@ -308,11 +318,32 @@ html[data-ambientlight-enabled] {
     // --yt-spec-snackbar-background: none;
     body {
       --yt-spec-text-primary: rgba(255, 255, 255, 1);
+      --tffc2fd3a644f6275: var(--yt-spec-text-primary);
       --yt-spec-text-primary-inverse: rgba(0, 0, 0, 1);
+
       --yt-spec-text-secondary: rgba(245, 245, 245, 0.8);
+      --t4a6da19e16bf221a: var(--yt-spec-text-secondary);
       --yt-spec-text-secondary-inverse: rgba(10, 10, 10, 0.8);
+
+      --yt-spec-background: #0f0f0f;
+      --t3e41d7b17b187f69: var(--yt-spec-background); // --yt-spec-background
+      --t08a7c6c176cbc5c2: var(--yt-spec-background); // ytd-multi-page-menu-renderer background
+      --yt-spec-inverted-background: var(--yt-spec-text-primary);
+
+      --t1405e70a39276293: #f1f1f1; // snackbar-view-model background
+
       --yt-spec-icon-inactive: rgba(245, 245, 245, 0.65);
+      
+      --yt-spec-20-percent-layer: rgba(255, 255, 255, .2);
+      --t416e5931fc464589: var(--yt-spec-20-percent-layer); // buttons under player hover background
+
       --yt-spec-10-percent-layer: rgba(255, 255, 255, .1);
+      --yt-spec-outline: var(--yt-spec-10-percent-layer);
+      --tf3fc855af2285f5f: var(--yt-spec-10-percent-layer);
+      
+      --yt-spec-5-percent-layer: rgba(255, 255, 255, .05);
+      --t7f4f2c6d54836ce0: var(--yt-spec-5-percent-layer);
+      
 
       --ytal-text-rgb: 245;
       --ytal-background: rgba(255,255,255,.1); // fallback
