@@ -3245,12 +3245,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       (this.settings.detectHorizontalBarSizeEnabled ||
         this.settings.detectVerticalBarSizeEnabled) &&
       !this.isVrVideo;
-
     const dontDrawAmbientlight =
-      (this.atTop && this.isFillingFullscreen) ||
-      (this.settings.spread === 0 &&
-        this.settings.blur2 === 0 &&
-        (!this.settings.fixedPosition || this.atTop));
+      this.isHiddenBehindVideo || (this.atTop && this.isFillingFullscreen);
 
     const dontDrawBuffer = dontDrawAmbientlight && !detectBarSize;
 
@@ -3990,7 +3986,19 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     )();
   }
 
+  updateHiddenBehindVideo = () => {
+    this.isHiddenBehindVideo =
+      this.settings.spread === 0 &&
+      this.settings.blur2 === 0 &&
+      (!this.settings.fixedPosition || this.atTop);
+    if (this.isHiddenBehindVideo && this.settings.fixedPosition) {
+      this.clear();
+    }
+  };
+
   updateAtTop = async () => {
+    this.updateHiddenBehindVideo();
+
     if (this.mastheadElem)
       this.mastheadElem.classList.toggle('at-top', this.atTop);
 

@@ -1161,6 +1161,7 @@ But if this happens frequently, here are some possible causes:
             }
 
             if (setting.name === 'spread' || setting.name === 'blur2') {
+              this.ambientlight.updateHiddenBehindVideo();
               if (this.ambientlight.chromiumBugVideoJitterWorkaround?.update)
                 this.ambientlight.chromiumBugVideoJitterWorkaround.update();
             }
@@ -1419,6 +1420,10 @@ But if this happens frequently, here are some possible causes:
             } else {
               this.ambientlight.stats.hide(true);
             }
+          }
+
+          if (setting.name === 'fixedPosition') {
+            this.ambientlight.updateHiddenBehindVideo();
           }
 
           if (
