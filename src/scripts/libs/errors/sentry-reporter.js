@@ -1,41 +1,30 @@
 import {
-  BrowserClient,
+  init,
+  withScope,
   dedupeIntegration,
   functionToStringIntegration,
   extraErrorDataIntegration,
   defaultStackParser,
-  Scope,
   createTransport,
 } from '@sentry/browser';
 
-import {
-  isEmbedPageUrl,
-  mediaErrorToString,
-  networkStateToString,
-  readyStateToString,
-  uuidv4,
-  watchSelectors,
-} from '../generic';
-import SettingsConfig from '../settings-config';
-import { storage } from '../storage';
+import { defaultCrashOptions, storage } from '../storage';
+import { getVersion, uuidv4 } from '../utils';
 
-let settings;
-export const parseSettingsToSentry = (newSettings) => {
-  settings = newSettings;
-};
+const release = getVersion() || 'pending';
 
-let version = '';
-export const setVersion = (newVersion) => {
-  version = newVersion;
-};
+let crashOptions = defaultCrashOptions;
+(async () => {
+  crashOptions = await storage.get('crashOptions');
+})();
+storage.addListener(function storageListener(changes) {
+  if (!changes.crashOptions?.newValue) return;
 
-export let crashOptions = null;
-export const setCrashOptions = (newCrashOptions) => {
-  crashOptions = newCrashOptions;
-};
+  crashOptions = changes.crashOptions.newValue;
+});
 
-let scope;
-function initClientAndScope() {
+let clientCreated = false;
+function initClientAndBaseScope() {
   // Custom fetch transport to prevent iframe injection by Sentry's makeFetchTransport
   // Copied from: https://docs.sentry.io/platforms/javascript/configuration/transports/#custom-transport
   function makeFetchTransport(options) {
@@ -62,7 +51,7 @@ function initClientAndScope() {
     return createTransport(options, makeRequest);
   }
 
-  const client = new BrowserClient({
+  init({
     enabled: true,
     dsn: globalThis.SENTRY_DSN,
     transport: makeFetchTransport,
@@ -70,58 +59,47 @@ function initClientAndScope() {
     integrations: [
       dedupeIntegration(), // Reduces duplicate reports
       functionToStringIntegration(), // Names functions
-      extraErrorDataIntegration(), // Captures all properties of an error object
+      extraErrorDataIntegration({ depth: 10 }), // Captures all properties of an error object
     ],
-    release: version || 'pending',
+    release,
     attachStacktrace: true,
     maxValueLength: 500,
-    normalizeDepth: 5,
+    normalizeDepth: 10,
     beforeSend: (event) => {
       try {
-        event.request = {};
-        if (navigator.doNotTrack !== '1' && crashOptions?.video) {
-          event.request.url = globalThis.location?.href;
-          event.request.headers = {
-            Referer: globalThis.window?.document?.referrer,
-          };
-        }
-        if (crashOptions?.technical) {
-          event.request.headers = {
-            ...(event.request.headers || {}),
-            'User-Agent': navigator.userAgent, // Add UserAgent
-          };
-        }
-
         // Normalize stacktrace domain of all browsers
-        for (const value of event.exception.values) {
-          if (value.stacktrace && value.stacktrace.frames) {
-            for (const frame of value.stacktrace.frames) {
-              // Conversion to app:/// is required to display stacktraces from source on sentry.io
-              frame.filename = frame.filename.replace(
-                /[a-z]+?-extension:\/\/[a-z|0-9|-]+?\//g,
-                'app:///', // chrome-extension://cokcldclnicoojbmfmbeoiajibcoilgn/
-              );
+        if (Array.isArray(event.exception?.values)) {
+          for (const value of event.exception.values) {
+            if (value?.stacktrace?.frames) {
+              for (const frame of value.stacktrace.frames) {
+                if (!frame.filename) continue;
 
-              frame.filename = frame.filename.replace(
-                /\/[a-z|0-9]+?\/jsbin\//g,
-                '/_hash_/jsbin/',
-              );
-              frame.filename = frame.filename.replace(
-                /\/s\/player\/[a-z|0-9]+?\//g,
-                '/s/player/_hash_/',
-              );
+                // Conversion to app:/// is required to display stacktraces from source on sentry.io
+                frame.filename = frame.filename.replace(
+                  /[a-z]+?-extension:\/\/[a-z|0-9|-]+?\//g,
+                  'app:///', // chrome-extension://cokcldclnicoojbmfmbeoiajibcoilgn/
+                );
+
+                frame.filename = frame.filename.replace(
+                  /\/[a-z|0-9]+?\/jsbin\//g,
+                  '/_hash_/jsbin/',
+                );
+                frame.filename = frame.filename.replace(
+                  /\/s\/player\/[a-z|0-9]+?\//g,
+                  '/s/player/_hash_/',
+                );
+              }
             }
           }
         }
       } catch (ex) {
-        console.warn(ex);
+        console.warn(`Error in beforeSend | ${ex?.name}: ${ex?.message}`, ex);
       }
       return event;
     },
   });
-  scope = new Scope();
-  scope.setClient(client);
-  client.init();
+
+  clientCreated = true;
 }
 
 let userId;
@@ -137,45 +115,17 @@ const initializeStorageEntries = (async () => {
       await storage.set('crash-reporter-id', userId);
     }
   } catch (ex) {
-    console.warn(ex);
+    console.warn(
+      `Failed to initializeStorageEntries | ${ex?.name}: ${ex?.message}`,
+      ex,
+    );
   }
 })();
 
-let sessionId;
 export default class SentryReporter {
-  static script = globalThis.yt ? 'content-main' : 'content-isolated';
   static overflowProtection = 0;
   static async captureException(ex) {
     try {
-      // Ignore errors that cannot be fixed
-      if (ex?.message?.includes?.(`can't access dead object`))
-        // Firefox has destroyed the webpage but the extensions javascript not yet
-        return;
-
-      // Report hardware errors that cannot be fixed to the user
-      if (ex?.message?.includes?.('Out of memory at ImageData creation')) {
-        if (settings) {
-          settings.setWarning(
-            `Failed to display the ambient light or detect black bars because your graphics card is out of memory. Free your card's memory and refresh the webpage to try it again. \n\nDetailed error message: ${ex.message}`,
-          );
-        }
-        return;
-      }
-      if (ex?.message?.includes?.('FILE_ERROR_NO_SPACE')) {
-        if (settings) {
-          if (ex?.stack?.include?.('Storage.set')) {
-            settings.setWarning(
-              `Failed to save the setting(s) to your browser's storage, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`,
-            );
-          } else {
-            settings.setWarning(
-              `Failed to save data to a file, because there is no space available on your disk/drive. Free up space on your disk/drive. \n\nDetailed error message: ${ex.message}`,
-            );
-          }
-        }
-        return;
-      }
-
       this.overflowProtection++;
       if (this.overflowProtection > 2) {
         return;
@@ -195,13 +145,10 @@ export default class SentryReporter {
           ex = exWithStack;
         }
       } catch (ex) {
-        console.warn(ex);
-      }
-
-      if (ex.details) {
-        console.error(ex, ex.details);
-      } else {
-        console.error(ex);
+        console.warn(
+          `Failed to convert DOMException/DOMError | ${ex?.name}: ${ex?.message}`,
+          ex,
+        );
       }
 
       if (this.overflowProtection === 2) {
@@ -215,28 +162,24 @@ export default class SentryReporter {
         return;
       }
 
-      try {
         await initializeStorageEntries;
-      } catch (ex) {
-        console.warn(ex);
-      }
 
       try {
         if (reports) {
           const dayAgo = Date.now() - 1 * 24 * 60 * 60 * 1000;
           const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
           reports = reports.filter(
-            (report) => !version || report.version === version
+            (report) => !release || report.release === release,
           );
           const reportsToday = reports.filter((report) => report.time > dayAgo);
           const reportsThisWeek = reports.filter(
-            (report) => report.time > weekAgo
+            (report) => report.time > weekAgo,
           );
           if (reportsToday.length < 3 && reportsThisWeek.length < 4) {
             reportsThisWeek.push({
               time: Date.now(),
               error: ex.message,
-              version: version || 'pending',
+              release,
             });
           } else {
             console.warn(
@@ -247,337 +190,116 @@ export default class SentryReporter {
           await storage.set('reports', JSON.stringify(reportsThisWeek));
         }
       } catch (ex) {
-        console.warn(ex);
+        console.warn(
+          `Failed to get/set reports | ${ex?.name}: ${ex?.message}`,
+          ex,
+        );
         return;
       }
 
-      if (!scope) initClientAndScope();
-      scope.clear();
-
-      try {
-        scope.setUser({ id: userId });
-      } catch {
-        console.warn(ex);
-      }
-
-      try {
-        if (!sessionId) {
-          sessionId = uuidv4();
-        }
-        scope.setTag('session', sessionId);
-      } catch {
-        console.warn(ex);
-      }
-
-      const setExtra = (name, value) => {
+      if (!clientCreated) initClientAndBaseScope();
+      withScope((scope) => {
         try {
-          scope.setExtra(name, value === undefined ? null : value);
-        } catch (ex) {
-          console.warn(ex);
+          scope.setUser({ id: userId });
+        } catch {
+          console.warn(`Failed to setUser | ${ex?.name}: ${ex?.message}`, ex);
         }
-      };
 
-      try {
-        setExtra('CrashOptions', crashOptions);
-      } catch (ex) {
-        setExtra('CrashOptions (exception)', ex);
-      }
+        try {
+          if (ex.sessionId) {
+            scope.setTag('session', ex.sessionId);
+            delete ex.sessionId;
+          }
+        } catch {
+          console.warn(
+            `Fail to setTag session | ${ex?.name}: ${ex?.message}`,
+            ex,
+          );
+        }
 
-      try {
-        setExtra('Script', this.script);
-      } catch (ex) {
-        setExtra('Script (exception)', ex);
-      }
+        const setExtra = (name, value) => {
+          try {
+            scope.setExtra(name, value === undefined ? null : value);
+          } catch (ex) {
+            console.warn(
+              `Failed to setExtra | ${ex?.name}: ${ex?.message}`,
+              ex,
+            );
+          }
+        };
 
-      try {
-        if (globalThis.yt) {
-          const ambientlightExtra = {
-            initialized: typeof ambientlight !== 'undefined',
-          };
-          if (ambientlightExtra.initialized) {
-            ambientlightExtra.now = performance.now();
-            const propertyNames = [
-              'initializedTime',
-              'ambientlightFrameCount',
-              'ambientlightFrameRate',
-              'displayFrameCount',
-              'displayFrameRate',
-              'videoFrameCount',
-              'videoFrameRate',
-              'ambientlightVideoDroppedFrameCount',
-              'droppedVideoFramesCorrection',
-              'averageVideoFramesDifference',
-              'previousDrawTime',
-              'previousFrameTime',
-              'buffersCleared',
-              'canvassesInvalidated',
-              'sizesInvalidated',
-              'sizesChanged',
-              'delayedUpdateSizesChanged',
-              'requestVideoFrameCallbackId',
-              'videoFrameCallbackReceived',
-              'scheduledNextFrame',
-              'view',
-              'isOnVideoPage',
-              'atTop',
-              'isFillingFullscreen',
-              'isHidden',
-              'isAmbientlightHiddenOnWatchPage',
-              'videoIsHidden',
-              'videoIsPictureInPicture',
-              'isVideoHiddenOnWatchPage',
-              'isPageHidden',
-              'pageHiddenTime',
-              'pageHiddenClearTime',
-              'pageShownTime',
-              'clearTime',
-              'isVrVideo',
-              'srcVideoOffset.top',
-              'srcVideoOffset.width',
-              'srcVideoOffset.height',
-              'videoOffset.left',
-              'videoOffset.top',
-              'videoOffset.width',
-              'videoOffset.height',
-              'p.w',
-              'p.h',
-              'levels',
-              'enableMozillaBugReadPixelsWorkaround',
-              'enableMozillaBug1606251Workaround',
-              'enableChromiumBug1142112Workaround',
-              'enableChromiumBug1123708Workaround',
-              'enableChromiumBug1092080Workaround',
-              'enableChromiumBugDirectVideoOverlayWorkaround',
-              'enableChromiumBugVideoJitterWorkaround',
-              'getImageDataAllowed',
-              'projectorBuffer.elem.width',
-              'projectorBuffer.elem.height',
-              'projectorBuffer.ctx.initializedTime',
-              'projectorBuffer.ctx.lost',
-              'projectorBuffer.ctx.lostCount',
-              'projectorBuffer.ctx.webGLVersion',
-              'projectorBuffer.ctx.webglcontextcreationerrors',
-              'projectorBuffer.ctx.ctx.drawingBufferColorSpace',
-              'projectorBuffer.ctx.ctx.unpackColorSpace',
-              'projector.initializedTime',
-              'projector.type',
-              'projector.webGLVersion',
-              'projector.width',
-              'projector.height',
-              'projector.blurBound',
-              'projector.projectors.length',
-              'projector.scale.x',
-              'projector.scale.y',
-              'projector.lost',
-              'projector.lostCount',
-              'projector.blurLost',
-              'projector.blurLostCount',
-              'projector.majorPerformanceCaveat',
-              'projector.webglcontextcreationerrors',
-              'projector.ctx.drawingBufferColorSpace',
-              'projector.ctx.unpackColorSpace',
-            ];
-            for (const propertyName of propertyNames) {
-              try {
-                let value = ambientlight;
-                const propertyPath = propertyName.split('.');
-                for (const propertyName of propertyPath) {
-                  value = value ? value[propertyName] : undefined; // Find multi depth values
-                }
-                ambientlightExtra[propertyName] = value;
-              } catch {}
+        try {
+          setExtra('CrashOptions', crashOptions);
+        } catch (ex) {
+          setExtra('CrashOptions (exception)', ex);
+        }
+
+        try {
+          for (const { name, value } of ex.extra) {
+            setExtra(name, value);
+          }
+        } catch (ex) {
+          setExtra('Extra (exception)', ex);
+        }
+
+        if (crashOptions?.technical) {
+          try {
+            for (const { name, value } of ex.extraTechnical) {
+              setExtra(name, value);
             }
+          } catch (ex) {
+            setExtra('Technical (exception)', ex);
           }
-          setExtra('Ambientlight', ambientlightExtra);
+        } else {
+          delete ex.extraTechnical;
         }
-      } catch (ex) {
-        setExtra('Ambientlight (exception)', ex);
-      }
 
-      try {
-        if (settings) {
-          const settingsExtra = {};
-          for (const setting of SettingsConfig) {
-            if (!setting || !setting.name) continue;
-            settingsExtra[setting.name] = settings[setting.name];
-            if (!setting.key) continue;
-            settingsExtra[`${setting.name}-key`] = setting.key;
+        if (crashOptions?.video) {
+          try {
+            for (const { name, value } of ex.extraVideo) {
+              setExtra(name, value);
+            }
+          } catch (ex) {
+            setExtra('Video (exception)', ex);
           }
-          settingsExtra.webGLCrashDate = settings.webGLCrashDate;
-          settingsExtra.webGLCrashVersion = settings.webGLCrashVersion;
-          setExtra('Settings', settingsExtra);
-        }
-      } catch (ex) {
-        setExtra('Settings (exception)', ex);
-      }
 
-      if (crashOptions?.technical) {
-        try {
-          if (ex && ex.details) {
-            setExtra('Details', ex.details);
-          }
-        } catch (ex) {
-          setExtra('Details (exception)', ex);
-        }
-
-        try {
-          setExtra('YouTube', {
-            dark: !!document.documentElement?.attributes?.dark,
-            loggedIn: globalThis.yt
-              ? !!globalThis.yt?.config_?.LOGGED_IN
-              : document.querySelector('ytd-topbar-menu-button-renderer')
-                ? !!document.querySelector('#avatar-btn')
-                : undefined,
-          });
-        } catch (ex) {
-          setExtra('YouTube (exception)', ex);
-        }
-
-        const pageExtra = {};
-        try {
-          pageExtra.isVideo = globalThis.location?.pathname == '/watch';
-        } catch (ex) {
-          setExtra('Page .isVideo (exception)', ex);
-        }
-        try {
-          pageExtra.isEmbed = isEmbedPageUrl;
-        } catch (ex) {
-          setExtra('Page .isEmbed (exception)', ex);
-        }
-        try {
-          pageExtra.isYtdApp = !!document.querySelector('ytd-app');
-        } catch (ex) {
-          setExtra('Page .isYtdApp (exception)', ex);
-        }
-        setExtra('Page', pageExtra);
-
-        try {
-          setExtra('Video elements', document.querySelectorAll('video').length);
-        } catch (ex) {
-          setExtra('Video elements (exception)', ex);
-        }
-
-        try {
-          const videoElem = globalThis.ambientlight?.videoElem;
-          if (videoElem) {
-            setExtra('Video state', {
-              mediaError: videoElem.error
-                ? {
-                    code: mediaErrorToString(videoElem.error.code),
-                    message: videoElem.error.message || 'Unknown',
-                  }
-                : undefined,
-              networkState: networkStateToString(videoElem?.networkState),
-              readyState: readyStateToString(videoElem?.readyState),
-            });
-          }
-        } catch (ex) {
-          setExtra('Video state (exception)', ex);
-        }
-
-        try {
-          if (globalThis.window) {
+          if (ex.request) {
             try {
-              setExtra('Window', {
-                width: window.innerWidth,
-                height: window.innerHeight,
-                scrollY: window.scrollY,
-                devicePixelRatio: window.devicePixelRatio,
-                fullscreen: document.fullscreen,
+              const request = ex.request;
+              delete ex.request;
+
+              scope.addEventProcessor((event) => {
+                try {
+                  event.request = {
+                    ...event.request,
+                    url: request.url,
+                    headers: {
+                      ...event.request?.headers,
+                      Referer: request.referrer,
+                    },
+                  };
+                } catch (ex) {
+                  console.warn(
+                    `scope.addEventProcessor (exception): ${ex?.name}: ${ex?.message}`,
+                    ex,
+                  );
+                }
+                return event;
               });
             } catch (ex) {
-              setExtra('Window (exception)', ex);
-            }
-
-            try {
-              if (window.screen) {
-                setExtra('Screen', {
-                  width: screen.width,
-                  height: screen.height,
-                  availWidth: screen.availWidth,
-                  availHeight: screen.availHeight,
-                  colorDepth: screen.colorDepth,
-                  pixelDepth: screen.pixelDepth,
-                });
-              }
-            } catch (ex) {
-              setExtra('Screen (exception)', ex);
+              setExtra('Video (exception)', ex);
             }
           }
-        } catch (ex) {
-          setExtra('Window (exception)', ex);
+        } else {
+          delete ex.extraVideo;
+          delete ex.request;
         }
 
-        try {
-          const videoPlayerElem = document.querySelector(
-            '#movie_player, .html5-video-player',
-          );
-          if (videoPlayerElem?.getStatsForNerds) {
-            const stats = videoPlayerElem.getStatsForNerds();
-            const relevantStats = [
-              'codecs',
-              'color',
-              'dims_and_frames',
-              'drm',
-              'resolution',
-            ];
-            for (const key of Object.keys(stats)) {
-              if (!relevantStats.includes(key)) delete stats[key];
-            }
-            setExtra('Player', stats);
-          }
-        } catch (ex) {
-          setExtra('Player (exception)', ex);
-        }
-
-        try {
-          const ytdAppElem = document.querySelector('ytd-app');
-          if (ytdAppElem) {
-            const elementFunctionNames = [
-              'querySelector',
-              'querySelectorAll',
-              'closest',
-              'prepend',
-              'append',
-              'appendChild',
-              'contains',
-            ];
-            const componentFunctionsAreNative = elementFunctionNames.reduce(
-              (list, name) => {
-                list[name] =
-                  document.documentElement[name] === ytdAppElem[name];
-                return list;
-              },
-              {},
-            );
-            componentFunctionsAreNative.example =
-              document.documentElement.closest?.toString()?.substring(0, 36);
-            setExtra(
-              'ComponentFunctionsAreNative',
-              componentFunctionsAreNative,
-            );
-          }
-        } catch (ex) {
-          setExtra('ComponentFunctionsAreNative (exception)', ex);
-        }
-      }
-
-      if (navigator.doNotTrack !== '1' && crashOptions?.video) {
-        try {
-          const ytdWatchElem = document.querySelector(
-            `${watchSelectors.join(', ')}, .ytd-page-manager`,
-          );
-          if (ytdWatchElem) {
-            const videoId = ytdWatchElem?.getAttribute('video-id');
-            setExtra('ytd-watch-...[video-id]', videoId);
-          }
-        } catch (ex) {
-          setExtra('ytd-watch-...[video-id] (exception)', ex);
-        }
-      }
-
-      scope.captureException(ex);
-      scope.clear();
+        const error = new Error(ex.message);
+        error.name = ex.name;
+        error.stack = ex.stack;
+        scope.captureException(error);
+      });
     } catch (ex) {
       console.error(ex);
     }

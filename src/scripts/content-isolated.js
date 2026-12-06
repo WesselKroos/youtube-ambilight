@@ -21,40 +21,14 @@ import {
   getSelectorTreeString,
 } from './libs/errors/dom';
 import { AmbientlightError } from './libs/errors/ambient-light-error';
-import SentryReporter, {
-  setVersion,
-  setCrashOptions,
-} from './libs/errors/sentry-reporter';
+import BrowserTabErrorHandler from './libs/errors/browser-tab';
 import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
-import { getVersion } from './libs/utils';
-import { defaultCrashOptions, storage } from './libs/storage';
 import { mainScript } from './libs/messaging/content-main';
 
-setErrorHandler((ex) => SentryReporter.captureException(ex));
+setErrorHandler((ex) => BrowserTabErrorHandler.catchError(ex));
 
-wrapErrorHandler(async function initVersionAndCrashOptions() {
-  const version = getVersion();
-  setVersion(version);
-  const crashOptions =
-    (await storage.get('crashOptions')) || defaultCrashOptions;
-  setCrashOptions(crashOptions);
-  storage.addListener(function storageListener(changes) {
-    if (!changes.crashOptions?.newValue) return;
-
-    const crashOptions = changes.crashOptions.newValue;
-    setCrashOptions(crashOptions);
-  });
-})();
-
-mainScript.addMessageListener('error', (injectedEx) => {
-  const ex = new Error(injectedEx.message);
-  ex.name = injectedEx.name;
-  ex.stack = injectedEx.stack;
-  if (injectedEx.details) ex.details = injectedEx.details;
-
-  catchError(ex);
-});
+mainScript.addMessageListener('error', catchError);
 
 const waitForHtmlElement = async () => {
   if (document.documentElement) return;
@@ -130,24 +104,6 @@ const checkResourcesLoaded = async () => {
 };
 
 wrapErrorHandler(async function loadIsolatedScript() {
-  const version = getVersion();
-  setVersion(version);
-
-  let crashOptions = defaultCrashOptions;
-  try {
-    crashOptions = (await storage.get('crashOptions')) || defaultCrashOptions;
-    setCrashOptions(crashOptions);
-  } catch (ex) {
-    catchError(ex);
-  }
-
-  storage.addListener(function storageListener(changes) {
-    if (!changes.crashOptions?.newValue) return;
-
-    const crashOptions = changes.crashOptions.newValue;
-    setCrashOptions(crashOptions);
-  });
-
   await waitForHtmlElement();
 
   if (!chrome?.runtime?.id) {

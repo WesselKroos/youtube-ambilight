@@ -8,11 +8,41 @@ setErrorHandler((ex) => {
 
   try {
     reporting = true;
+
+    let componentFunctionsAreNative;
+    try {
+      const ytdAppElem = document.querySelector('ytd-app');
+      if (ytdAppElem) {
+        const elementFunctionNames = [
+          'querySelector',
+          'querySelectorAll',
+          'closest',
+          'prepend',
+          'append',
+          'appendChild',
+          'contains',
+        ];
+        componentFunctionsAreNative = elementFunctionNames.reduce(
+          (list, name) => {
+            list[name] = document.documentElement[name] === ytdAppElem[name];
+            return list;
+          },
+          {},
+        );
+        componentFunctionsAreNative.example = document.documentElement.closest
+          ?.toString()
+          ?.substring(0, 36);
+      }
+    } catch (ex) {
+      componentFunctionsAreNative = { error: ex };
+    }
+
     isolatedScript.postMessage('error', {
       name: ex.name,
       message: ex.message,
       stack: ex.stack,
       details: ex.details,
+      componentFunctionsAreNative,
     });
   } catch (reportEx) {
     console.warn('Failed to report error:', ex, 'innerError:', reportEx);

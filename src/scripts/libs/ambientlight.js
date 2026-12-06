@@ -21,7 +21,7 @@ import {
   setStyleProperty,
   setWarning,
 } from './generic';
-import { parseSettingsToSentry } from './errors/sentry-reporter';
+import { setErrorHandlerAmbientLightSettings } from './errors/browser-tab';
 import BarDetection from './bar-detection';
 import Settings, {
   DEBANDING_BLEND_MODE_LCD,
@@ -1451,7 +1451,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.settingsMenuBtnParent,
       this.videoPlayerElem,
     );
-    parseSettingsToSentry(this.settings);
+    setErrorHandlerAmbientLightSettings(this.settings);
   }
 
   initVideoOverlay() {

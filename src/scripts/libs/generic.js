@@ -1,13 +1,8 @@
-import { appendErrorStack, catchError, wrapErrorHandler } from "./errors/generic";
-
-export const uuidv4 = () => {
-  return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
-    (
-      c ^
-      (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
-    ).toString(16)
-  );
-};
+import {
+  appendErrorStack,
+  catchError,
+  wrapErrorHandler,
+} from './errors/generic';
 
 export const waitForDomElement = (check, container, timeout) =>
   new Promise((resolve, reject) => {
@@ -23,7 +18,7 @@ export const waitForDomElement = (check, container, timeout) =>
           observer.disconnect();
           resolve();
         }.bind(this),
-        true
+        true,
       );
       if (timeout) {
         timeoutId = setTimeout(() => {
@@ -60,8 +55,9 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
           }
 
           const e = args.length ? args[0] : {};
-          const type =
-            e.type?.startsWith('key') ? `${e.type} key: ${e.key}` : e.type;
+          const type = e.type?.startsWith('key')
+            ? `${e.type} key: ${e.key}`
+            : e.type;
           ex.message = `${ex.message} \nOn event: ${type}`;
 
           try {
@@ -124,7 +120,7 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
       (e) =>
         e.args.elem === elem &&
         e.args.callback === callback &&
-        JSON.stringify(e.args.options) === JSON.stringify(options)
+        JSON.stringify(e.args.options) === JSON.stringify(options),
     );
 
     for (const eventName of eventNamesList) {
@@ -184,26 +180,26 @@ export function off(elem, eventNames, callback) {
         (e) =>
           e.args.elem === elem &&
           e.args.callback === callback &&
-          e.args.eventNamesList.includes(eventName)
+          e.args.eventNamesList.includes(eventName),
       );
       if (!eventListenerCallback) continue;
 
       eventListenerCallback.args.eventNamesList.splice(
         eventListenerCallback.args.eventNamesList.indexOf(eventName),
-        1
+        1,
       );
 
       if (eventListenerCallback.args.eventNamesList.length === 0) {
         eventListenerCallbacks.splice(
           eventListenerCallbacks.indexOf(eventListenerCallback),
-          1
+          1,
         );
       }
 
       elem.removeEventListener(
         eventName,
         eventListenerCallback.callback,
-        eventListenerCallback.args.options
+        eventListenerCallback.args.options,
       );
     }
   } catch (ex) {
@@ -236,16 +232,16 @@ const colorSpace =
   // globalThis.matchMedia('(color-gamut: rec2020)').matches
   //   ? 'rec2020'
   //   : (
-  globalThis.matchMedia('(color-gamut: p3)').matches ? 'display-p3' : 'srgb';
+  globalThis.matchMedia?.('(color-gamut: p3)')?.matches ? 'display-p3' : 'srgb';
 //  )
 
 const extendedColorSpace =
   // rec2020 in canvas is not yet supported
-  globalThis.matchMedia('(color-gamut: rec2020)').matches
+  globalThis.matchMedia?.('(color-gamut: rec2020)')?.matches
     ? 'rec2020'
-    : globalThis.matchMedia('(color-gamut: p3)').matches
-    ? 'display-p3'
-    : 'srgb';
+    : globalThis.matchMedia?.('(color-gamut: p3)')?.matches
+      ? 'display-p3'
+      : 'srgb';
 
 export const ctxOptions = {
   imageSmoothingQuality: 'low',
@@ -285,7 +281,7 @@ export function requestIdleCallback(callback, options, reportOnce = false) {
   return globalThis.requestIdleCallback
     ? globalThis.requestIdleCallback(
         wrapErrorHandler(callback, reportOnce),
-        options
+        options,
       )
     : globalThis.setTimeout(wrapErrorHandler(callback, reportOnce), 1); // Safari (not supported but there are users that try)
 }
@@ -310,7 +306,7 @@ export const supportsColorMix = () => {
   if (_supportsColorMix === undefined) {
     try {
       _supportsColorMix = CSS.supports(
-        'background-color: color-mix(in srgb, #000 0%, #000)'
+        'background-color: color-mix(in srgb, #000 0%, #000)',
       );
     } catch {
       _supportsColorMix = false;
@@ -354,9 +350,9 @@ export const networkStateToString = (value) =>
     1: 'NETWORK_IDLE',
     2: 'NETWORK_LOADING',
     3: 'NETWORK_NO_SOURCE',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const readyStateToString = (value) =>
   (({
@@ -365,9 +361,9 @@ export const readyStateToString = (value) =>
     2: 'HAVE_CURRENT_DATA',
     3: 'HAVE_FUTURE_DATA',
     4: 'HAVE_ENOUGH_DATA',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const mediaErrorToString = (value) =>
   (({
@@ -375,9 +371,9 @@ export const mediaErrorToString = (value) =>
     2: 'MEDIA_ERR_NETWORK',
     3: 'MEDIA_ERR_DECODE',
     4: 'MEDIA_ERR_SRC_NOT_SUPPORTED',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const webGLErrorToString = (value) =>
   (({
@@ -387,9 +383,9 @@ export const webGLErrorToString = (value) =>
     1285: 'GL_OUT_OF_MEMORY',
     1286: 'GL_INVALID_FRAMEBUFFER_OPERATION',
     1287: 'GL_CONTEXT_LOST_WEBGL',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const VIEW_SMALL = 'SMALL';
 export const VIEW_THEATER = 'THEATER';
@@ -483,7 +479,7 @@ This can happen after you have updated the extension.
 Or if this happens often, view the error in your browser's DevTools javascript console panel. 
 Tip: Look for errors about these urls: ${url}`
       : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
-Reload the webpage to reload the extension.`
+Reload the webpage to reload the extension.`,
   );
 };
 
@@ -492,7 +488,7 @@ export const isNetworkError = (ex) =>
   ex?.message === 'NetworkError when attempting to fetch resource.'; // Firefox
 
 export const setStyleProperty = (elem, name, value, priority = '') => {
-  if(!elem) return;
+  if (!elem) return;
 
   const currentValue = elem.style.getPropertyValue(name) ?? '';
   const currentPriority = elem.style.getPropertyPriority(name) ?? '';

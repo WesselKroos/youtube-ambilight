@@ -1,10 +1,10 @@
-import { appendErrorStack, wrapErrorHandler } from "./errors/generic";
+import { appendErrorStack, wrapErrorHandler } from './errors/generic';
 
 class Storage {
   async set(
     nameOrNamesAndValues,
     value = undefined,
-    throwOnUninstalled = false
+    throwOnUninstalled = false,
   ) {
     try {
       const multiple = typeof nameOrNamesAndValues !== 'string';
@@ -67,8 +67,8 @@ class Storage {
                 multiple
                   ? result
                   : result[nameOrNames] === undefined
-                  ? null
-                  : result[nameOrNames]
+                    ? null
+                    : result[nameOrNames],
               );
             } catch (ex) {
               if (!chrome?.runtime?.id) return reject(new Error('uninstalled'));
@@ -104,7 +104,7 @@ class Storage {
       this.onChangedListeners.push({ handler, wrappedHandler });
     } catch (ex) {
       console.warn(
-        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them.",
       );
       console.debug(ex);
     }
@@ -113,11 +113,11 @@ class Storage {
   removeListener(handler) {
     try {
       const entry = this.onChangedListeners.find(
-        (entry) => entry.handler === handler
+        (entry) => entry.handler === handler,
       );
       if (!entry)
         throw new Error(
-          'Cannot remove a storage.local.onChange listener that has never been added'
+          'Cannot remove a storage.local.onChange listener that has never been added',
         );
 
       chrome.storage.local.onChanged.removeListener(entry.wrappedHandler);
@@ -125,7 +125,7 @@ class Storage {
       this.onChangedListeners.splice(this.onChangedListeners.indexOf(entry), 1);
     } catch {
       console.warn(
-        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them.",
       );
     }
   }

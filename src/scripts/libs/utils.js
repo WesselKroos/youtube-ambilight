@@ -1,3 +1,12 @@
+export const uuidv4 = () => {
+  return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
+    (
+      c ^
+      (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
+    ).toString(16),
+  );
+};
+
 const getOS = () => {
   try {
     const list = [
@@ -30,7 +39,7 @@ export const getBrowser = () => {
     try {
       const ua = globalThis.navigator.userAgent;
       const _browser = browsersUAList.find(
-        (browser) => ua.indexOf(browser.ua) >= 0
+        (browser) => ua.indexOf(browser.ua) >= 0,
       );
       browser = _browser ? _browser.name : '';
     } catch {
@@ -46,7 +55,7 @@ const getBrowserVersion = () => {
     try {
       const browserName = getBrowser();
       const browserUA = browsersUAList.find(
-        (browser) => browserName === browser.name
+        (browser) => browserName === browser.name,
       ).ua;
       const ua = globalThis.navigator.userAgent;
       const matches = ua.match(`${browserUA}/([0-9.]+)`);
@@ -66,8 +75,8 @@ export const getVersion = () => {
   }
 };
 
-export const getFeedbackFormLink = (version) => {
-  version = version || getVersion() || '';
+export const getFeedbackFormLink = () => {
+  const version = getVersion() || '';
   const os = getOS() || '';
   const browser = getBrowser() || '';
   const browserVersion = getBrowserVersion();

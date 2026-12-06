@@ -3,7 +3,7 @@ import packageJson from './package.json' with { type: 'json' };
 
 const args = [
   'dotenvx', 'run', '-f', '.env', '-f', '.env.local', '--overload', '--',
-  'sentry-cli', 'sourcemaps', 'upload', './sourcemaps',
+  'sentry', 'sourcemaps', 'upload', './sourcemaps',
   `--release=${packageJson.version}`,
 ];
 

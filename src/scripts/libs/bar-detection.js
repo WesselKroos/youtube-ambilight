@@ -1,4 +1,8 @@
-import { appendErrorStack, catchError, wrapErrorHandler } from './errors/generic';
+import {
+  appendErrorStack,
+  catchError,
+  wrapErrorHandler,
+} from './errors/generic';
 import {
   canvasWebGLCrashTips,
   requestIdleCallback,
@@ -151,7 +155,7 @@ const workerCode = function () {
           averageColor[iRGB] += colors[colorOffset]; // Take color based on indexed colors
         }
         averageColor[iRGB] = Math.round(
-          averageColor[iRGB] / includedColorsLength
+          averageColor[iRGB] / includedColorsLength,
         );
       }
 
@@ -213,12 +217,14 @@ const workerCode = function () {
     return brightness > 500
       ? maxLightDeviation
       : brightness > 20
-      ? maxDarkDeviation
-      : maxBlackDeviation;
+        ? maxDarkDeviation
+        : maxBlackDeviation;
   }
 
-  function isColorWithinMaxDeviation(currentColor, referenceColor,
-    maxDeviation = getMaxDeviationLimits(referenceColor)
+  function isColorWithinMaxDeviation(
+    currentColor,
+    referenceColor,
+    maxDeviation = getMaxDeviationLimits(referenceColor),
   ) {
     const hueDeviation = getHueDeviation(currentColor, referenceColor);
 
@@ -228,7 +234,7 @@ const workerCode = function () {
 
     const brightnessDeviation = getBrightnessDeviation(
       currentColor,
-      referenceColor
+      referenceColor,
     );
 
     return (
@@ -248,8 +254,13 @@ const workerCode = function () {
     x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 
   const getCertaintyColorData = new Uint8Array(4);
-  function getCertainty(pointX, pointY, yAxis, yDirection, color,
-    maxDeviation = getMaxDeviationLimits(color)
+  function getCertainty(
+    pointX,
+    pointY,
+    yAxis,
+    yDirection,
+    color,
+    maxDeviation = getMaxDeviationLimits(color),
   ) {
     const x = pointX - (enhancedCertainty ? edgePointXRange : 1);
 
@@ -257,12 +268,9 @@ const workerCode = function () {
       pointY -
       edgePointYRange *
         2 *
-        (yDirection === 1
-          ? edgePointYCenter
-          : 1 - edgePointYCenter);
+        (yDirection === 1 ? edgePointYCenter : 1 - edgePointYCenter);
 
-    const xLength =
-      1 + (enhancedCertainty ? edgePointXRange * 2 : 0);
+    const xLength = 1 + (enhancedCertainty ? edgePointXRange * 2 : 0);
 
     const yLength = 1 + edgePointYRange * 2;
 
@@ -271,7 +279,7 @@ const workerCode = function () {
     const forward = yDirection === 1;
 
     const withinThreshold = Math.floor(
-      1 + edgePointYRange * 2 * edgePointYCenter
+      1 + edgePointYRange * 2 * edgePointYCenter,
     );
 
     const maxDeviationScore = 1 - minDeviationScore;
@@ -298,30 +306,19 @@ const workerCode = function () {
         }
 
         if (dy < withinThreshold) {
-          if (
-            isColorWithinMaxDeviation(
-              iColor,
-              color,
-              maxDeviation
-            )
-          ) {
+          if (isColorWithinMaxDeviation(iColor, color, maxDeviation)) {
             score += 1;
           }
         } else {
           const hueDeviation = getHueDeviation(iColor, color);
-          const brightnessDeviation = getBrightnessDeviation(
-            iColor,
-            color
-          );
+          const brightnessDeviation = getBrightnessDeviation(iColor, color);
 
           const deviationScore = Math.max(
             0,
             Math.min(
               maxDeviationScore,
-              (hueDeviation + brightnessDeviation) /
-                maxDeviation.score /
-                0.05
-            )
+              (hueDeviation + brightnessDeviation) / maxDeviation.score / 0.05,
+            ),
           );
 
           score += minDeviationScore + deviationScore;
@@ -329,9 +326,7 @@ const workerCode = function () {
       }
     }
 
-    const length =
-      (1 + (xLength - 1) / 2) *
-      (1 + (yLength - 1) / 2);
+    const length = (1 + (xLength - 1) / 2) * (1 + (yLength - 1) / 2);
 
     const certainty = (score - length / 2) / (length / 2);
 
@@ -350,10 +345,10 @@ const workerCode = function () {
     const imageData = image.imageData;
 
     if (!imageData) {
-        iColor[0] = 0;
-        iColor[1] = 0;
-        iColor[2] = 0;
-        return;
+      iColor[0] = 0;
+      iColor[1] = 0;
+      iColor[2] = 0;
+      return;
     }
 
     const { data, width, height } = imageData;
@@ -368,38 +363,38 @@ const workerCode = function () {
     let b = 0;
 
     if (
-        horizontal
-            ? y >= 0 && y < height && start >= 0 && x + 8 < width
-            : y >= 0 && y < width && start >= 0 && x + 8 < height
+      horizontal
+        ? y >= 0 && y < height && start >= 0 && x + 8 < width
+        : y >= 0 && y < width && start >= 0 && x + 8 < height
     ) {
-        // Fast path: all nine samples are inside the image.
-        const stride = horizontal ? 8 : width * 8;
-        let offset = horizontal
-            ? (y * width + start) * 4
-            : (start * width + y) * 4;
+      // Fast path: all nine samples are inside the image.
+      const stride = horizontal ? 8 : width * 8;
+      let offset = horizontal
+        ? (y * width + start) * 4
+        : (start * width + y) * 4;
 
-        for (let i = 0; i < 9; i++, offset += stride) {
-            r += data[offset];
-            g += data[offset + 1];
-            b += data[offset + 2];
-        }
+      for (let i = 0; i < 9; i++, offset += stride) {
+        r += data[offset];
+        g += data[offset + 1];
+        b += data[offset + 2];
+      }
     } else {
-        // Boundary path: outside-image samples contribute transparent black.
-        for (let i = 0; i < 9; i++) {
-            const position = start + i * 2;
-            const px = horizontal ? position : y;
-            const py = horizontal ? y : position;
+      // Boundary path: outside-image samples contribute transparent black.
+      for (let i = 0; i < 9; i++) {
+        const position = start + i * 2;
+        const px = horizontal ? position : y;
+        const py = horizontal ? y : position;
 
-            if (px < 0 || px >= width || py < 0 || py >= height) {
-                continue;
-            }
-
-            const offset = (py * width + px) * 4;
-
-            r += data[offset];
-            g += data[offset + 1];
-            b += data[offset + 2];
+        if (px < 0 || px >= width || py < 0 || py >= height) {
+          continue;
         }
+
+        const offset = (py * width + px) * 4;
+
+        r += data[offset];
+        g += data[offset + 1];
+        b += data[offset + 2];
+      }
     }
 
     iColor[0] = Math.round(r / 9);
@@ -441,7 +436,7 @@ const workerCode = function () {
           if (mostCertainEdge?.certainty > minCertainty) {
             topEdges.find(
               (edge) =>
-                x === edge.xIndex && mostCertainEdge.yIndex === edge.yIndex
+                x === edge.xIndex && mostCertainEdge.yIndex === edge.yIndex,
             ).deviates = false;
             // topEdges.push({
             //   xIndex,
@@ -461,7 +456,11 @@ const workerCode = function () {
         }
 
         getAverageLineColor(x, y, yAxis, iColor);
-        const isDeviating = !isColorWithinMaxDeviation(iColor, color, maxDeviation);
+        const isDeviating = !isColorWithinMaxDeviation(
+          iColor,
+          color,
+          maxDeviation,
+        );
 
         if (limitNotReached && wasDeviating && !isDeviating) {
           wasDeviating = false;
@@ -530,7 +529,7 @@ const workerCode = function () {
           if (mostCertainEdge?.certainty > minCertainty) {
             bottomEdges.find(
               (edge) =>
-                x === edge.xIndex && mostCertainEdge.yIndex === edge.yIndex
+                x === edge.xIndex && mostCertainEdge.yIndex === edge.yIndex,
             ).deviates = false;
             // bottomEdges.push({
             //   xIndex,
@@ -550,7 +549,11 @@ const workerCode = function () {
         }
 
         getAverageLineColor(x, y, yAxis, iColor);
-        const isDeviating = !isColorWithinMaxDeviation(iColor, color, maxDeviation);
+        const isDeviating = !isColorWithinMaxDeviation(
+          iColor,
+          color,
+          maxDeviation,
+        );
 
         if (limitNotReached && wasDeviating && !isDeviating) {
           wasDeviating = false;
@@ -614,7 +617,7 @@ const workerCode = function () {
     maxSize,
     scale,
     allowedAnomaliesPercentage,
-    allowedUnevenBarsPercentage
+    allowedUnevenBarsPercentage,
   ) {
     if (
       !topEdges.filter((e) => !e.deviates).length ||
@@ -640,21 +643,21 @@ const workerCode = function () {
     const maxAllowedSideDeviation = maxSize * (0.008 * scale);
 
     const nonDeviatingTopEdges = topEdges.filter(
-      (e) => !e.deviates && !e.deviatesTop
+      (e) => !e.deviates && !e.deviatesTop,
     );
 
     const maxTopDeviation = Math.abs(
       Math.max(...nonDeviatingTopEdges.map((e) => e.yIndex)) -
-        Math.min(...nonDeviatingTopEdges.map((e) => e.yIndex))
+        Math.min(...nonDeviatingTopEdges.map((e) => e.yIndex)),
     );
     const topDeviationIsAllowed = maxTopDeviation <= maxAllowedSideDeviation;
 
     const nonDeviatingBottomEdges = bottomEdges.filter(
-      (e) => !e.deviates && !e.deviatesBottom
+      (e) => !e.deviates && !e.deviatesBottom,
     );
     const maxBottomDeviation = Math.abs(
       Math.max(...nonDeviatingBottomEdges.map((e) => e.yIndex)) -
-        Math.min(...nonDeviatingBottomEdges.map((e) => e.yIndex))
+        Math.min(...nonDeviatingBottomEdges.map((e) => e.yIndex)),
     );
     const bottomDeviationIsAllowed =
       maxBottomDeviation <= maxAllowedSideDeviation;
@@ -699,7 +702,7 @@ const workerCode = function () {
       .filter((e) => !e.deviates)
       .map((e) => e.yIndex);
     const maxDeviation = Math.abs(
-      Math.max(...nonDeviatingEdgeSizes) - Math.min(...nonDeviatingEdgeSizes)
+      Math.max(...nonDeviatingEdgeSizes) - Math.min(...nonDeviatingEdgeSizes),
     );
     if (maxDeviation > maxAllowedDeviation) {
       // console.log('all edges deviate', maxDeviation, maxAllowedDeviation)
@@ -714,7 +717,7 @@ const workerCode = function () {
     edges,
     linesX,
     currentPercentage = 0,
-    offsetPercentage = 0
+    offsetPercentage = 0,
   ) {
     const lowerSizeThreshold = maxSize * ((currentPercentage - 2) / 100);
     const baseOffsetPercentage = 0.3 * ((1 + scale) / 2);
@@ -723,7 +726,7 @@ const workerCode = function () {
     let size;
     if (exceedsDeviationLimit) {
       const uncertainLowerEdges = edges.filter(
-        (e) => e.certainty > 0.02 && e.yIndex < lowerSizeThreshold
+        (e) => e.certainty > 0.02 && e.yIndex < lowerSizeThreshold,
       );
       if (uncertainLowerEdges.length / (linesX.length * 2) < 0.3)
         return {
@@ -735,7 +738,7 @@ const workerCode = function () {
         uncertainLowerEdges.reduce((sum, edge) => sum + edge.certainty, 0) /
         uncertainLowerEdges.length;
       const lowestEdge = uncertainLowerEdges.sort(
-        (a, b) => a.yIndex - b.yIndex
+        (a, b) => a.yIndex - b.yIndex,
       )[0];
       // const lowestSize = Math.min(...uncertainLowerSizes.map((e) => e.yIndex));
       // let lowestPercentage = Math.round((lowestSize / maxSize) * 10000) / 100
@@ -755,7 +758,7 @@ const workerCode = function () {
       // size = Math.max(...edges.filter(e => !e.deviates).map(e => e.yIndex))
       const sortedEdges = edges.filter((e) => !e.deviates).sort(sortSizes(0));
       size = reduceAverageSize(
-        sortedEdges.slice(Math.floor(sortedEdges.length / 2))
+        sortedEdges.slice(Math.floor(sortedEdges.length / 2)),
       );
       // size = reduceAverageSize(edges.filter(e => !e.deviates))
       // console.log(size, currentPercentage)
@@ -788,7 +791,7 @@ const workerCode = function () {
       currentPercentage,
       allowedAnomaliesPercentage,
       allowedUnevenBarsPercentage,
-      xOffset
+      xOffset,
     ) => {
       const partSizeBorderMultiplier =
         -0.1 + (2 * allowedAnomaliesPercentage) / 100;
@@ -796,7 +799,7 @@ const workerCode = function () {
       // xOffset = partSizeBorderMultiplier ? xOffset * .5 : xOffset
 
       const partSize = Math.floor(
-        image[xLength] / (scanlinesAmount + partSizeBorderMultiplier * 2)
+        image[xLength] / (scanlinesAmount + partSizeBorderMultiplier * 2),
       );
       // const imageLines = [];
       // const linesX = new Uint16Array(5);
@@ -816,10 +819,10 @@ const workerCode = function () {
           Math.max(
             0,
             Math.round(
-              index + Math.round(xOffset * (partSize / 2) - partSize / 4)
-            )
+              index + Math.round(xOffset * (partSize / 2) - partSize / 4),
+            ),
           ),
-          image[xLength] - 1
+          image[xLength] - 1,
         );
         linesX[linesXIndex] = xIndex;
         linesXIndex++;
@@ -844,15 +847,15 @@ const workerCode = function () {
           Math.abs(color[2] - color[0]) > 3)
       ) {
         const topEdges = Array.from(linesX, (x) => ({
-            xIndex: x,
-            yIndex: 0,
-            deviates: true,
+          xIndex: x,
+          yIndex: 0,
+          deviates: true,
         }));
 
         const bottomEdges = Array.from(linesX, (x) => ({
-            xIndex: x,
-            yIndex: 0,
-            deviates: true,
+          xIndex: x,
+          yIndex: 0,
+          deviates: true,
         }));
         // imageLines.length = 0;
 
@@ -879,7 +882,7 @@ const workerCode = function () {
         maxSize,
         scale,
         allowedAnomaliesPercentage,
-        allowedUnevenBarsPercentage
+        allowedUnevenBarsPercentage,
       );
 
       // console.log(JSON.stringify(edges), exceedsDeviationLimit)
@@ -891,7 +894,7 @@ const workerCode = function () {
         edges,
         linesX,
         currentPercentage,
-        offsetPercentage
+        offsetPercentage,
       );
       // console.log('percentage', percentage, edges)
 
@@ -1014,26 +1017,25 @@ const workerCode = function () {
           bitmap.close();
           image.imageData = ctx.getImageData(0, 0, 512, 512);
           // > Used 1.400kb up until now
-        } else if(canvasInfo.canvas) {
+        } else if (canvasInfo.canvas) {
           canvas = canvasInfo.canvas;
           canvasIsCreatedInWorker = false;
           ctx = canvasInfo.ctx;
           image.imageData = ctx.getImageData(0, 0, 512, 512);
           // > Used 1.400kb up until now
-        } else if(canvasInfo.imageData) {
+        } else if (canvasInfo.imageData) {
           // Firefox: clone the incoming ImageData into this scope, because reading
           // pixels through cross-context wrappers is much slower than reading a local copy.
           if (isFirefox) {
-            image.imageData = globalThis.structuredClone(
-              canvasInfo.imageData
-            );
+            image.imageData = globalThis.structuredClone(canvasInfo.imageData);
           } else {
             image.imageData = canvasInfo.imageData;
           }
         } else {
-          throw new Error('No bitmap, canvas or imageData has been received by the BarDetection worker');
+          throw new Error(
+            'No bitmap, canvas or imageData has been received by the BarDetection worker',
+          );
         }
-
 
         globalXOffsetIndex++;
         if (globalXOffsetIndex >= xOffsetSize) globalXOffsetIndex = 0;
@@ -1042,9 +1044,9 @@ const workerCode = function () {
           xOffsetSize === 1
             ? 0.5
             : xOffsetSize === 2
-            ? globalXOffsetIndex
-            : (Math.ceil(globalXOffsetIndex / 2) + (globalXOffsetIndex % 2)) /
-              (xOffsetSize - 1);
+              ? globalXOffsetIndex
+              : (Math.ceil(globalXOffsetIndex / 2) + (globalXOffsetIndex % 2)) /
+                (xOffsetSize - 1);
         // console.log(xOffsetSize, globalXOffsetIndex, xOffset)
 
         let horizontalBarSizeInfo = detectHorizontal
@@ -1058,7 +1060,7 @@ const workerCode = function () {
               currentHorizontalPercentage,
               allowedAnomaliesPercentage,
               allowedUnevenBarsPercentage,
-              xOffset
+              xOffset,
             )
           : undefined;
         let verticalBarSizeInfo = detectVertical
@@ -1072,7 +1074,7 @@ const workerCode = function () {
               currentVerticalPercentage,
               allowedAnomaliesPercentage,
               allowedUnevenBarsPercentage,
-              xOffset
+              xOffset,
             )
           : undefined;
         if (id !== globalRunId) {
@@ -1101,7 +1103,8 @@ const workerCode = function () {
 };
 
 const getImageDataFromImage = (() => {
-  const W = 512, H = 512;
+  const W = 512,
+    H = 512;
   const canvas = new SafeOffscreenCanvas(W, H);
   const gl = canvas.getContext('webgl2', {
     depth: false,
@@ -1131,7 +1134,8 @@ const getImageDataFromImage = (() => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(s));
     return s;
   }
   const prog = gl.createProgram();
@@ -1153,17 +1157,28 @@ const getImageDataFromImage = (() => {
 
   gl.viewport(0, 0, W, H);
 
-  function clientWaitSyncFence(sync, firstTimeout = 5, recurringTimeout = 2, afterTwoSecondsTimeout = 1000) {
+  function clientWaitSyncFence(
+    sync,
+    firstTimeout = 5,
+    recurringTimeout = 2,
+    afterTwoSecondsTimeout = 1000,
+  ) {
     const start = performance.now();
     return new Promise((resolve, reject) => {
       setTimeout(function clientWaitSyncPoll() {
         try {
           const r = gl.clientWaitSync(sync, 0, 0);
-          if (r === gl.WAIT_FAILED) return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
-          if (r === gl.TIMEOUT_EXPIRED) return setTimeout(clientWaitSyncPoll, 
-            (performance.now() - start > 2000) ? afterTwoSecondsTimeout : recurringTimeout);
+          if (r === gl.WAIT_FAILED)
+            return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
+          if (r === gl.TIMEOUT_EXPIRED)
+            return setTimeout(
+              clientWaitSyncPoll,
+              performance.now() - start > 2000
+                ? afterTwoSecondsTimeout
+                : recurringTimeout,
+            );
           resolve();
-        } catch(ex) {
+        } catch (ex) {
           reject(ex);
         }
       }, firstTimeout);
@@ -1271,7 +1286,7 @@ export default class BarDetection {
     allowedAnomaliesPercentage,
     allowedUnevenBarsPercentage,
     callback,
-    setWarning
+    setWarning,
   ) => {
     if (this.running) {
       return;
@@ -1301,7 +1316,7 @@ export default class BarDetection {
         if (!(err instanceof Error)) {
           const details = err;
           err = new Error(
-            `bar-detection-worker.js: ${err.message ?? 'Unknown error'}`
+            `bar-detection-worker.js: ${err.message ?? 'Unknown error'}`,
           );
           err.details = details;
         }
@@ -1336,11 +1351,11 @@ export default class BarDetection {
           allowedAnomaliesPercentage,
           allowedUnevenBarsPercentage,
           callback,
-          setWarning
+          setWarning,
         );
       }.bind(this),
       { timeout: 1 },
-      true
+      true,
     );
   };
 
@@ -1352,7 +1367,7 @@ export default class BarDetection {
     currentInfo = {},
     minPercentage,
     history,
-    averageHistorySize
+    averageHistorySize,
   ) {
     // Todo:
     // Doesn't reset to 0% when the detected color changed without found percentage with a good certainty
@@ -1424,7 +1439,7 @@ export default class BarDetection {
     for (const info of percentages) {
       info.occurrences = percentages.filter(
         ({ percentage }) =>
-          Math.abs(info.percentage - percentage) < this.groupByPercentage
+          Math.abs(info.percentage - percentage) < this.groupByPercentage,
       ).length;
     }
     // .reduce((groups, { percentage, certainty }) => {
@@ -1457,7 +1472,7 @@ export default class BarDetection {
     if (!colorChanged) {
       percentage = parseFloat(
         percentages.reduce((a, b) => (a.occurrences > b.occurrences ? a : b))
-          .percentage
+          .percentage,
       );
       // console.log('averaging', percentage, percentagesOccurrence, history)
 
@@ -1515,12 +1530,12 @@ export default class BarDetection {
       history.some(
         ({ percentage: previousPercentage }) =>
           Math.abs(currentPercentage - previousPercentage) <
-          this.groupByPercentage
+          this.groupByPercentage,
       ) &&
       history.some(
         ({ percentage: previousPercentage }) =>
           Math.abs(detectedPercentage - previousPercentage) <
-          this.groupByPercentage
+          this.groupByPercentage,
       );
 
     // console.log(
@@ -1537,7 +1552,7 @@ export default class BarDetection {
       // console.log('colorChanged, clearing history with deviating percentages');
       const nonDeviatingPercentages = history.filter(
         (info) =>
-          Math.abs(info.percentage - percentage) < this.maxDivergencePercentage
+          Math.abs(info.percentage - percentage) < this.maxDivergencePercentage,
       );
       if (history.length !== nonDeviatingPercentages.length) {
         history.splice(0, history.length);
@@ -1571,7 +1586,7 @@ export default class BarDetection {
     allowedAnomaliesPercentage,
     allowedUnevenBarsPercentage,
     callback,
-    setWarning
+    setWarning,
   ) => {
     if (this.runId !== runId) return;
 
@@ -1616,7 +1631,7 @@ export default class BarDetection {
       }
 
       this.ambientlight.stats.updateBarDetectionImage(
-        canvasInfo.bitmap ?? canvasInfo.imageData ?? canvasInfo.canvas
+        canvasInfo.bitmap ?? canvasInfo.imageData ?? canvasInfo.canvas,
       );
 
       const stackHolder = new Error();
@@ -1637,7 +1652,7 @@ export default class BarDetection {
                 // Readable name for the worker script
                 error.stack = error.stack?.replace(
                   /blob:.+?:\/.+?:/g,
-                  'extension://scripts/bar-detection-worker.js:'
+                  'extension://scripts/bar-detection-worker.js:',
                 );
                 appendErrorStack(stackHolder.stack, error);
                 throw error;
@@ -1656,14 +1671,14 @@ export default class BarDetection {
                 this.current.horizontal,
                 minPercentage,
                 this.history.horizontal,
-                averageHistorySize
+                averageHistorySize,
               );
               let verticalPercentage = this.averagePercentage(
                 verticalBarSizeInfo,
                 this.current.vertical,
                 minPercentage,
                 this.history.vertical,
-                averageHistorySize
+                averageHistorySize,
               );
               let barsFound =
                 horizontalPercentage !== undefined ||
@@ -1675,7 +1690,7 @@ export default class BarDetection {
                 horizontalBarSizeInfo,
                 verticalBarSizeInfo,
                 horizontalPercentage ?? currentHorizontalPercentage ?? 0,
-                verticalPercentage ?? currentVerticalPercentage ?? 0
+                verticalPercentage ?? currentVerticalPercentage ?? 0,
               );
 
               if (e.data.id !== this.runId) {
@@ -1704,12 +1719,12 @@ export default class BarDetection {
                 (horizontalBarSizeInfo.percentage > minPercentage &&
                   Math.abs(
                     horizontalBarSizeInfo.percentage -
-                      (currentHorizontalPercentage || 0)
+                      (currentHorizontalPercentage || 0),
                   ) > 0.5) ||
                 (verticalBarSizeInfo.percentage > minPercentage &&
                   Math.abs(
                     verticalBarSizeInfo.percentage -
-                      (currentVerticalPercentage || 0)
+                      (currentVerticalPercentage || 0),
                   ) > 0.5);
               if (barsChanged || detectedLargeChange) {
                 const now = performance.now();
@@ -1744,7 +1759,7 @@ export default class BarDetection {
               reject(ex);
             }
           };
-        }.bind(this)
+        }.bind(this),
       );
       this.worker.postMessage(
         {
@@ -1761,9 +1776,11 @@ export default class BarDetection {
           allowedUnevenBarsPercentage,
           xOffsetSize: averageHistorySize,
         },
-        canvasInfo.imageData?.data?.buffer ? [canvasInfo.imageData.data.buffer]
-          : canvasInfo.bitmap ? [canvasInfo.bitmap]
-          : undefined
+        canvasInfo.imageData?.data?.buffer
+          ? [canvasInfo.imageData.data.buffer]
+          : canvasInfo.bitmap
+            ? [canvasInfo.bitmap]
+            : undefined,
       );
       await onMessagePromise;
       if (this.runId !== runId) return;
@@ -1791,11 +1808,11 @@ export default class BarDetection {
 
       const throttle = Math.max(
         minThrottle,
-        Math.min(5000, Math.pow(duration, 1.2) - 250)
+        Math.min(5000, Math.pow(duration, 1.2) - 250),
       );
       this.ambientlight.stats.updateBarDetectionInfo(
         throttle,
-        this.changes[this.changes.length - 1]
+        this.changes[this.changes.length - 1],
       );
 
       this.timeout = setTimeout(
@@ -1805,9 +1822,9 @@ export default class BarDetection {
 
           this.running = false;
         }),
-        throttle
+        throttle,
       );
-      
+
       setWarning('', false, true, 'bar-detection'); // Clear previous warnings
     } catch (ex) {
       // Happens when the gpu is lost, video has been emptied or canvas is cleared before the idleCallback has been executed
@@ -1865,7 +1882,12 @@ export default class BarDetection {
         };
       }
 
-      setWarning(`Failed to detect black/colored bars.${canvasWebGLCrashTips} \n\n${ex.name}: ${ex.message}`, false, true, 'bar-detection');
+      setWarning(
+        `Failed to detect black/colored bars.${canvasWebGLCrashTips} \n\n${ex.name}: ${ex.message}`,
+        false,
+        true,
+        'bar-detection',
+      );
 
       if (this.runId === runId) {
         if (canvasInfo?.bitmap) {
@@ -1879,7 +1901,7 @@ export default class BarDetection {
 
             this.running = false;
           }),
-          2000
+          2000,
         );
       }
 

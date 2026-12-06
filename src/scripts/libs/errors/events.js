@@ -1,6 +1,5 @@
 import { on } from '../generic';
 import { catchError } from './generic';
-import { crashOptions } from './sentry-reporter';
 import { AmbientlightError } from './ambient-light-error';
 
 export class ErrorEvents {
@@ -16,7 +15,7 @@ export class ErrorEvents {
         this.add('tab beforeunload');
         this.send();
       },
-      false
+      false,
     );
 
     on(
@@ -27,7 +26,7 @@ export class ErrorEvents {
 
         this.add('tab pagehide');
       },
-      false
+      false,
     );
 
     on(
@@ -40,7 +39,7 @@ export class ErrorEvents {
         this.add('tab visibilitychange hidden');
         this.send();
       },
-      false
+      false,
     );
   }
 
@@ -62,15 +61,12 @@ export class ErrorEvents {
     catchError(
       new AmbientlightError(
         message ?? 'Closed or hid the page with pending errors',
-        details
-      )
+        details,
+      ),
     );
   };
 
   add = (type, details = {}) => {
-    if (!crashOptions?.technical) {
-      details = undefined;
-    }
     const time = Math.round(performance.now()) / 1000;
 
     if (this.list.length) {
