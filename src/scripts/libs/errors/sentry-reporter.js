@@ -162,7 +162,7 @@ export default class SentryReporter {
         return;
       }
 
-        await initializeStorageEntries;
+      await initializeStorageEntries;
 
       try {
         if (reports) {
