@@ -110,6 +110,7 @@ const scripts = [
   'content-isolated',
   'content-main',
   'live-chat',
+  'content-music',
 ];
 
 export default scripts.map((script) =>
