@@ -14,6 +14,17 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     })();
     return true; // Signals to wait for sendResponse call
   }
+
+  if (message.type === 'CLOSED_POPUP_WINDOW_ON_FILE_PICKER') {
+    (async () => {
+      await chrome.runtime.openOptionsPage();
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await chrome.runtime.sendMessage({
+        type: 'CLOSED_POPUP_WINDOW_ON_FILE_PICKER_CONTINUE',
+      });
+    })();
+  }
+
   return false;
 });
 
