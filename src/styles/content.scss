@@ -77,7 +77,6 @@
 .ambientlight__fps-list,
 .ambientlight__video-overlay,
 .ambientlight__video-debanding,
-.ambientlight__chromium-bug-477806716-workaround,
 .ambientlight__chromium-bug-video-jitter-workaround {
   display: none;
 }
@@ -1636,19 +1635,6 @@ html[data-ambientlight-enabled] {
         opacity: 0.0000001; //Avoid memory leak https://codepen.io/wesselkroos/pen/MWWorLW
       }
     }
-  }
-
-  .ytp-fullscreen .ambientlight__chromium-bug-477806716-workaround {
-    position: absolute;
-    margin-top: 0px;
-    pointer-events: none;
-    user-select: none;
-    display: block;
-    width: 1px;
-    height: 1px;
-    background: rgba(127,127,127,.002);
-    background: linear-gradient(to right, transparent 50%);
-    left: 50dvw;
   }
 
   .ambientlight__video-debanding {
