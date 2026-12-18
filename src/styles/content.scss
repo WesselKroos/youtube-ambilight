@@ -451,12 +451,7 @@ html[data-ambientlight-enabled] {
   .html5-video-player,
   .html5-main-video,
   #primary,
-  #primary-inner,
-  #below,
-  ytd-watch-flexy,
-  ytd-watch-grid,
-  #columns,
-  #page-manager {
+  #primary-inner {
     background: none !important;
   }
   
@@ -3244,17 +3239,17 @@ html[data-ambientlight-enabled] {
   #primary .ytp-gradient-bottom {
     -webkit-mask-image: linear-gradient(to right, 
       transparent 0%, 
-      rgb(0, 0, 0, .3) 25px, 
-      rgb(0, 0, 0, .55) 50px, 
-      rgb(0, 0, 0, .7) 75px, 
-      rgb(0, 0, 0, .8) 100px, 
+      rgba(0, 0, 0, .3) 25px, 
+      rgba(0, 0, 0, .55) 50px, 
+      rgba(0, 0, 0, .7) 75px, 
+      rgba(0, 0, 0, .8) 100px, 
       rgb(0, 0, 0) 200px,
 
       rgb(0, 0, 0) calc(100% - 200px),
-      rgb(0, 0, 0, .8) calc(100% - 100px), 
-      rgb(0, 0, 0, .7) calc(100% - 75px), 
-      rgb(0, 0, 0, .55) calc(100% - 50px), 
-      rgb(0, 0, 0, .3) calc(100% - 25px), 
+      rgba(0, 0, 0, .8) calc(100% - 100px), 
+      rgba(0, 0, 0, .7) calc(100% - 75px), 
+      rgba(0, 0, 0, .55) calc(100% - 50px), 
+      rgba(0, 0, 0, .3) calc(100% - 25px), 
       transparent 100%);
     mask-image: linear-gradient(to right, 
       transparent 0%, 
@@ -3471,6 +3466,9 @@ html[data-ambientlight-related-scrollbar] {
 }
 
 html[data-ambientlight-safari] {
+  // WebKit's paint containment clips the transformed projector canvas at each
+  // nested layer. Let the Safari canvas paint overflow into the surrounding
+  // page, where the ambient-light backdrop is visible.
   .ambientlight__container,
   .ambientlight__clip,
   .ambientlight__projectors,
@@ -3478,6 +3476,31 @@ html[data-ambientlight-safari] {
   .ambientlight__projector {
     contain: none !important;
     overflow: visible !important;
+  }
+
+  // Avoid WebKit creating independently cached paint tiles for YouTube rows;
+  // those tiles can show discontinuities in the live canvas behind the page.
+  ytd-comment-thread-renderer,
+  ytd-playlist-panel-video-renderer,
+  yt-related-chip-cloud-renderer,
+  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer
+    ytd-compact-video-renderer,
+  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer
+    ytd-compact-radio-renderer,
+  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer
+    ytd-compact-playlist-renderer {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+  }
+
+  // Safari paints the ambient light behind the page, so the page-level
+  // containers must stay transparent for the glow to show through.
+  #below,
+  ytd-watch-flexy,
+  ytd-watch-grid,
+  #columns,
+  #page-manager {
+    background: none !important;
   }
 
   :fullscreen .ambientlight__container {
@@ -3490,15 +3513,5 @@ html[data-ambientlight-safari] {
   :fullscreen .ytp-chrome-top {
     position: relative;
     z-index: 1;
-  }
-
-  ytd-comment-thread-renderer,
-  ytd-playlist-panel-video-renderer,
-  yt-related-chip-cloud-renderer,
-  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer,
-  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer ytd-compact-radio-renderer,
-  ytd-item-section-renderer.ytd-watch-next-secondary-results-renderer ytd-compact-playlist-renderer {
-    content-visibility: visible !important;
-    contain-intrinsic-size: auto !important;
   }
 }

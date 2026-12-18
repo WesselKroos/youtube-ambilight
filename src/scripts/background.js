@@ -1,17 +1,18 @@
 import { getBrowser, getFeedbackFormLink } from './libs/utils';
+import extensionAPI from './libs/extension-api';
 
-chrome.runtime.onInstalled.addListener(function (details) {
+extensionAPI.runtime.onInstalled.addListener(function (details) {
   if (details.reason !== 'install' && details.reason !== 'update') return;
 
-  if (chrome.runtime.setUninstallURL) {
-    chrome.runtime.setUninstallURL(getFeedbackFormLink());
+  if (extensionAPI.runtime.setUninstallURL) {
+    extensionAPI.runtime.setUninstallURL(getFeedbackFormLink());
   }
 
   if (details.reason === 'install' && getBrowser() === 'Firefox') {
-    chrome.runtime.openOptionsPage();
+    extensionAPI.runtime.openOptionsPage();
   }
 });
 
-chrome.action.onClicked.addListener(function () {
-  chrome.runtime.openOptionsPage();
+extensionAPI.action.onClicked.addListener(function () {
+  extensionAPI.runtime.openOptionsPage();
 });

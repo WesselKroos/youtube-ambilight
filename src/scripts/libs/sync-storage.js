@@ -1,4 +1,5 @@
 import { appendErrorStack, wrapErrorHandler } from './generic';
+import extensionAPI, { callExtensionApi } from './extension-api';
 
 class SyncStorage {
   async set(nameOrNamesAndValues, value = undefined) {
@@ -6,57 +7,56 @@ class SyncStorage {
     const namesAndValues = multiple
       ? nameOrNamesAndValues
       : { [nameOrNamesAndValues]: value };
-
     const stack = new Error().stack;
-    return await new Promise(function storageSet(resolve, reject) {
-      try {
-        const setCallback = () => {
-          try {
-            if (chrome.runtime.lastError) throw chrome.runtime.lastError;
-            resolve();
-          } catch (ex) {
-            appendErrorStack(stack, ex);
-            reject(ex);
-          }
-        };
-        if (!multiple && value === undefined) {
-          chrome.storage.sync.remove([nameOrNamesAndValues], setCallback);
-        } else {
-          chrome.storage.sync.set(namesAndValues, setCallback);
-        }
-      } catch (ex) {
-        appendErrorStack(stack, ex);
-        reject(ex);
+
+    try {
+      if (!extensionAPI?.storage?.sync) {
+        throw new Error('Sync storage is not available in this browser');
       }
-    });
+
+      if (!multiple && value === undefined) {
+        await callExtensionApi(
+          extensionAPI.storage.sync,
+          extensionAPI.storage.sync.remove,
+          [nameOrNamesAndValues]
+        );
+      } else {
+        await callExtensionApi(
+          extensionAPI.storage.sync,
+          extensionAPI.storage.sync.set,
+          namesAndValues
+        );
+      }
+    } catch (ex) {
+      appendErrorStack(stack, ex);
+      throw ex;
+    }
   }
 
   async get(nameOrNames) {
     const multiple = typeof nameOrNames !== 'string';
     const names = multiple ? nameOrNames : [nameOrNames];
     const stack = new Error().stack;
-    return await new Promise(function storageGet(resolve, reject) {
-      try {
-        chrome.storage.sync.get(names, function getCallback(result) {
-          try {
-            if (chrome.runtime.lastError) throw chrome.runtime.lastError;
-            resolve(
-              multiple
-                ? result
-                : result[nameOrNames] === undefined
-                ? null
-                : result[nameOrNames]
-            );
-          } catch (ex) {
-            appendErrorStack(stack, ex);
-            reject(ex);
-          }
-        });
-      } catch (ex) {
-        appendErrorStack(stack, ex);
-        reject(ex);
+
+    try {
+      if (!extensionAPI?.storage?.sync) {
+        throw new Error('Sync storage is not available in this browser');
       }
-    });
+
+      const result = await callExtensionApi(
+        extensionAPI.storage.sync,
+        extensionAPI.storage.sync.get,
+        names
+      );
+      return multiple
+        ? result
+        : result[nameOrNames] === undefined
+        ? null
+        : result[nameOrNames];
+    } catch (ex) {
+      appendErrorStack(stack, ex);
+      throw ex;
+    }
   }
 
   onChangedListeners = [];
@@ -64,11 +64,11 @@ class SyncStorage {
   addListener(handler) {
     try {
       const wrappedHandler = wrapErrorHandler(handler, true);
-      chrome.storage.sync.onChanged.addListener(wrappedHandler);
+      extensionAPI.storage.sync.onChanged.addListener(wrappedHandler);
       this.onChangedListeners.push({ handler, wrappedHandler });
     } catch (ex) {
       console.warn(
-        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        'Failed to listen to sync-storage changes. If any setting changes you will have to manually refresh them.'
       );
       console.debug(ex);
     }
@@ -84,12 +84,11 @@ class SyncStorage {
           'Cannot remove a storage.sync.onChange listener that has never been added'
         );
 
-      chrome.storage.sync.onChanged.removeListener(entry.wrappedHandler);
-
+      extensionAPI.storage.sync.onChanged.removeListener(entry.wrappedHandler);
       this.onChangedListeners.splice(this.onChangedListeners.indexOf(entry), 1);
     } catch {
       console.warn(
-        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        'Failed to listen to sync-storage changes. If any setting changes you will have to manually refresh them.'
       );
     }
   }

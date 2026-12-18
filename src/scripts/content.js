@@ -1,19 +1,16 @@
-import { getVersion } from './libs/utils';
 import {
   appendErrorStack,
   setErrorHandler,
   setWarning,
   wrapErrorHandler,
 } from './libs/generic';
-import { defaultCrashOptions, storage } from './libs/storage';
-import SentryReporter, {
-  setCrashOptions,
-  setVersion,
-} from './libs/errors/sentry-reporter';
+import ErrorReporter from './libs/errors/error-reporter';
+import extensionAPI from './libs/extension-api';
+import { injectedScript } from './libs/messaging/injected';
 import { initContentMain } from './content-main';
 
 
-setErrorHandler((ex) => SentryReporter.captureException(ex));
+setErrorHandler((ex) => ErrorReporter.captureException(ex));
 
 injectedScript.addMessageListener('error', (injectedEx) => {
   const ex = new Error(injectedEx.message);
@@ -21,7 +18,7 @@ injectedScript.addMessageListener('error', (injectedEx) => {
   ex.stack = injectedEx.stack;
   if (injectedEx.details) ex.details = injectedEx.details;
 
-  SentryReporter.captureException(ex);
+  ErrorReporter.captureException(ex);
 });
 
 const setResourceWarning = (url) => {
@@ -87,59 +84,33 @@ const waitForHeadElement = async () => {
   });
 };
 
-const getNonce = () => {
-  const script = document.querySelector('script[nonce]');
-  return script?.nonce || script?.getAttribute('nonce') || null;
-};
+const waitForInjectedScript = async () => {
+  const readyAttribute = 'data-ytal-injected-ready';
+  if (document.documentElement?.hasAttribute(readyAttribute)) return true;
 
-// The nonce cannot be read reliably at `document_start`: the HTML parser has
-// not necessarily reached a script tag yet, so `querySelector('script[nonce]')`
-// returns null. Wait for a nonce to appear, or for the document to finish
-// parsing, right before injecting `injected.js`.
-const waitForNonce = async () => {
-  const nonce = getNonce();
-  if (nonce) return nonce;
-  if (document.readyState !== 'loading') return null;
-
-  const stack = new Error().stack;
-  return await new Promise((resolve, reject) => {
-    let observer;
-    const cleanup = () => {
-      observer?.disconnect();
-      document.removeEventListener('DOMContentLoaded', onDomContentLoaded);
+  return await new Promise((resolve) => {
+    let timeoutId;
+    const cleanup = (isReady) => {
+      clearTimeout(timeoutId);
+      document.removeEventListener('ytal-injected-ready', onReady);
+      resolve(isReady);
     };
-    const onDomContentLoaded = () => {
-      cleanup();
-      resolve(getNonce());
+    const onReady = () => {
+      if (!document.documentElement?.hasAttribute(readyAttribute)) return;
+      cleanup(true);
     };
 
-    try {
-      observer = new MutationObserver(
-        wrapErrorHandler(
-          function onNonceMutation() {
-            const nonce = getNonce();
-            if (!nonce) return;
+    document.addEventListener('ytal-injected-ready', onReady);
+    timeoutId = setTimeout(() => cleanup(false), 5000);
 
-            cleanup();
-            resolve(nonce);
-          }.bind(this),
-          true
-        )
-      );
-      observer.observe(document, { childList: true, subtree: true });
-      document.addEventListener('DOMContentLoaded', onDomContentLoaded, {
-        once: true,
-      });
-    } catch (ex) {
-      cleanup();
-      appendErrorStack(stack, ex);
-      reject(ex);
+    if (document.documentElement?.hasAttribute(readyAttribute)) {
+      cleanup(true);
     }
   });
 };
 
 const captureResourceLoadingException = async (url, event) => {
-  if (!chrome?.runtime?.id) {
+  if (!extensionAPI?.runtime?.id) {
     setResourceWarning();
     return;
   }
@@ -177,7 +148,7 @@ const captureResourceLoadingException = async (url, event) => {
   } finally {
     if (error) {
       error.details = event;
-      SentryReporter.captureException(error);
+      ErrorReporter.captureException(error);
     }
 
     setResourceWarning(url);
@@ -185,24 +156,6 @@ const captureResourceLoadingException = async (url, event) => {
 };
 
 wrapErrorHandler(async function loadContentScript() {
-  const version = getVersion();
-  setVersion(version);
-
-  let crashOptions = defaultCrashOptions;
-  try {
-    crashOptions = (await storage.get('crashOptions')) || defaultCrashOptions;
-    setCrashOptions(crashOptions);
-  } catch (ex) {
-    SentryReporter.captureException(ex);
-  }
-
-  storage.addListener(function storageListener(changes) {
-    if (!changes.crashOptions?.newValue) return;
-
-    const crashOptions = changes.crashOptions.newValue;
-    setCrashOptions(crashOptions);
-  });
-
   await waitForHtmlElement();
   await waitForHeadElement();
 
@@ -219,7 +172,7 @@ wrapErrorHandler(async function loadContentScript() {
   // }
   // addWebGLLint()
 
-  if (!chrome?.runtime?.id) {
+  if (!extensionAPI?.runtime?.id) {
     setResourceWarning();
     return;
   }
@@ -227,7 +180,7 @@ wrapErrorHandler(async function loadContentScript() {
   let loaded = await new Promise((resolve) => {
     let url;
     try {
-      url = chrome.runtime.getURL('styles/content.css');
+      url = extensionAPI.runtime.getURL('styles/content.css');
     } catch {
       setResourceWarning();
       resolve(false);
@@ -257,61 +210,17 @@ wrapErrorHandler(async function loadContentScript() {
     );
     document.head.appendChild(style);
   });
-  if (!chrome?.runtime?.id) {
+  if (!extensionAPI?.runtime?.id) {
     setResourceWarning();
     return;
   }
   if (!loaded) return;
 
-  const injectInjectedScript = async () => {
-    let url;
-    try {
-      url = chrome.runtime.getURL('scripts/injected.js');
-    } catch {
-      setResourceWarning();
-      return false;
-    }
-
-    let nonce = null;
-    try {
-      nonce = await waitForNonce();
-    } catch (ex) {
-      SentryReporter.captureException(ex);
-    }
-
-    return await new Promise((resolve) => {
-      const script = document.createElement('script');
-      if (nonce) {
-        script.nonce = nonce;
-      }
-      script.src = url;
-      script.async = true;
-      script.setAttribute('data-crash-options', JSON.stringify(crashOptions));
-      script.setAttribute('data-version', version);
-      script.addEventListener(
-        'error',
-        async function injectScriptOnError(event) {
-          await captureResourceLoadingException(script.src, event);
-          resolve(false);
-        }
-      );
-      script.addEventListener(
-        'load',
-        function injectStyleOnLoad() {
-          resolve(true);
-        }
-      );
-      document.head.appendChild(script);
-    });
-  };
-
-  loaded = await injectInjectedScript();
-  if (!chrome?.runtime?.id) {
-    setResourceWarning();
-    return;
+  if (!(await waitForInjectedScript())) {
+    setWarning(
+      'The YouTube page integration did not start. Refresh this page and check Safari website access for YouTube.'
+    );
   }
-  if (!loaded) return;
 
-  
-await initContentMain();
+  await initContentMain();
 })();

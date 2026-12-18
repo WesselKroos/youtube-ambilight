@@ -56,6 +56,22 @@
     },
     {
       "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "exclude_matches": [
+        "*://*.youtube.com/live_chat*",
+        "*://youtube.com/live_chat*"
+      ],
+      "js": [
+        "scripts/injected.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "*://*.youtube.com/live_chat*",
         "*://youtube.com/live_chat*"
       ],
@@ -76,7 +92,6 @@
     {
       "resources": [
         "styles/content.css",
-        "scripts/injected.js",
         "images/noise-1.png",
         "images/noise-2.png",
         "images/noise-3.png",

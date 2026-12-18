@@ -346,3 +346,21 @@ contentScript.addMessageListener(
     }
   }.bind(this)
 );
+
+const signalInjectedScriptReady = () => {
+  const root = document.documentElement;
+  if (!root) {
+    const observer = new MutationObserver(() => {
+      if (!document.documentElement) return;
+      observer.disconnect();
+      signalInjectedScriptReady();
+    });
+    observer.observe(document, { childList: true });
+    return;
+  }
+
+  root.setAttribute('data-ytal-injected-ready', '');
+  document.dispatchEvent(new Event('ytal-injected-ready'));
+};
+
+signalInjectedScriptReady();

@@ -24,9 +24,7 @@ import {
   setStyleProperty,
   setWarning,
 } from './generic';
-import SentryReporter, {
-  parseSettingsToSentry,
-} from './errors/sentry-reporter';
+import ErrorReporter from './errors/error-reporter';
 import BarDetection from './bar-detection';
 import Settings, {
   DEBANDING_BLEND_MODE_LCD,
@@ -47,8 +45,9 @@ import Stats from './stats';
 import { getBrowser } from './utils';
 import { injectedScript } from './messaging/injected';
 import { getNodeTreeString, getPageElems } from './errors/dom';
+import extensionAPI from './extension-api';
 
-const baseUrl = chrome.runtime.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
+const baseUrl = extensionAPI?.runtime?.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
 
 export default class Ambientlight {
   innerStrength = 2;
@@ -204,11 +203,11 @@ export default class Ambientlight {
     this.videoContainerElem = videoElem.closest('.html5-video-container');
 
     this.settingsMenuBtnParent = this.videoPlayerElem.querySelector(
-      '.ytp-right-controls, .ytp-chrome-controls > *:last-child'
+      '.ytp-right-controls, .ytp-chrome-controls > *:last-child, .ytp-chrome-controls'
     );
     if (!this.settingsMenuBtnParent) {
       const error = new Error(
-        'Cannot find settingsMenuBtnParent: .ytp-right-controls, .ytp-chrome-controls > *:last-child'
+        'Cannot find settingsMenuBtnParent in the YouTube player controls'
       );
       error.details = getPageElems();
       setWarning(`Failed to load.\n${error.message}`);
@@ -398,7 +397,7 @@ export default class Ambientlight {
       console.warn(
         'applyChromiumBugVideoJitterWorkaround error. Continuing ambientlight initialization...'
       );
-      SentryReporter.captureException(ex);
+      ErrorReporter.captureException(ex);
       this.enableChromiumBugVideoJitterWorkaround = false; // Prevent retries
     }
   }
@@ -484,7 +483,7 @@ export default class Ambientlight {
         true
       );
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      ErrorReporter.captureException(ex);
     }
   }
 
@@ -519,7 +518,7 @@ export default class Ambientlight {
         !['InvalidStateError', 'SecurityError'].includes(ex?.name) &&
         !isNetworkError(ex)
       ) {
-        SentryReporter.captureException(ex);
+        ErrorReporter.captureException(ex);
       }
     }
   };
@@ -747,7 +746,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         keywords
       );
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      ErrorReporter.captureException(ex);
     }
   };
 
@@ -1312,7 +1311,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       } catch (ex) {
         this.projector = undefined;
         if (!this.settings.webGLCrashDate) {
-          SentryReporter.captureException(ex);
+          ErrorReporter.captureException(ex);
         } else {
           console.log(ex);
           if (ex?.details) console.log(ex.details);
@@ -1389,7 +1388,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       } catch (ex) {
         projectorsBufferCtx = undefined;
         if (!this.settings.webGLCrashDate) {
-          SentryReporter.captureException(ex);
+          ErrorReporter.captureException(ex);
         } else {
           console.log(ex);
           if (ex?.details) console.log(ex.details);
@@ -1436,7 +1435,6 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
       this.settingsMenuBtnParent,
       this.videoPlayerElem
     );
-    parseSettingsToSentry(this.settings);
   }
 
   initVideoOverlay() {
@@ -2092,7 +2090,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         this.videoElem.after(videoOverlay.elem);
       } else {
         if (!this.videoContainerElemMissingThrown) {
-          SentryReporter.captureException(
+          ErrorReporter.captureException(
             new Error(
               'VideoOverlayEnabled but the .html5-video-container element does not exist'
             )
@@ -3366,7 +3364,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         }
       }
     } else {
-      if (!hasNewFrame && !this.settings.frameFading && getBrowser() !== 'Safari') return;
+      if (!hasNewFrame && !this.settings.frameFading) return;
 
       if (
         this.settings.videoOverlayEnabled &&

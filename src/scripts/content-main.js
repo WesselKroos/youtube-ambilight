@@ -16,40 +16,13 @@ import {
   getSelectorTreeString,
 } from './libs/errors/dom';
 import { AmbientlightError } from './libs/errors/ambient-light-error';
-import SentryReporter, {
-  setVersion,
-  setCrashOptions,
-} from './libs/errors/sentry-reporter';
+import ErrorReporter from './libs/errors/error-reporter';
 import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
-import { contentScript } from './libs/messaging/content';
-import { getVersion } from './libs/utils';
-import { defaultCrashOptions, storage } from './libs/storage';
-
 // NOTE: This module must not auto-execute on import. `content.js` imports it
 // statically, and module evaluation happens before `content.js` has injected
 // `injected.js` into the page. All initialization happens in `initContentMain`,
 // which `content.js` calls explicitly once the injection has completed.
-const initVersionAndCrashOptions = wrapErrorHandler(
-  async function initVersionAndCrashOptions() {
-    const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
-    setVersion(version);
-    // const options = JSON.parse(document.currentScript?.getAttribute('data-crash-options'))
-    const crashOptions =
-      (await storage.get('crashOptions')) || defaultCrashOptions;
-    setCrashOptions(crashOptions);
-    contentScript.addMessageListener('crashOptions', (newCrashOptions) => {
-      setCrashOptions(newCrashOptions);
-    });
-
-    storage.addListener(function storageListener(changes) {
-      if (!changes.crashOptions?.newValue) return;
-
-      const crashOptions = changes.crashOptions.newValue;
-      setCrashOptions(crashOptions);
-    });
-  }
-);
 
 let errorEvents;
 
@@ -186,6 +159,11 @@ const detectDetachedVideo = () => {
   });
 };
 
+const getSettingsMenuBtnParent = (videoElem) =>
+  videoElem?.closest('.html5-video-player')?.querySelector(
+    '.ytp-right-controls, .ytp-chrome-controls > *:last-child, .ytp-chrome-controls'
+  );
+
 const waitForVideoInteraction = async (videoElem) => {
   if (videoElem.readyState > 2 && !videoElem.paused && !videoElem.ended) return;
 
@@ -209,20 +187,6 @@ const tryInitAmbientlight = async () => {
   if (!isWatchPageUrl()) return;
   if (!document.querySelector('video')) return;
 
-  const settingsMenuBtnParentSelector = [
-    '.html5-video-player .ytp-right-controls',
-    '.html5-video-player .ytp-chrome-controls > *:last-child',
-  ].join(', ');
-  const hasSettingsMenuBtnParent = !!document.querySelector(
-    settingsMenuBtnParentSelector
-  );
-  if (!hasSettingsMenuBtnParent) {
-    logErrorEventWithPageTrees(
-      `initialize - not found yet: ${settingsMenuBtnParentSelector}`
-    );
-    return;
-  }
-
   if (isEmbedPageUrl()) {
     const videoElem = document.querySelector(
       '#player .html5-video-player .html5-video-container video.html5-main-video'
@@ -233,6 +197,7 @@ const tryInitAmbientlight = async () => {
       );
       return;
     }
+    if (!getSettingsMenuBtnParent(videoElem)) return;
 
     await waitForVideoInteraction(videoElem);
     if (!document.body?.contains(videoElem)) return;
@@ -258,6 +223,7 @@ const tryInitAmbientlight = async () => {
     );
     return;
   }
+  if (!getSettingsMenuBtnParent(videoElem)) return;
 
   const ytdAppElem = document.querySelector('ytd-app');
   if (!ytdAppElem) {
@@ -466,10 +432,8 @@ export const initContentMain = async () => {
   initialized = true;
 
   try {
-    setErrorHandler((ex) => SentryReporter.captureException(ex));
+    setErrorHandler((ex) => ErrorReporter.captureException(ex));
     errorEvents = new ErrorEvents();
-
-    await initVersionAndCrashOptions();
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', onLoad, { once: true });
@@ -477,6 +441,6 @@ export const initContentMain = async () => {
       await onLoad();
     }
   } catch (ex) {
-    SentryReporter.captureException(ex);
+    ErrorReporter.captureException(ex);
   }
 };

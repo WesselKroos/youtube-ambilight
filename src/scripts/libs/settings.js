@@ -10,7 +10,7 @@ import {
   VIEW_FULLSCREEN,
   setDisplayErrorHandler,
 } from './generic';
-import SentryReporter from './errors/sentry-reporter';
+import ErrorReporter from './errors/error-reporter';
 import SettingsConfig, {
   prepareSettingsConfigOnce,
   WebGLOnlySettings,
@@ -18,6 +18,7 @@ import SettingsConfig, {
 import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
+import extensionAPI from './extension-api';
 
 export const FRAMESYNC_DECODEDFRAMES = 0;
 export const FRAMESYNC_DISPLAYFRAMES = 1;
@@ -28,7 +29,7 @@ export const DEBANDING_BLEND_MODE_OLED = 1;
 
 const feedbackFormLink = getFeedbackFormLink(); // document.currentScript?.getAttribute('data-feedback-form-link')
 //  || 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
-const baseUrl = chrome.runtime.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
+const baseUrl = extensionAPI?.runtime?.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
 const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
 
 const getSettingQuerySelector = (name) =>
@@ -688,14 +689,26 @@ But if this happens frequently, here are some possible causes:
     settingsMenuBtnTooltipTextWrapper.prepend(this.settingsMenuBtnTooltipText);
 
     this.menuBtn.prepend(settingsMenuBtnTooltip);
-    const ytSettingsBtn = document.querySelector(
-      'ytd-player [data-tooltip-target-id="ytp-autonav-toggle-button"]'
+    const videoPlayerElem = this.ambientlight.videoPlayerElem;
+    const ytSettingsBtn = videoPlayerElem.querySelector(
+      '.ytp-settings-button'
     );
-    if (ytSettingsBtn) {
-      ytSettingsBtn.parentNode.insertBefore(this.menuBtn, ytSettingsBtn);
-    } else {
-      this.menuBtnParent.prepend(this.menuBtn);
+    const ytAutonavBtn = videoPlayerElem.querySelector(
+      '[data-tooltip-target-id="ytp-autonav-toggle-button"]'
+    );
+    const referenceBtn = ytAutonavBtn || ytSettingsBtn;
+    const buttonParent = referenceBtn?.parentElement || this.menuBtnParent;
+
+    if (!buttonParent?.isConnected) {
+      throw new AmbientlightError(
+        'Cannot add the ambient light settings button to the YouTube player controls.'
+      );
     }
+
+    buttonParent.insertBefore(
+      this.menuBtn,
+      referenceBtn?.parentElement === buttonParent ? referenceBtn : null
+    );
     setDisplayErrorHandler(this.onError);
 
     this.menuElem = this.createMenuElement();
@@ -1371,7 +1384,10 @@ But if this happens frequently, here are some possible causes:
 
   createMenuButton() {
     const elem = document.createElement('button');
+    elem.type = 'button';
     elem.className = 'ytp-button ytp-ambientlight-settings-button is-loading';
+    elem.setAttribute('aria-label', 'Ambient light settings');
+    elem.setAttribute('title', 'Ambient light settings');
     elem.setAttribute('aria-owns', 'ytp-id-190');
 
     const xmlns = 'http://www.w3.org/2000/svg';
@@ -1391,7 +1407,7 @@ But if this happens frequently, here are some possible causes:
         controlsHTML: document.querySelector(settingsMenuBtnParentSelector)
           ?.outerHTML,
       };
-      SentryReporter.captureException(error);
+      ErrorReporter.captureException(error);
     }
 
     const svgElem = document.createElementNS(xmlns, 'svg');
@@ -2011,7 +2027,7 @@ But if this happens frequently, here are some possible causes:
       }
 
       if (ex.message !== 'An unexpected error occurred')
-        SentryReporter.captureException(ex);
+        ErrorReporter.captureException(ex);
 
       this.logStorageWarningOnce(
         `Failed to save settings ${JSON.stringify(
@@ -2116,7 +2132,7 @@ But if this happens frequently, here are some possible causes:
         "Ambient light has been updated with new settings\nClick to see what's new";
       this.showingUpdatesMessage = true;
     } catch (ex) {
-      SentryReporter.captureException(ex);
+      ErrorReporter.captureException(ex);
     }
   };
 
