@@ -1810,7 +1810,7 @@ html[data-ambientlight-enabled] {
   bottom: 61px ;
   z-index: 1001 !important; // above ad
   opacity: 0;
-  background-color: rgba(0, 0, 0, .8) !important;
+  background-color: rgba(10, 10, 10, .95) !important;
   cursor: default;
   transition: none;
   &:hover {

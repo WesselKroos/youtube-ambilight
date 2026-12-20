@@ -423,11 +423,13 @@ export default class Ambientlight {
           return;
         }
 
-        const handleCanPlay = () => {
-          off(this.videoElem, 'canplay', handleCanPlay);
+        const handleCanPlayOrTimeout = () => {
+          clearTimeout(timeout);
+          off(this.videoElem, 'canplay', handleCanPlayOrTimeout);
           resolve();
         };
-        on(this.videoElem, 'canplay', handleCanPlay);
+        const timeout = setTimeout(handleCanPlayOrTimeout, 5000);
+        on(this.videoElem, 'canplay', handleCanPlayOrTimeout);
       });
 
       await new Promise((resolve) =>
