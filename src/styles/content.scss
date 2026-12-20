@@ -2232,7 +2232,7 @@ html[data-ambientlight-enabled] {
       height: 0;
       margin-top: 8px;
       border-left: 5px solid #0000;
-      border-bottom: 5px solid #5e5e5e;
+      border-bottom: 5px solid #aaa;
       border-right: 5px solid #0000;
       content: '';
 
@@ -2258,7 +2258,7 @@ html[data-ambientlight-enabled] {
         position: absolute;
         right: 12px;
         margin-top: 9px;
-        border-top: 5px solid #5e5e5e;
+        border-top: 5px solid #aaa;
         border-bottom: none;
         content: '';
         .ytp-big-mode & {
@@ -2305,10 +2305,10 @@ html[data-ambientlight-enabled] {
     &:hover,
     &:focus-visible {
       .ytpa-section {
-        filter: drop-shadow(rgb(0, 0, 0, .75) 0px 1px 0px) drop-shadow(rgb(0, 0, 0, .5) 0px -1px 0px);
+        filter: drop-shadow(rgb(0, 0, 0, .9) 0px 1px 0px) drop-shadow(rgb(0, 0, 0, .75) 0px -1px 0px);
         &__label,
         &__fill {
-          background: #666d !important;
+          background: #555d !important;
         }
       } 
     }
