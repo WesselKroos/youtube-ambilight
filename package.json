@@ -1,6 +1,6 @@
 {
   "name": "youtube-ambientlight",
-  "version": "2.38.18",
+  "version": "2.39.0",
   "description": "This browser extension adds ambient light to the videos you view on YouTube",
   "repository": {
     "type": "git",
