@@ -1802,7 +1802,7 @@ html[data-ambientlight-enabled] {
 .ytpa-ambientlight-settings-menu {
   @include scrollbar-dark-thin();
   contain: content;
-  width: 350px;
+  width: 350px; /* Note: Increase input-range-thumb shadow scss loop when increasing this width */
   max-width: calc(100vw - 30px);
   max-height: calc(100% - 70px);
   overflow-y: auto !important;
@@ -2900,7 +2900,7 @@ html[data-ambientlight-enabled] {
         background: #bdbdbd;
 
         $shadow: 0 1px 5px 0 rgba(0,0,0,0.6);
-        @for $i from 1 through 150 {
+        @for $i from 1 through 160 {
           $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -5px #bbb;
         }
         box-shadow: $shadow;
@@ -2945,7 +2945,7 @@ html[data-ambientlight-enabled] {
           background: #fff;
 
           $shadow: 0 1px 5px 0 rgba(0,0,0,0.6);
-          @for $i from 1 through 150 {
+          @for $i from 1 through 160 {
             $shadow: #{$shadow}, #{(-2 * $i)}px 0 0px -5px #007cc3;
           }
           box-shadow: $shadow;
