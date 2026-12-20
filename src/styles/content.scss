@@ -2242,8 +2242,7 @@ html[data-ambientlight-enabled] {
         border-right-width: 8px;
       }
     }
-    &:not(:hover),
-    &:not(:focus-visible) {
+    &:not(:hover):not(:focus-visible) {
       &::after {
         border-bottom-color: #0000;
       }
@@ -2265,8 +2264,7 @@ html[data-ambientlight-enabled] {
           border-top-width: 8px;
         }
       }
-      &:not(:hover),
-      &:not(:focus-visible) {
+      &:not(:hover):not(:focus-visible) {
         color: #8888;
         &::after {
           border-top-color: #0000;
