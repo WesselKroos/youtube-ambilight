@@ -352,10 +352,12 @@ But if this happens frequently, here are some possible causes:
     };
 
     addUpdatesListItem([
-      `YouTube's search results are clickable again with ambient light enabled`,
+      `Search results are clickable again`,
       `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
-      `Styled YouTube's 2026 design elements`,
-      `And many more fixes. (See the issue tracker)`,
+      `Colored YouTube's new 2026 design`,
+      `Restored VR/360-videos support`,
+      `Performance improvements`,
+      `See the changelog for more fixes.`,
     ]);
 
     const warning = document.createElement('div');
