@@ -1802,13 +1802,15 @@ html[data-ambientlight-enabled] {
 .ytpa-ambientlight-settings-menu {
   @include scrollbar-dark-thin();
   contain: content;
-  width: 320px;
+  width: 350px;
+  max-width: calc(100vw - 30px);
   max-height: calc(100% - 70px);
   overflow-y: auto !important;
   right: 12px;
   bottom: 61px ;
   z-index: 1001 !important; // above ad
   opacity: 0;
+  background-color: rgba(0, 0, 0, .8) !important;
   cursor: default;
   transition: none;
   &:hover {
@@ -2303,9 +2305,10 @@ html[data-ambientlight-enabled] {
     &:hover,
     &:focus-visible {
       .ytpa-section {
+        filter: drop-shadow(rgb(0, 0, 0, .75) 0px 1px 0px) drop-shadow(rgb(0, 0, 0, .5) 0px -1px 0px);
         &__label,
         &__fill {
-          background: #6667 !important;
+          background: #666d !important;
         }
       } 
     }
@@ -2733,6 +2736,7 @@ html[data-ambientlight-enabled] {
   }
 
   &.ytp-settings-menu .ytp-menuitem-value {
+    min-width: 45px; /* Prevents labels from going to a seconds line after each slider change when changing from values 10 to 10.5 */
     white-space: pre;
   }
 
