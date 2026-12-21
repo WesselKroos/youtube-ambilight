@@ -1,5 +1,6 @@
 import { setErrorHandler } from './libs/errors/generic';
 import { setResourceWarning, setStyleProperty } from './libs/generic';
+import { getBrowser } from './libs/utils';
 import { isolatedScript } from './libs/messaging/content-isolated';
 
 let reporting = false; // Prevent infinite loops
@@ -294,6 +295,8 @@ isolatedScript.addMessageListener(
     // // eslint-disable-next-line no-unused-vars
     // const _1 = videoElem.clientWidth;
     html.toggleAttribute('data-ambientlight-enabled', true);
+    if (getBrowser() === 'Safari')
+      html.toggleAttribute('data-ambientlight-safari', true);
 
     videoPlayerSetSize();
 
@@ -313,6 +316,7 @@ isolatedScript.addMessageListener('hide', function hide({ toDark }) {
 
   const html = document.documentElement;
   html.toggleAttribute('data-ambientlight-enabled', false);
+  html.toggleAttribute('data-ambientlight-safari', false);
 
   html.toggleAttribute('data-ambientlight-hide-scrollbar', false);
   html.toggleAttribute('data-ambientlight-related-scrollbar', false);

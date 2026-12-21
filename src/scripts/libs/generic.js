@@ -3,6 +3,7 @@ import {
   catchError,
   wrapErrorHandler,
 } from './errors/generic';
+import { getBrowser } from './utils';
 
 export const waitForDomElement = (check, container, timeout) =>
   new Promise((resolve, reject) => {
@@ -263,7 +264,7 @@ export class Canvas {
 
 export class SafeOffscreenCanvas {
   constructor(width, height, pixelated) {
-    if (typeof OffscreenCanvas !== 'undefined') {
+    if (typeof OffscreenCanvas !== 'undefined' && getBrowser() !== 'Safari') {
       return new OffscreenCanvas(width, height);
     } else {
       const canvas = document.createElement('canvas');
@@ -485,7 +486,8 @@ Reload the webpage to reload the extension.`,
 
 export const isNetworkError = (ex) =>
   ex?.message === 'Failed to fetch' || // Chromium
-  ex?.message === 'NetworkError when attempting to fetch resource.'; // Firefox
+  ex?.message === 'NetworkError when attempting to fetch resource.' || // Firefox
+  ex?.message === 'Load failed'; // Safari WebKit
 
 export const setStyleProperty = (elem, name, value, priority = '') => {
   if (!elem) return;

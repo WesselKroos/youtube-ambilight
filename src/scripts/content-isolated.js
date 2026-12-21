@@ -21,12 +21,13 @@ import {
   getSelectorTreeString,
 } from './libs/errors/dom';
 import { AmbientlightError } from './libs/errors/ambient-light-error';
-import BrowserTabErrorHandler from './libs/errors/browser-tab';
+import ErrorReporter from './libs/errors/error-reporter';
+import extensionAPI from './libs/extension-api';
 import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
 import { mainScript } from './libs/messaging/content-main';
 
-setErrorHandler((ex) => BrowserTabErrorHandler.catchError(ex));
+setErrorHandler((ex) => ErrorReporter.captureException(ex));
 
 mainScript.addMessageListener('error', catchError);
 
@@ -106,7 +107,7 @@ const checkResourcesLoaded = async () => {
 wrapErrorHandler(async function loadIsolatedScript() {
   await waitForHtmlElement();
 
-  if (!chrome?.runtime?.id) {
+  if (!extensionAPI?.runtime?.id) {
     setResourceWarning();
     return;
   }
@@ -285,6 +286,7 @@ const tryInitAmbientlight = async () => {
   const settingsMenuBtnParentSelector = [
     '.html5-video-player .ytp-right-controls',
     '.html5-video-player .ytp-chrome-controls > *:last-child',
+    '.html5-video-player .ytp-chrome-controls',
   ].join(', ');
   const hasSettingsMenuBtnParent = !!document.querySelector(
     settingsMenuBtnParentSelector,

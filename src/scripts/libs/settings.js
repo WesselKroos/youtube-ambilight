@@ -753,14 +753,24 @@ But if this happens frequently, here are some possible causes:
     settingsMenuBtnTooltipTextWrapper.prepend(this.settingsMenuBtnTooltipText);
 
     this.menuBtn.prepend(settingsMenuBtnTooltip);
-    const ytSettingsBtn = document.querySelector(
-      'ytd-player [data-tooltip-target-id="ytp-autonav-toggle-button"]',
+    const videoPlayerElem = this.ambientlight.videoPlayerElem;
+    const ytSettingsBtn = videoPlayerElem.querySelector('.ytp-settings-button');
+    const ytAutonavBtn = videoPlayerElem.querySelector(
+      '[data-tooltip-target-id="ytp-autonav-toggle-button"]',
     );
-    if (ytSettingsBtn) {
-      ytSettingsBtn.parentNode.insertBefore(this.menuBtn, ytSettingsBtn);
-    } else {
-      this.menuBtnParent.prepend(this.menuBtn);
+    const referenceBtn = ytAutonavBtn || ytSettingsBtn;
+    const buttonParent = referenceBtn?.parentElement || this.menuBtnParent;
+
+    if (!buttonParent?.isConnected) {
+      throw new AmbientlightError(
+        'Cannot add the ambient light settings button to the YouTube player controls.',
+      );
     }
+
+    buttonParent.insertBefore(
+      this.menuBtn,
+      referenceBtn?.parentElement === buttonParent ? referenceBtn : null,
+    );
     setDisplayErrorHandler(this.onError);
 
     this.menuElem = this.createMenuElement();
@@ -1493,7 +1503,10 @@ But if this happens frequently, here are some possible causes:
 
   createMenuButton() {
     const elem = document.createElement('button');
+    elem.type = 'button';
     elem.className = 'ytp-button ytp-ambientlight-settings-button is-loading';
+    elem.setAttribute('aria-label', 'Ambient light settings');
+    elem.setAttribute('title', 'Ambient light settings');
     elem.setAttribute('aria-owns', 'ytp-id-190');
 
     const xmlns = 'http://www.w3.org/2000/svg';
@@ -1508,6 +1521,7 @@ But if this happens frequently, here are some possible causes:
       const settingsMenuBtnParentSelector = [
         '.html5-video-player .ytp-right-controls',
         '.html5-video-player .ytp-chrome-controls > *:last-child',
+        '.html5-video-player .ytp-chrome-controls',
       ].join(', ');
       error.details = {
         controlsHTML: document.querySelector(settingsMenuBtnParentSelector)

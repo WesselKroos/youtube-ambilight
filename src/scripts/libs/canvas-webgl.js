@@ -1,5 +1,6 @@
 import { AmbientlightError } from './errors/ambient-light-error';
 import { wrapErrorHandler } from './errors/generic';
+import { getBrowser } from './utils';
 import {
   canvasWebGLCrashTips,
   ctxOptions,
@@ -29,7 +30,7 @@ import {
 
 export class WebGLOffscreenCanvas {
   constructor(width, height, ambientlight, settings) {
-    if (typeof OffscreenCanvas !== 'undefined') {
+    if (typeof OffscreenCanvas !== 'undefined' && getBrowser() !== 'Safari') {
       this.canvas = new OffscreenCanvas(width, height);
     } else {
       this.canvas = document.createElement('canvas');
@@ -162,8 +163,11 @@ export class WebGLContext {
     if (!this.ctx) {
       this.ctxOptions = {
         failIfMajorPerformanceCaveat: false,
+        preserveDrawingBuffer: getBrowser() === 'Safari' ? true : false,
+        // alpha: false, // Decreases performance on some platforms
         depth: false,
         antialias: false,
+        desynchronized: getBrowser() === 'Safari' ? false : true,
         ...this.options,
       };
       this.webGLVersion = 2;
@@ -766,6 +770,9 @@ export class WebGLContext {
 
     if (this.settings.showResolutions) start = performance.now();
     this.ctx.drawArrays(this.ctx.TRIANGLE_FAN, 0, 4);
+    if (getBrowser() === 'Safari') {
+      this.ctx.flush();
+    }
 
     if (
       this.settings.flickerReduction &&

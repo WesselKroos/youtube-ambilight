@@ -11,6 +11,7 @@ import {
 } from './generic';
 import ProjectorShadow from './projector-shadow';
 import { storage } from './storage';
+import { getBrowser } from './utils';
 
 export default class ProjectorWebGL {
   type = 'ProjectorWebGL';
@@ -285,6 +286,9 @@ export default class ProjectorWebGL {
 
     if (this.settings.showResolutions) start = performance.now();
     this.ctx.drawArrays(this.ctx.TRIANGLES, 0, this.vPosition.length / 2);
+    if (getBrowser() === 'Safari') {
+      this.ctx.flush();
+    }
 
     const isNewTextureUpload =
       this.drawTextureSize.width === 0 && this.drawTextureSize.height === 0;
@@ -470,6 +474,14 @@ export default class ProjectorWebGL {
     if (!this.blurCtx) {
       throw new Error('ProjectorWebGL blur context creation failed');
     }
+    // WebKit (Safari) does not implement CanvasRenderingContext2D.filter:
+    // assigning to it silently does nothing. In that case the blur has to be
+    // applied with a CSS filter on the visible canvas instead.
+    this.supportsCanvasFilter = 'filter' in this.blurCtx;
+    if (getBrowser() === 'Safari') {
+      this.blurCtx.imageSmoothingEnabled = true;
+      this.blurCtx.imageSmoothingQuality = 'high';
+    }
     this.projectors[0] = {
       elem: this.blurCanvas,
       ctx: this.blurCtx,
@@ -616,6 +628,7 @@ export default class ProjectorWebGL {
     if (!this.ctx) {
       this.ctxOptions = {
         failIfMajorPerformanceCaveat: true,
+        preserveDrawingBuffer: getBrowser() === 'Safari' ? true : false,
         depth: false,
         antialias: false,
       };
@@ -829,6 +842,64 @@ export default class ProjectorWebGL {
     this.ctx.compileShader(vertexShader);
     this.ctx.attachShader(program, vertexShader);
 
+    const smoothProjectorRings = getBrowser() === 'Safari';
+    const subProjectorsDimensionMultiplier = Math.sqrt(this.subProjectorsCount);
+    const croppedUvScale = (1 / subProjectorsDimensionMultiplier)
+      .toString()
+      .padEnd(2, '.');
+    const getUvDeclarations = () =>
+      new Array(this.subProjectorsCount)
+        .fill(undefined)
+        .map((_, i) => {
+          const xIndex = i % subProjectorsDimensionMultiplier;
+          const yIndex =
+            Math.floor(i / subProjectorsDimensionMultiplier) %
+            subProjectorsDimensionMultiplier;
+          const offsetUVx = ((1 / subProjectorsDimensionMultiplier) * xIndex)
+            .toString()
+            .padEnd(2, '.');
+          const offsetUVy = ((1 / subProjectorsDimensionMultiplier) * yIndex)
+            .toString()
+            .padEnd(2, '.');
+          const offset =
+            offsetUVx !== '0.' || offsetUVy !== '0.'
+              ? ` + vec2(${offsetUVx},${offsetUVy})`
+              : '';
+          const baseUV =
+            croppedUvScale !== '1.'
+              ? `(croppedUV * ${croppedUvScale})`
+              : 'croppedUV';
+
+          return `vec2 uv${i} = ${baseUV}${offset};`;
+        })
+        .join('\n');
+    const getTextureSampleExpression = (uvPrefix) => {
+      if (this.projectorsCount <= 1) {
+        return `texture2D(textureSampler[0], uv${uvPrefix}0, fTextureMipmapLevel)`;
+      }
+
+      return new Array(this.projectorsCount)
+        .fill(undefined)
+        .map((_, i) => {
+          const projectorIndex = Math.floor(i / this.subProjectorsCount);
+          const subIndex = i % this.subProjectorsCount;
+          return `(fTextureOpacity[${i}] * texture2D(textureSampler[${projectorIndex}], uv${uvPrefix}${subIndex}, fTextureMipmapLevel))`;
+        })
+        .join('\n+ ');
+    };
+    // WebKit samples at the fractional ring scale directly. Blending discrete
+    // ring samples repeats source-edge colors and creates visible stripes when
+    // blur is low or disabled.
+    const ringIndexCode = smoothProjectorRings
+      ? `float ringPosition = max(0., min(iUV.x, iUV.y));
+vec2 smoothScale = max(fScale - fScaleStep * vec2(ringPosition), vec2(0.0001));
+int impreciseI = 0;`
+      : 'int impreciseI = int(min(iUV[0], iUV[1]));';
+    const scaleForSample = smoothProjectorRings
+      ? 'smoothScale'
+      : '(fScale - fScaleStep * vec2(i))';
+    const sampleReturnCode = `return ${getTextureSampleExpression('')};`;
+
     const fragmentShaderSrc = `
       #ifdef GL_FRAGMENT_PRECISION_HIGH
       precision highp float;
@@ -855,79 +926,16 @@ export default class ProjectorWebGL {
       vec4 multiTexture() {
         vec2 direction = ceil(fUV * 2.) - 1.;
         vec2 iUV = ((direction - fUV) * fScale) / ((direction - .5) * fScaleStep);
-        int impreciseI = int(min(iUV[0], iUV[1]));
+        ${ringIndexCode}
         for (int preciseI = 0; preciseI < ${this.scalesLength > 150 ? Math.min(2000 /* spread 400% / edge 0.3 = 1333 * 1.4 for inner projectors */, Math.ceil(this.scalesLength * 1.4)) : 200}; preciseI++) { ${'' /* The loop is limited to 200 for maximum compatibility with WebGL 1 loop unrolling on lower end hardware */}
           if (preciseI < impreciseI) continue;
           int i = ${this.webGLVersion === 1 ? 'impreciseI' : 'preciseI'};
-          vec2 scaledUV = (fUV - .5) * (fScale / (fScale - fScaleStep * vec2(i)));
+          vec2 scaledUV = (fUV - .5) * (fScale / ${scaleForSample});
           vec2 croppedUV = fCropOffsetUV + (scaledUV / fCropScaleUV);
           ${this.projectorsCount > 1 ? 'croppedUV = clamp(croppedUV, fSubMargin, 1. - fSubMargin);' : ''}
-          
-          ${(() => {
-            if (this.projectorsCount > 1) {
-              const subProjectorsDimensionMultiplier = Math.sqrt(
-                this.subProjectorsCount,
-              );
-              const croppedUvScale = (1 / subProjectorsDimensionMultiplier)
-                .toString()
-                .padEnd(2, '.');
+          ${getUvDeclarations()}
 
-              return `${new Array(this.subProjectorsCount)
-                .fill(undefined)
-                .map((_, i) => {
-                  if (i === 0)
-                    return `vec2 uv0 = ${
-                      croppedUvScale !== '1.'
-                        ? `(croppedUV * ${croppedUvScale})`
-                        : 'croppedUV'
-                    };`;
-
-                  const xIndex = i % subProjectorsDimensionMultiplier;
-                  const yIndex =
-                    Math.floor(i / subProjectorsDimensionMultiplier) %
-                    subProjectorsDimensionMultiplier;
-                  const offsetUVx = (
-                    (1 / subProjectorsDimensionMultiplier) *
-                    xIndex
-                  )
-                    .toString()
-                    .padEnd(2, '.');
-                  const offsetUVy = (
-                    (1 / subProjectorsDimensionMultiplier) *
-                    yIndex
-                  )
-                    .toString()
-                    .padEnd(2, '.');
-
-                  // Todo: Ommit the drawBorder by calculating the rescale caused by: .5 - drawBorder
-                  return `vec2 uv${i} = uv0${
-                    offsetUVx !== '0.' || offsetUVy !== '0.'
-                      ? ` + vec2(${offsetUVx},${offsetUVy})`
-                      : ''
-                  };`;
-                })
-                .join('\n')}`;
-            } else {
-              return ``;
-            }
-          })()}
-
-          return ${(() => {
-            if (this.projectorsCount > 1) {
-              return `${new Array(this.projectorsCount)
-                .fill(undefined)
-                .map((_, i) => {
-                  const projectorIndex = Math.floor(
-                    i / this.subProjectorsCount,
-                  );
-                  const subIndex = i % this.subProjectorsCount;
-                  return `(fTextureOpacity[${i}] * texture2D(textureSampler[${projectorIndex}], uv${subIndex}, fTextureMipmapLevel))`;
-                })
-                .join('\n+ ')};`;
-            } else {
-              return `texture2D(textureSampler[0], croppedUV, fTextureMipmapLevel);`;
-            }
-          })()}
+          ${sampleReturnCode}
         }
         return vec4(0.0, 0.0, 0.0, 1.0);
       }
@@ -1360,7 +1368,8 @@ export default class ProjectorWebGL {
       this.elem.height = height;
     }
 
-    this.blurCanvasScale = settings.blur2 > 1 ? 2 : 1;
+    const isSafari = getBrowser() === 'Safari';
+    this.blurCanvasScale = isSafari ? 1 : settings.blur2 > 1 ? 2 : 1;
     const blurPx = settings.blur2 * (this.height / 512) * 1.275;
     const blurRadius = 2.64;
     this.blurBound = Math.max(1, Math.ceil(blurPx * blurRadius));
@@ -1379,7 +1388,30 @@ export default class ProjectorWebGL {
       }, ${this.scale.y + (this.blurBound * 2) / projectorSize.h})`;
     }
     if (this.blurCtx) {
-      this.blurCtx.filter = `blur(${blurPx / this.blurCanvasScale}px)`;
+      if (this.supportsCanvasFilter) {
+        this.blurCanvas.style.filter = '';
+        this.blurCanvas.style.webkitFilter = '';
+        this.blurCtx.filter = `blur(${blurPx / this.blurCanvasScale}px)`;
+      } else {
+        // CanvasRenderingContext2D.filter is not supported by WebKit.
+        // blurPx is expressed in canvas pixels, while a CSS filter works in
+        // the element's CSS pixel coordinate space. Convert using the actual
+        // rendered height of the canvas (fall back to the explicit CSS size
+        // when the element is not laid out yet, e.g. while hidden).
+        const cssHeight =
+          this.blurCanvas.offsetHeight ||
+          parseFloat(this.ambientlight?.projectorsElem?.style?.height) ||
+          this.blurCanvas.height;
+        const cssBlurPx =
+          (blurPx * cssHeight) / Math.max(1, this.blurCanvas.height);
+        // Very small radii provide almost no visible smoothing after the
+        // canvas is scaled to CSS pixels; keep a subtle floor for nonzero blur.
+        const effectiveCssBlurPx = cssBlurPx > 0 ? Math.max(0.5, cssBlurPx) : 0;
+        const blurFilter =
+          effectiveCssBlurPx > 0 ? `blur(${effectiveCssBlurPx}px)` : '';
+        this.blurCanvas.style.filter = blurFilter;
+        this.blurCanvas.style.webkitFilter = blurFilter;
+      }
       this.blurCtx.globalCompositeOperation = 'copy';
     }
 
@@ -1599,6 +1631,26 @@ export default class ProjectorWebGL {
       b: -Math.min(Math.max(0, cutPerc.bottom.toFixed(4)), -crop.b),
       l: -Math.min(Math.max(0, cutPerc.left.toFixed(4)), -crop.l),
     };
+
+    if (getBrowser() === 'Safari') {
+      // WebKit can miscompute the cropped UV quad when the viewport and canvas
+      // have different aspect ratios. Keep the full canvas quad and clip only
+      // to the video boundary; CSS/viewport clipping handles the outer edges.
+      const clampCut = (value) =>
+        Math.min(Math.max(0, Number(value.toFixed(4))), 1);
+      const safariCut = {
+        t: clampCut(cutPerc.top),
+        r: clampCut(cutPerc.right),
+        b: -clampCut(cutPerc.bottom),
+        l: -clampCut(cutPerc.left),
+      };
+      this.updatePositionAndUvCoordinates(
+        { t: 1, r: 1, b: -1, l: -1 },
+        safariCut,
+      );
+      this.cropped = true;
+      return;
+    }
 
     this.updatePositionAndUvCoordinates(crop, cut);
     this.cropped = true;

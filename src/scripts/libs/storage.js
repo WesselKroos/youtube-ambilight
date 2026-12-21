@@ -1,51 +1,45 @@
 import { appendErrorStack, wrapErrorHandler } from './errors/generic';
+import extensionAPI, { callExtensionApi } from './extension-api';
 
 class Storage {
   async set(
     nameOrNamesAndValues,
     value = undefined,
-    throwOnUninstalled = false,
+    throwOnUninstalled = false
   ) {
     try {
       const multiple = typeof nameOrNamesAndValues !== 'string';
       const namesAndValues = multiple
         ? nameOrNamesAndValues
         : { [nameOrNamesAndValues]: value };
+      const stack = new Error().stack;
 
-      const stackHolder = new Error();
-      return await new Promise(function storageSet(resolve, reject) {
-        try {
-          if (!chrome?.runtime?.id) throw new Error('uninstalled');
+      try {
+        if (!extensionAPI?.runtime?.id) throw new Error('uninstalled');
 
-          const setCallback = () => {
-            try {
-              if (chrome.runtime.lastError) throw chrome.runtime.lastError;
-              resolve();
-            } catch (ex) {
-              if (!chrome?.runtime?.id) return reject(new Error('uninstalled'));
-              appendErrorStack(stackHolder.stack, ex);
-              reject(ex);
-            }
-          };
-          if (!multiple && value === undefined) {
-            chrome.storage.local.remove([nameOrNamesAndValues], setCallback);
-          } else {
-            chrome.storage.local.set(namesAndValues, setCallback);
-          }
-        } catch (ex) {
-          if (!chrome?.runtime?.id) return reject(new Error('uninstalled'));
-          appendErrorStack(stackHolder.stack, ex);
-          reject(ex);
+        if (!multiple && value === undefined) {
+          await callExtensionApi(
+            extensionAPI.storage.local,
+            extensionAPI.storage.local.remove,
+            [nameOrNamesAndValues]
+          );
+        } else {
+          await callExtensionApi(
+            extensionAPI.storage.local,
+            extensionAPI.storage.local.set,
+            namesAndValues
+          );
         }
-      });
+      } catch (ex) {
+        if (!extensionAPI?.runtime?.id) throw new Error('uninstalled');
+        appendErrorStack(stack, ex);
+        throw ex;
+      }
     } catch (ex) {
       if (
         ex &&
         (throwOnUninstalled ||
-          !(
-            ex.message === 'uninstalled' ||
-            ex.message?.includes('QuotaExceededError')
-          ))
+          !(ex.message === 'uninstalled' || ex.message?.includes('QuotaExceededError')))
       )
         throw ex;
     }
@@ -55,41 +49,31 @@ class Storage {
     try {
       const multiple = typeof nameOrNames !== 'string';
       const names = multiple ? nameOrNames : [nameOrNames];
-      const stackHolder = new Error();
-      return await new Promise(function storageGet(resolve, reject) {
-        try {
-          if (!chrome?.runtime?.id) throw new Error('uninstalled');
+      const stack = new Error().stack;
 
-          chrome.storage.local.get(names, function getCallback(result) {
-            try {
-              if (chrome.runtime.lastError) throw chrome.runtime.lastError;
-              resolve(
-                multiple
-                  ? result
-                  : result[nameOrNames] === undefined
-                    ? null
-                    : result[nameOrNames],
-              );
-            } catch (ex) {
-              if (!chrome?.runtime?.id) return reject(new Error('uninstalled'));
-              appendErrorStack(stackHolder.stack, ex);
-              reject(ex);
-            }
-          });
-        } catch (ex) {
-          if (!chrome?.runtime?.id) return reject(new Error('uninstalled'));
-          appendErrorStack(stackHolder.stack, ex);
-          reject(ex);
-        }
-      });
+      try {
+        if (!extensionAPI?.runtime?.id) throw new Error('uninstalled');
+
+        const result = await callExtensionApi(
+          extensionAPI.storage.local,
+          extensionAPI.storage.local.get,
+          names
+        );
+        return multiple
+          ? result
+          : result[nameOrNames] === undefined
+          ? null
+          : result[nameOrNames];
+      } catch (ex) {
+        if (!extensionAPI?.runtime?.id) throw new Error('uninstalled');
+        appendErrorStack(stack, ex);
+        throw ex;
+      }
     } catch (ex) {
       if (
         ex &&
         (throwOnUninstalled ||
-          !(
-            ex.message === 'uninstalled' ||
-            ex.message?.includes('QuotaExceededError')
-          ))
+          !(ex.message === 'uninstalled' || ex.message?.includes('QuotaExceededError')))
       )
         throw ex;
     }
@@ -100,11 +84,11 @@ class Storage {
   addListener(handler) {
     try {
       const wrappedHandler = wrapErrorHandler(handler, true);
-      chrome.storage.local.onChanged.addListener(wrappedHandler);
+      extensionAPI.storage.local.onChanged.addListener(wrappedHandler);
       this.onChangedListeners.push({ handler, wrappedHandler });
     } catch (ex) {
       console.warn(
-        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them.",
+        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them."
       );
       console.debug(ex);
     }
@@ -113,28 +97,21 @@ class Storage {
   removeListener(handler) {
     try {
       const entry = this.onChangedListeners.find(
-        (entry) => entry.handler === handler,
+        (entry) => entry.handler === handler
       );
       if (!entry)
         throw new Error(
-          'Cannot remove a storage.local.onChange listener that has never been added',
+          'Cannot remove a storage.local.onChange listener that has never been added'
         );
 
-      chrome.storage.local.onChanged.removeListener(entry.wrappedHandler);
-
+      extensionAPI.storage.local.onChanged.removeListener(entry.wrappedHandler);
       this.onChangedListeners.splice(this.onChangedListeners.indexOf(entry), 1);
     } catch {
       console.warn(
-        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them.",
+        "Failed to listen to storage changes. If any setting changes you'll have to manually refresh the page to update them."
       );
     }
   }
 }
 
 export const storage = new Storage();
-
-export const defaultCrashOptions = {
-  video: false,
-  technical: true,
-  crash: true,
-};

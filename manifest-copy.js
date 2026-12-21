@@ -5,6 +5,7 @@ const hasFlag = (name) =>
   process.argv.includes(`--${name}`) || process.env[`npm_config_${name}`] === 'true';
 const isFirefox = hasFlag('firefox');
 const isChromium = hasFlag('chromium');
+const isSafari = hasFlag('safari');
 
 const fail = (message) => {
   console.error(`\x1b[31manifest-copy: ${message}\x1b[0m`);
@@ -45,6 +46,12 @@ const transformManifest = (manifest) => {
     return manifest;
   }
 
+  if (isSafari) {
+    delete manifest.background?.scripts;
+    if (manifest.options_ui) delete manifest.options_ui.open_in_tab;
+    return manifest;
+  }
+
   if (isChromium) {
     delete manifest.browser_specific_settings;
     delete manifest.background?.scripts;
@@ -52,8 +59,10 @@ const transformManifest = (manifest) => {
   return manifest;
 };
 
-if (!isFirefox && !isChromium) fail('specify either --firefox or --chromium.');
-if (isFirefox && isChromium) fail('use either --firefox or --chromium, not both.');
+if (!isFirefox && !isChromium && !isSafari)
+  fail('specify one of --firefox, --chromium or --safari.');
+if ([isFirefox, isChromium, isSafari].filter(Boolean).length > 1)
+  fail('use only one of --firefox, --chromium or --safari.');
 
 const manifest = JSON.parse(readFileSync('src/manifest.json', 'utf8'));
 validate(manifest);

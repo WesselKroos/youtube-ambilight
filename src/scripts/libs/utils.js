@@ -31,6 +31,7 @@ const browsersUAList = [
   { ua: 'OPR', name: 'Opera' },
   { ua: 'Edg', name: 'Edge' },
   { ua: 'Chrome', name: 'Chrome' },
+  { ua: 'Safari', name: 'Safari' },
 ];
 
 let browser;
@@ -41,7 +42,18 @@ export const getBrowser = () => {
       const _browser = browsersUAList.find(
         (browser) => ua.indexOf(browser.ua) >= 0,
       );
-      browser = _browser ? _browser.name : '';
+      if (_browser) {
+        browser = _browser.name;
+      } else if (
+        ua.indexOf('AppleWebKit/') >= 0 &&
+        globalThis.navigator.vendor === 'Apple Computer, Inc.'
+      ) {
+        // Safari Web Apps and WKWebView may omit the Safari UA token while
+        // still using WebKit. Keep WebKit-specific workarounds enabled there.
+        browser = 'Safari';
+      } else {
+        browser = '';
+      }
     } catch {
       browser = null;
     }
@@ -54,12 +66,17 @@ const getBrowserVersion = () => {
   if (browserVersion === undefined) {
     try {
       const browserName = getBrowser();
-      const browserUA = browsersUAList.find(
-        (browser) => browserName === browser.name,
-      ).ua;
       const ua = globalThis.navigator.userAgent;
-      const matches = ua.match(`${browserUA}/([0-9.]+)`);
-      browserVersion = matches.length === 2 ? matches[1] : ua;
+      let matches;
+      if (browserName === 'Safari') {
+        matches = ua.match(/Version\/([0-9.]+)/);
+      } else {
+        const browserUA = browsersUAList.find(
+          (browser) => browserName === browser.name,
+        ).ua;
+        matches = ua.match(`${browserUA}/([0-9.]+)`);
+      }
+      browserVersion = matches?.length === 2 ? matches[1] : ua;
     } catch {
       browserVersion = null;
     }
@@ -69,7 +86,8 @@ const getBrowserVersion = () => {
 
 export const getVersion = () => {
   try {
-    return (chrome.runtime.getManifest() || {}).version;
+    const api = globalThis.browser || globalThis.chrome;
+    return (api?.runtime?.getManifest() || {}).version;
   } catch {
     return null;
   }
