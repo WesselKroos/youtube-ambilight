@@ -1721,12 +1721,13 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     const wasControlledByAnotherExtension = this.isControlledByAnotherExtension;
     this.isControlledByAnotherExtension =
-      document.body?.className.includes('efyt-mini-player') ||
-      this.videoElem?.className.includes('stefanvdvideotop'); // Enhancer for YouTube
+      document.body?.classList.contains('efyt-mini-player') || // Enhancer for YouTube: https://chromewebstore.google.com/detail/enhancer-for-youtube/ponfpcnoihfmfllpaingbgckeeldkhle
+      this.videoElem?.classList.contains('stefanvdvideotop'); // Turn off the lights: https://chromewebstore.google.com/detail/turn-off-the-lights/bfbmjmiodbnnpllbbbfblcplfjjepjdn
     if (
       wasControlledByAnotherExtension !== this.isControlledByAnotherExtension
     ) {
       this.sizesChanged = true;
+      this.hide();
     }
 
     const view = this.getView();
@@ -2394,7 +2395,10 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
     // Video Debanding
     const videoDebandingStrength = parseFloat(
-      Math.max(this.settings.videoDebandingStrength, this.settings.debandingStrength ? 0.1 : 0)
+      Math.max(
+        this.settings.videoDebandingStrength,
+        this.settings.debandingStrength ? 0.1 : 0,
+      ),
     );
     if (videoDebandingStrength) {
       if (!this.videoDebandingElem) {
