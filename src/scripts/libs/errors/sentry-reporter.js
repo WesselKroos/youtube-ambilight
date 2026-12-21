@@ -307,6 +307,7 @@ export default class SentryReporter {
         const error = new Error(ex.message);
         error.name = ex.name;
         error.stack = ex.stack;
+        if (ex.details) error.details = ex.details;
         scope.captureException(error);
       });
     } catch (ex) {
