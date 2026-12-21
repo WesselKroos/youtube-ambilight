@@ -304,10 +304,13 @@ export default class SentryReporter {
           delete ex.request;
         }
 
+        // Make sure Sentry sees the caught object as an Error type
+        // Because sending it from another script via postMessage makes an object lose it's object type
         const error = new Error(ex.message);
         error.name = ex.name;
         error.stack = ex.stack;
         if (ex.details) error.details = ex.details;
+
         scope.captureException(error);
       });
     } catch (ex) {
