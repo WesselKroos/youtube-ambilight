@@ -51,6 +51,10 @@ export class ErrorEvents {
       return; // Give the site 5 seconds to load the watch page or move the video element
     }
 
+    if (!this.list.some((event) => event?.counts?.video > 0)) {
+      return; // No video element were loaded on the webpage yet
+    }
+
     const firstEvent = this.list.splice(0, 1);
     const details = {
       firstEvent,
