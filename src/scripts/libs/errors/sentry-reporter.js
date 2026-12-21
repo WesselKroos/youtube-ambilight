@@ -241,15 +241,17 @@ export default class SentryReporter {
           setExtra('CrashOptions (exception)', ex);
         }
 
-        try {
-          for (const { name, value } of ex.extra) {
-            setExtra(name, value);
+        if (ex?.extra) {
+          try {
+            for (const { name, value } of ex.extra) {
+              setExtra(name, value);
+            }
+          } catch (ex) {
+            setExtra('Extra (exception)', ex);
           }
-        } catch (ex) {
-          setExtra('Extra (exception)', ex);
         }
 
-        if (crashOptions?.technical) {
+        if (crashOptions?.technical && ex?.extraTechnical) {
           try {
             for (const { name, value } of ex.extraTechnical) {
               setExtra(name, value);
@@ -261,7 +263,7 @@ export default class SentryReporter {
           delete ex.extraTechnical;
         }
 
-        if (crashOptions?.video) {
+        if (crashOptions?.video && ex?.extraVideo) {
           try {
             for (const { name, value } of ex.extraVideo) {
               setExtra(name, value);
