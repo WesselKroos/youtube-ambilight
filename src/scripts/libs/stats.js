@@ -257,8 +257,7 @@ export default class Stats {
           ? `${projector?.blurCanvas?.width ?? '?'}x${
               projector?.blurCanvas?.height ?? '?'
             } 
-          [ clear: ${(projector?.blurClearTime ?? 0).toFixed(1)}ms
-          | draw: ${(projector?.blurDrawTime ?? 0).toFixed(1)}ms]`
+          [ draw: ${(projector?.blurDrawTime ?? 0).toFixed(1)}ms]`
           : projector?.projectors?.length
           ? `${projector?.projectors[0]?.elem?.width ?? '?'}x${
               projector?.projectors[0]?.elem?.height ?? '?'
@@ -613,9 +612,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
       this.ambientlightFTElem.appendChild(this.frameTimesCanvas);
       this.ambientlightFTElem.style.display = '';
 
-      this.frameTimesCtx = this.frameTimesCanvas.getContext('2d', {
-        alpha: true,
-      });
+      this.frameTimesCtx = this.frameTimesCanvas.getContext('2d');
     } else if (
       this.frameTimesCanvas.width !== width ||
       this.frameTimesCanvas.height !== height
@@ -933,9 +930,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
     if (!this.barDetectionCanvas) {
       this.barDetectionCanvas = new Canvas(width, height);
-      this.barDetectionCtx = this.barDetectionCanvas.getContext('2d', {
-        alpha: true,
-      });
+      this.barDetectionCtx = this.barDetectionCanvas.getContext('2d');
 
       this.barDetectionCanvas.setAttribute(
         'title',
@@ -962,10 +957,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
       this.barDetectionGraphElem.style.display = '';
 
       this.barDetectionBufferCanvas = new SafeOffscreenCanvas(width, height);
-      this.barDetectionBufferCtx = this.barDetectionBufferCanvas.getContext(
-        '2d',
-        { alpha: true }
-      );
+      this.barDetectionBufferCtx = this.barDetectionBufferCanvas.getContext('2d');
     } else if (
       this.barDetectionCanvas.width !== width ||
       this.barDetectionCanvas.height !== height
@@ -982,13 +974,21 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
       this.barDetectionGraphElem.style.display = '';
     }
 
-    this.barDetectionBufferCtx.drawImage(
-      image,
-      0,
-      0,
-      this.barDetectionBufferCanvas.width,
-      this.barDetectionBufferCanvas.height
-    );
+    if (image instanceof ImageData) {
+      this.barDetectionBufferCtx.putImageData(
+        image,
+        0,
+        0
+      );
+    } else {
+      this.barDetectionBufferCtx.drawImage(
+        image,
+        0,
+        0,
+        this.barDetectionBufferCanvas.width,
+        this.barDetectionBufferCanvas.height
+      );
+    }
   };
 
   updateBarDetectionResult = (
@@ -1091,7 +1091,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
     if (!this.dotsPattern) {
       const dotsCanvas = new SafeOffscreenCanvas(2, 2);
-      const dotsCtx = dotsCanvas.getContext('2d', { alpha: true });
+      const dotsCtx = dotsCanvas.getContext('2d');
       dotsCtx.fillStyle = 'rgba(255, 50, 50, 255)';
       dotsCtx.fillRect(0, 0, 1, 1);
       dotsCtx.fillRect(1, 1, 1, 1);

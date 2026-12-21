@@ -110,7 +110,6 @@ const SettingsConfig = [
     ],
     manualinput: false,
     advanced: true,
-    experimental: true,
   },
   {
     name: 'energySaver',
@@ -165,7 +164,6 @@ const SettingsConfig = [
     ],
     manualinput: false,
     advanced: true,
-    new: true,
   },
   {
     type: 'section',
@@ -306,7 +304,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoScale.THEATER',
@@ -316,7 +313,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoScale.FULLSCREEN',
@@ -326,7 +322,6 @@ const SettingsConfig = [
     min: 25,
     max: 200,
     step: 0.1,
-    new: true,
   },
   {
     name: 'videoShadowSize',
@@ -433,7 +428,7 @@ Click on the questionmark for more and updated information about these artifacts
     description: 'Uses: CPU power',
     type: 'checkbox',
     default: false,
-    defaultKey: 'V',
+    defaultKey: 'N',
   },
   {
     name: 'detectColoredHorizontalBarSizeEnabled',
@@ -492,7 +487,6 @@ Click on the questionmark for more and updated information about these artifacts
     max: 50,
     step: 1,
     advanced: true,
-    new: true,
   },
   {
     name: 'horizontalBarsClipPercentage',
@@ -501,7 +495,7 @@ Click on the questionmark for more and updated information about these artifacts
     default: 0,
     min: 0,
     max: 40,
-    step: 0.1,
+    step: 0.01,
     snapPoints: [
       { value: 8.7, label: 8 },
       { value: 12.3, label: 12, flip: true },
@@ -516,7 +510,7 @@ Click on the questionmark for more and updated information about these artifacts
     default: 0,
     min: 0,
     max: 40,
-    step: 0.1,
+    step: 0.01,
     advanced: true,
   },
   {
@@ -575,6 +569,7 @@ Click on the questionmark for more and updated information about these artifacts
     min: 0,
     max: 200,
     step: 1,
+    advanced: true,
   },
   {
     type: 'section',
@@ -670,8 +665,8 @@ Click on the questionmark for more and updated information about these artifacts
     description: 'To better see what changes: Turn the blur to 0%',
     type: 'list',
     default: 12,
-    min: 2,
-    max: 50,
+    min: .3,
+    max: 60,
     step: 0.1,
     advanced: true,
   },
@@ -826,6 +821,15 @@ Click on the questionmark for more and updated information about these artifacts
     advanced: true,
   },
   {
+    name: 'enableWhileDischarging',
+    label: 'While on battery',
+    description: 'When your device\'s battery is discharging',
+    type: 'checkbox',
+    default: true,
+    advanced: true,
+    new: true,
+  },
+  {
     type: 'section',
     label: 'General',
     name: 'sectionGeneralCollapsed',
@@ -847,6 +851,22 @@ Click on the questionmark for more and updated information about these artifacts
     ],
   },
   {
+    name: 'theme.FULLSCREEN',
+    label: 'Appearance (in fullscreen)',
+    type: 'list',
+    manualinput: false,
+    default: 1,
+    min: -1,
+    max: 1,
+    step: 1,
+    snapPoints: [
+      { value: -1, label: 'Light' },
+      { value: 0, label: 'Default' },
+      { value: 1, label: 'Dark' },
+    ],
+    new: true,
+  },
+  {
     name: 'enabled',
     label: 'Enabled',
     type: 'checkbox',
@@ -855,29 +875,16 @@ Click on the questionmark for more and updated information about these artifacts
   },
 ];
 
-export const WebGLOnlySettings = [
-  'resolution',
-  'vibrance',
-  'frameFading',
-  'flickerReduction',
-  'fixedPosition',
-  'chromiumBugVideoJitterWorkaround',
-];
-
 let prepared = false;
 export const prepareSettingsConfigOnce = () => {
   if (prepared) return;
 
   const settingsToRemove = [];
   for (const setting of SettingsConfig) {
-    if (supportsWebGL()) {
-      if (setting.name === 'resolution' && getBrowser() === 'Firefox') {
-        setting.default = 50;
-      }
-    } else {
-      if (WebGLOnlySettings.includes(setting.name)) {
-        settingsToRemove.push(setting.name);
-      }
+    if (setting.name === 'resolution' && getBrowser() === 'Firefox') {
+      setting.default = 50;
+    }
+    if (!supportsWebGL()) {
       if (['webGL'].includes(setting.name)) {
         setting.default = false;
         setting.disabled = 'You have disabled WebGL in your browser.';
@@ -902,6 +909,10 @@ export const prepareSettingsConfigOnce = () => {
 
   if (getBrowser() === 'Firefox') {
     settingsToRemove.push('enableInVRVideos');
+  }
+
+  if (typeof navigator.getBattery !== 'function') {
+    settingsToRemove.push('enableWhileDischarging');
   }
 
   if (!supportsColorMix()) {

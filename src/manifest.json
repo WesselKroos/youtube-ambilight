@@ -13,7 +13,7 @@
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
-      "strict_min_version": "121.0",
+      "strict_min_version": "128.0",
       "id": "{60493d8c-aec8-448e-a247-5d2cfa047d69}"
     }
   },
@@ -26,7 +26,10 @@
     "default_popup": "options.html"
   },
   "background": {
-    "service_worker": "scripts/background.js"
+    "service_worker": "scripts/background.js",
+    "scripts": [
+      "scripts/background.js"
+    ]
   },
   "content_scripts": [
     {
@@ -38,20 +41,12 @@
         "*://*.youtube.com/live_chat*",
         "*://*.youtube.com/embed/*"
       ],
-      "js": [
-        "scripts/content.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "*://*.youtube.com/embed/*",
-        "*://youtube.com/embed/*"
+      "css": [
+        "styles/content.css"
       ],
       "js": [
-        "scripts/content.js"
+        "scripts/content-isolated.js"
       ],
-      "all_frames": true,
       "run_at": "document_start"
     },
     {
@@ -61,13 +56,38 @@
       ],
       "exclude_matches": [
         "*://*.youtube.com/live_chat*",
-        "*://youtube.com/live_chat*"
+        "*://*.youtube.com/embed/*"
       ],
       "js": [
-        "scripts/injected.js"
+        "scripts/content-main.js"
       ],
-      "all_frames": true,
       "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/embed/*",
+        "*://youtube.com/embed/*"
+      ],
+      "css": [
+        "styles/content.css"
+      ],
+      "js": [
+        "scripts/content-isolated.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/embed/*",
+        "*://youtube.com/embed/*"
+      ],
+      "js": [
+        "scripts/content-main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
       "world": "MAIN"
     },
     {
@@ -88,23 +108,9 @@
       "run_at": "document_start"
     }
   ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "styles/content.css",
-        "images/noise-1.png",
-        "images/noise-2.png",
-        "images/noise-3.png",
-        "images/donate.svg"
-      ],
-      "matches": [
-        "*://*.youtube.com/*",
-        "*://youtube.com/*"
-      ]
-    }
-  ],
   "options_ui": {
-    "page": "options.html"
+    "page": "options.html",
+    "open_in_tab": false
   },
   "permissions": [
     "storage"

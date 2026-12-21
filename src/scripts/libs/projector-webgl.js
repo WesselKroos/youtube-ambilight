@@ -1,16 +1,17 @@
-import { getBrowser } from './utils';
-import ErrorReporter from './errors/error-reporter';
 import { AmbientlightError } from './errors/ambient-light-error';
+import { catchError, wrapErrorHandler } from './errors/generic';
 import {
   canvasWebGLCrashTips,
   ctxOptions,
+  networkStateToString,
+  readyStateToString,
   requestIdleCallback,
   SafeOffscreenCanvas,
   webGLErrorToString,
-  wrapErrorHandler,
 } from './generic';
 import ProjectorShadow from './projector-shadow';
 import { storage } from './storage';
+import { getBrowser } from './utils';
 
 export default class ProjectorWebGL {
   type = 'ProjectorWebGL';
@@ -51,6 +52,7 @@ export default class ProjectorWebGL {
     this.fScalesLength = undefined;
     this.fCrop = undefined;
     this.fTextureMipmapLevel = undefined;
+    this.fSubMargin = undefined;
     this.fTextureOpacity = undefined;
     this.drawTextureSize = {
       width: 0,
@@ -122,11 +124,26 @@ export default class ProjectorWebGL {
 
     const textureMipmapLevel = Math.max(
       0,
-      Math.log(srcHeight / this.height) / Math.log(2) - 0
+      Math.log(srcHeight / this.height) / Math.log(2) - 0,
     );
     if (textureMipmapLevel !== this.fTextureMipmapLevel) {
       this.fTextureMipmapLevel = textureMipmapLevel;
       this.ctx.uniform1f(this.fTextureMipmapLevelLoc, textureMipmapLevel);
+    }
+
+    if (this.projectorsCount > 1) {
+      // Because 4 or 9 video frames are on one texture and CLAMP_TO_EDGE only clamps one texture
+      // we need select texture pixels with a margin between the videoframes to prevent the left side
+      // of the second videoframe from appearing on the right side of the first videoframe
+      const marginPx = Math.pow(2, Math.ceil(textureMipmapLevel));
+      const marginX = Math.min(0.49, marginPx / srcWidth);
+      const marginY = Math.min(0.49, marginPx / srcHeight);
+      const fSubMarginChanged =
+        this.fSubMargin?.x !== marginX || this.fSubMargin?.y !== marginY;
+      if (fSubMarginChanged) {
+        this.fSubMargin = { x: marginX, y: marginY };
+        this.ctx.uniform2f(this.fSubMarginLoc, marginX, marginY);
+      }
     }
 
     const subProjectorsDimensionMultiplier = Math.sqrt(this.subProjectorsCount);
@@ -165,27 +182,39 @@ export default class ProjectorWebGL {
 
       // Set opacities
 
-      const filledOpacities = this.fTextureOpacity.slice(
-        this.projectorsCount - 1 - this.drawIndex
-      );
-      const emptyOpacities = this.fTextureOpacity.slice(
-        0,
-        this.projectorsCount - 1 - this.drawIndex
-      );
-      const opacities = [
-        ...(this.drawInitial
-          ? filledOpacities.map((o, i) =>
-              i === 0 ? emptyOpacities.reduce((s, o) => s + o, o) : o
-            )
-          : filledOpacities),
-        ...(this.drawInitial ? emptyOpacities.map(() => 0) : emptyOpacities),
-      ];
+      const opacity = this.fTextureOpacity;
+      const projectorsCurrentIndex = this.projectorsCount - 1 - this.drawIndex;
+      const projectorsFilledLength =
+        this.projectorsCount - projectorsCurrentIndex;
+
+      let opacities = this.opacityBuffer;
+      if (opacities?.length !== this.projectorsCount) {
+        opacities = new Float32Array(this.projectorsCount);
+        this.opacityBuffer = opacities;
+      }
+
+      let firstOpacity = opacity[projectorsCurrentIndex];
+      if (this.drawInitial) {
+        for (let k = 0; k < projectorsCurrentIndex; k++) {
+          firstOpacity += opacity[k];
+        }
+      }
+      opacities[0] = firstOpacity;
+
+      for (let i = 1; i < projectorsFilledLength; i++) {
+        opacities[i] = opacity[projectorsCurrentIndex + i];
+      }
+      for (let i = 0; i < projectorsCurrentIndex; i++) {
+        opacities[projectorsFilledLength + i] = this.drawInitial
+          ? 0
+          : opacity[i];
+      }
 
       // Draw texture
 
       const textureIndex = Math.floor(this.drawIndex / this.subProjectorsCount);
       const previousTextureIndex = Math.floor(
-        (this.drawIndex - 1) / this.subProjectorsCount
+        (this.drawIndex - 1) / this.subProjectorsCount,
       );
 
       const isNewTexture = textureIndex !== previousTextureIndex;
@@ -204,7 +233,7 @@ export default class ProjectorWebGL {
         if (isLastSubTexture) this.drawInitial = false;
       }
 
-      this.ctx.uniform1fv(this.fTextureOpacityLoc, new Float32Array(opacities));
+      this.ctx.uniform1fv(this.fTextureOpacityLoc, opacities);
       this.ctx.activeTexture(this.ctx[`TEXTURE${textureIndex + 1}`]);
       if (drawInitialAndIsNewTexture) {
         this.ctx.texImage2D(
@@ -216,7 +245,7 @@ export default class ProjectorWebGL {
           0,
           format,
           formatType,
-          null
+          null,
         );
       }
       this.ctx.texSubImage2D(
@@ -226,7 +255,7 @@ export default class ProjectorWebGL {
         y,
         format,
         formatType,
-        src
+        src,
       );
       this.ctx.generateMipmap(this.ctx.TEXTURE_2D);
     } else {
@@ -237,7 +266,7 @@ export default class ProjectorWebGL {
           internalFormat,
           format,
           formatType,
-          src
+          src,
         );
       } else {
         this.ctx.texSubImage2D(
@@ -247,7 +276,7 @@ export default class ProjectorWebGL {
           0,
           format,
           formatType,
-          src
+          src,
         );
       }
       this.ctx.generateMipmap(this.ctx.TEXTURE_2D);
@@ -264,24 +293,19 @@ export default class ProjectorWebGL {
     const isNewTextureUpload =
       this.drawTextureSize.width === 0 && this.drawTextureSize.height === 0;
     if (isNewTextureUpload) {
-      this.checkForDrawErrors();
+      this.checkForDrawErrors(src);
     }
 
     if (this.settings.showResolutions)
       this.drawTime = performance.now() - start;
 
     if (this.settings.showResolutions) start = performance.now();
-    this.blurCtx.clearRect(0, 0, this.blurCanvas.width, this.blurCanvas.height);
-    if (this.settings.showResolutions) {
-      this.blurClearTime = performance.now() - start;
-      start = performance.now();
-    }
     this.blurCtx.drawImage(
       this.elem,
       blurCanvasBound,
       blurCanvasBound,
       blurCanvasWidthMinBounds,
-      blurCanvasHeightMinBounds
+      blurCanvasHeightMinBounds,
     );
     if (this.settings.showResolutions)
       this.blurDrawTime = performance.now() - start;
@@ -295,7 +319,7 @@ export default class ProjectorWebGL {
   };
 
   drawErrors = [];
-  checkForDrawErrors = () => {
+  checkForDrawErrors = (src) => {
     // Only do this once for the first texture. Because getError takes 0.3 to 20ms
     const webGLError = this.ctx.getError();
 
@@ -315,7 +339,43 @@ export default class ProjectorWebGL {
         webGLVersion: this.webGLVersion,
         majorPerformanceCaveat: this.majorPerformanceCaveat,
         ctxOptions: this.ctxOptions,
-      }
+        src: {
+          width: src?.width,
+          height: src?.height,
+          videoWidth: src?.videoWidth,
+          videoHeight: src?.videoHeight,
+          name: src?.constructor?.name,
+          ...(src?.localName === 'video'
+            ? {
+                currentTime: src.currentTime,
+                duration: src.duration,
+                ended: src.ended,
+                videoWidth: src.videoWidth,
+                videoHeight: src.videoHeight,
+                readyState: readyStateToString(src.readyState),
+                networkState: networkStateToString(src.networkState),
+              }
+            : {}),
+          ...(src?.localName === 'img'
+            ? {
+                currentSrc: !!src.currentSrc,
+                complete: src.complete,
+                naturalWidth: src.naturalWidth,
+                naturalHeight: src.naturalHeight,
+                'img.width': src.width,
+                'img.height': src.height,
+              }
+            : {}),
+        },
+        canvas: {
+          width: this.elem?.width,
+          height: this.elem?.height,
+          drawingBufferWidth: this.ctx?.drawingBufferWidth,
+          drawingBufferHeight: this.ctx?.drawingBufferHeight,
+          viewport: this.viewport,
+        },
+        'document.visibilityState': document.visibilityState,
+      },
     );
     error.name = 'ProjectorWebGLDrawError';
 
@@ -332,7 +392,7 @@ export default class ProjectorWebGL {
 
   setWebGLWarning(action = 'restore') {
     this.setWarning(
-      `Failed to ${action} the WebGL renderer from a GPU crash.${canvasWebGLCrashTips}`
+      `Failed to ${action} the WebGL renderer from a GPU crash.${canvasWebGLCrashTips}`,
     );
   }
 
@@ -353,17 +413,17 @@ export default class ProjectorWebGL {
 
       // The bardetection worker offscreencanvas does not trigger contextlost events
       this.ambientlight.barDetection.clear();
-    }.bind(this)
+    }.bind(this),
   );
 
   onBlurCtxRestored = wrapErrorHandler(
     async function wrappedOnBlurCtxRestored() {
       console.log(
-        `ProjectorWebGL blur context restored (${this.blurLostCount})`
+        `ProjectorWebGL blur context restored (${this.blurLostCount})`,
       );
       if (this.blurLostCount >= 3) {
         console.error(
-          'ProjectorWebGL blur context was lost 3 times. The current restoration has been aborted to prevent an infinite restore loop.'
+          'ProjectorWebGL blur context was lost 3 times. The current restoration has been aborted to prevent an infinite restore loop.',
         );
         this.setWebGLWarning('3 times restore');
         return;
@@ -385,11 +445,11 @@ export default class ProjectorWebGL {
         }
       } else {
         console.error(
-          `ProjectorWebGL blur context restore failed (${this.blurLostCount})`
+          `ProjectorWebGL blur context restore failed (${this.blurLostCount})`,
         );
         this.setWebGLWarning('restore');
       }
-    }.bind(this)
+    }.bind(this),
   );
 
   initBlurCtx() {
@@ -399,7 +459,7 @@ export default class ProjectorWebGL {
         this.blurCanvas.removeEventListener('contextlost', this.onBlurCtxLost);
         this.blurCanvas.removeEventListener(
           'contextrestored',
-          this.onBlurCtxRestored
+          this.onBlurCtxRestored,
         );
       }
     }
@@ -410,11 +470,7 @@ export default class ProjectorWebGL {
     this.boundaryElem = this.blurCanvas;
     this.blurCanvas.addEventListener('contextlost', this.onBlurCtxLost);
     this.blurCanvas.addEventListener('contextrestored', this.onBlurCtxRestored);
-    this.blurCtx = this.blurCanvas.getContext('2d', {
-      ...ctxOptions,
-      alpha: true,
-      desynchronized: false, // true: Does not work when canvas elements are not hardware accelerated
-    });
+    this.blurCtx = this.blurCanvas.getContext('2d', ctxOptions);
     if (!this.blurCtx) {
       throw new Error('ProjectorWebGL blur context creation failed');
     }
@@ -440,7 +496,7 @@ export default class ProjectorWebGL {
     try {
       return (await storage.get('majorPerformanceCaveatDetected')) || false;
     } catch (ex) {
-      ErrorReporter.captureException(ex);
+      catchError(ex);
     }
   }
 
@@ -476,7 +532,7 @@ export default class ProjectorWebGL {
 
       console.log(`ProjectorWebGL context lost (${this.lostCount})`);
       this.setWebGLWarning('restore');
-    }.bind(this)
+    }.bind(this),
   );
 
   onCtxRestored = wrapErrorHandler(
@@ -506,14 +562,14 @@ export default class ProjectorWebGL {
         }
       } else {
         console.error(
-          `ProjectorWebGL context restore failed (${this.lostCount})`
+          `ProjectorWebGL context restore failed (${this.lostCount})`,
         );
         this.setWebGLWarning('restore');
         return;
       }
 
       if (this.handleRestored) this.handleRestored();
-    }.bind(this)
+    }.bind(this),
   );
 
   webglcontextcreationerrors = [];
@@ -527,7 +583,7 @@ export default class ProjectorWebGL {
         message: e.statusMessage || '?',
         time: performance.now(),
       });
-    }.bind(this)
+    }.bind(this),
   );
 
   // syncCompilation prevents black flickering while settings are changed
@@ -548,7 +604,7 @@ export default class ProjectorWebGL {
       this.elem.removeEventListener('contextrestored', this.onCtxRestored);
       this.elem.removeEventListener(
         'webglcontextcreationerror',
-        this.onCtxCreationError
+        this.onCtxCreationError,
       );
       this.elem = undefined;
       this.webGLVersion = undefined;
@@ -560,24 +616,21 @@ export default class ProjectorWebGL {
       this.elem.addEventListener(
         'webglcontextrestored',
         this.onCtxRestored,
-        false
+        false,
       );
       this.elem.addEventListener(
         'webglcontextcreationerror',
         this.onCtxCreationError,
-        false
+        false,
       );
     }
 
     if (!this.ctx) {
       this.ctxOptions = {
         failIfMajorPerformanceCaveat: true,
-        preserveDrawingBuffer: getBrowser() === 'Safari' ? true : false, // Allows the browser to swap the visible- and drawbuffers, which is faster
-        premultipliedAlpha: false,
-        alpha: true,
+        preserveDrawingBuffer: getBrowser() === 'Safari' ? true : false,
         depth: false,
         antialias: false,
-        desynchronized: false,
       };
       this.webGLVersion = 2;
       this.ctx = this.elem.getContext('webgl2', this.ctxOptions);
@@ -615,7 +668,7 @@ export default class ProjectorWebGL {
 
               throw new AmbientlightError(
                 `ProjectorWebGL context creation failed: ${lastErrorMessage}`,
-                errors
+                errors,
               );
             }
           }
@@ -650,7 +703,7 @@ export default class ProjectorWebGL {
     const maxAnisotropy = tfaExt
       ? Math.min(
           16,
-          this.ctx.getParameter(tfaExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1
+          this.ctx.getParameter(tfaExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT) || 1,
         )
       : 0;
 
@@ -661,22 +714,22 @@ export default class ProjectorWebGL {
     this.ctx.texParameteri(
       this.ctx.TEXTURE_2D,
       this.ctx.TEXTURE_MIN_FILTER,
-      this.ctx.LINEAR
+      this.ctx.LINEAR,
     );
     this.ctx.texParameteri(
       this.ctx.TEXTURE_2D,
       this.ctx.TEXTURE_MAG_FILTER,
-      this.ctx.LINEAR
+      this.ctx.LINEAR,
     );
     this.ctx.texParameteri(
       this.ctx.TEXTURE_2D,
       this.ctx.TEXTURE_WRAP_S,
-      this.ctx.CLAMP_TO_EDGE
+      this.ctx.CLAMP_TO_EDGE,
     );
     this.ctx.texParameteri(
       this.ctx.TEXTURE_2D,
       this.ctx.TEXTURE_WRAP_T,
-      this.ctx.CLAMP_TO_EDGE
+      this.ctx.CLAMP_TO_EDGE,
     );
     this.ctx.texImage2D(
       this.ctx.TEXTURE_2D,
@@ -687,14 +740,14 @@ export default class ProjectorWebGL {
       0,
       this.ctx.RGBA,
       this.ctx.UNSIGNED_BYTE,
-      new Uint8Array([0, 0, 0, 255])
+      new Uint8Array([0, 0, 0, 255]),
     );
 
     // Texture - Projectors
     this.projectorsTexture = [];
     const maxTextures = Math.min(
       this.ctx.getParameter(this.ctx.MAX_TEXTURE_IMAGE_UNITS) || 8,
-      16
+      16,
     ); // MAX_TEXTURE_IMAGE_UNITS can be more than 16 in software mode
     const maxProjectorTextures = maxTextures - 1;
     ProjectorWebGL.subProjectorDimensionMax = this.webGLVersion === 2 ? 3 : 2; // WebGL1 does not allow non-power-of-two textures
@@ -710,10 +763,10 @@ export default class ProjectorWebGL {
     }
     this.projectorsCount = Math.min(
       frameFading + 1,
-      maxProjectorTextures * this.subProjectorsCount
+      maxProjectorTextures * this.subProjectorsCount,
     );
     const projectorsTextureCount = Math.ceil(
-      this.projectorsCount / this.subProjectorsCount
+      this.projectorsCount / this.subProjectorsCount,
     );
     for (let i = 0; i < projectorsTextureCount; i++) {
       this.projectorsTexture[i] = this.ctx.createTexture();
@@ -722,35 +775,35 @@ export default class ProjectorWebGL {
       this.ctx.texParameteri(
         this.ctx.TEXTURE_2D,
         this.ctx.TEXTURE_MIN_FILTER,
-        this.ctx.LINEAR_MIPMAP_LINEAR
+        this.ctx.LINEAR_MIPMAP_LINEAR,
       );
       this.ctx.texParameteri(
         this.ctx.TEXTURE_2D,
         this.ctx.TEXTURE_MAG_FILTER,
-        this.ctx.LINEAR
+        this.ctx.LINEAR,
       );
       this.ctx.texParameteri(
         this.ctx.TEXTURE_2D,
         this.ctx.TEXTURE_WRAP_S,
-        this.ctx.CLAMP_TO_EDGE
+        this.ctx.CLAMP_TO_EDGE,
       );
       this.ctx.texParameteri(
         this.ctx.TEXTURE_2D,
         this.ctx.TEXTURE_WRAP_T,
-        this.ctx.CLAMP_TO_EDGE
+        this.ctx.CLAMP_TO_EDGE,
       );
       if (this.webGLVersion !== 1) {
         this.ctx.texParameteri(
           this.ctx.TEXTURE_2D,
           this.ctx.TEXTURE_MAX_LEVEL,
-          16
+          16,
         );
       }
       if (maxAnisotropy) {
         this.ctx.texParameteri(
           this.ctx.TEXTURE_2D,
           tfaExt.TEXTURE_MAX_ANISOTROPY_EXT,
-          maxAnisotropy
+          maxAnisotropy,
         );
       }
       this.ctx.texImage2D(
@@ -762,28 +815,16 @@ export default class ProjectorWebGL {
         0,
         this.ctx.RGBA,
         this.ctx.UNSIGNED_BYTE,
-        new Uint8Array([0, 0, 0, 255])
+        new Uint8Array([0, 0, 0, 255]),
       );
       this.ctx.generateMipmap(this.ctx.TEXTURE_2D);
     }
 
     // Shaders
-    const smoothProjectorRings = getBrowser() === 'Safari';
-    const highpFragmentPrecision =
-      this.ctx.getShaderPrecisionFormat(
-        this.ctx.FRAGMENT_SHADER,
-        this.ctx.HIGH_FLOAT
-      )?.precision > 0;
-    const shaderFloatPrecision = smoothProjectorRings
-      ? highpFragmentPrecision
-        ? 'highp'
-        : 'mediump'
-      : 'lowp';
     const vertexShaderSrc = `
-      precision ${shaderFloatPrecision} float;
+      precision highp float;
 
       attribute vec2 vPosition;
-
       attribute vec2 vUV;
       varying vec2 fUV;
       
@@ -793,7 +834,7 @@ export default class ProjectorWebGL {
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const vertexShader = this.ctx.createShader(this.ctx.VERTEX_SHADER);
@@ -801,9 +842,8 @@ export default class ProjectorWebGL {
     this.ctx.compileShader(vertexShader);
     this.ctx.attachShader(program, vertexShader);
 
-    const subProjectorsDimensionMultiplier = Math.sqrt(
-      this.subProjectorsCount
-    );
+    const smoothProjectorRings = getBrowser() === 'Safari';
+    const subProjectorsDimensionMultiplier = Math.sqrt(this.subProjectorsCount);
     const croppedUvScale = (1 / subProjectorsDimensionMultiplier)
       .toString()
       .padEnd(2, '.');
@@ -815,14 +855,10 @@ export default class ProjectorWebGL {
           const yIndex =
             Math.floor(i / subProjectorsDimensionMultiplier) %
             subProjectorsDimensionMultiplier;
-          const offsetUVx = (
-            (1 / subProjectorsDimensionMultiplier) * xIndex
-          )
+          const offsetUVx = ((1 / subProjectorsDimensionMultiplier) * xIndex)
             .toString()
             .padEnd(2, '.');
-          const offsetUVy = (
-            (1 / subProjectorsDimensionMultiplier) * yIndex
-          )
+          const offsetUVy = ((1 / subProjectorsDimensionMultiplier) * yIndex)
             .toString()
             .padEnd(2, '.');
           const offset =
@@ -858,19 +894,26 @@ export default class ProjectorWebGL {
       ? `float ringPosition = max(0., min(iUV.x, iUV.y));
 vec2 smoothScale = max(fScale - fScaleStep * vec2(ringPosition), vec2(0.0001));
 int impreciseI = 0;`
-      : 'int impreciseI = int(min(iUV.x, iUV.y));';
+      : 'int impreciseI = int(min(iUV[0], iUV[1]));';
     const scaleForSample = smoothProjectorRings
       ? 'smoothScale'
       : '(fScale - fScaleStep * vec2(i))';
     const sampleReturnCode = `return ${getTextureSampleExpression('')};`;
+
     const fragmentShaderSrc = `
-      precision ${shaderFloatPrecision} float;
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+
       varying vec2 fUV;
       uniform sampler2D textureSampler[${this.projectorsTexture.length}];
       uniform float fTextureMipmapLevel;
       ${
         this.projectorsCount > 1
-          ? `uniform float fTextureOpacity[${this.projectorsCount}];`
+          ? `uniform float fTextureOpacity[${this.projectorsCount}];
+      uniform vec2 fSubMargin;`
           : ''
       }
       uniform vec2 fCropOffsetUV;
@@ -884,11 +927,12 @@ int impreciseI = 0;`
         vec2 direction = ceil(fUV * 2.) - 1.;
         vec2 iUV = ((direction - fUV) * fScale) / ((direction - .5) * fScaleStep);
         ${ringIndexCode}
-        for (int preciseI = 0; preciseI < 200; preciseI++) {
+        for (int preciseI = 0; preciseI < ${this.scalesLength > 150 ? Math.min(2000 /* spread 400% / edge 0.3 = 1333 * 1.4 for inner projectors */, Math.ceil(this.scalesLength * 1.4)) : 200}; preciseI++) { ${'' /* The loop is limited to 200 for maximum compatibility with WebGL 1 loop unrolling on lower end hardware */}
           if (preciseI < impreciseI) continue;
           int i = ${this.webGLVersion === 1 ? 'impreciseI' : 'preciseI'};
           vec2 scaledUV = (fUV - .5) * (fScale / ${scaleForSample});
           vec2 croppedUV = fCropOffsetUV + (scaledUV / fCropScaleUV);
+          ${this.projectorsCount > 1 ? 'croppedUV = clamp(croppedUV, fSubMargin, 1. - fSubMargin);' : ''}
           ${getUvDeclarations()}
 
           ${sampleReturnCode}
@@ -952,11 +996,12 @@ int impreciseI = 0;`
         `
             : ''
         }
-        gl_FragColor = vec4(ambientlight, 1. - shadowAlpha);
+        float alpha = 1.0 - shadowAlpha;
+        gl_FragColor = vec4(ambientlight * alpha, alpha);
       }
     `
       .replace(/\n {6}/g, '\n')
-      .replace(/ +\n/g, '')
+      .replace(/ +\n/g, '\n')
       .replace(/\n+/g, '\n')
       .trim();
     const fragmentShader = this.ctx.createShader(this.ctx.FRAGMENT_SHADER);
@@ -991,13 +1036,13 @@ int impreciseI = 0;`
             await new Promise((resolve) => setTimeout(resolve, 0)); // Make sure to finish the current task first
             this.compilationPromise = undefined;
             resolve();
-          })
+          }),
       );
 
       // The first getProgramParameter COMPLETION_STATUS_KHR request returns always false on chromium and the return value seems to be cached between animation frames
       this.ctx.getProgramParameter(
         program,
-        parallelShaderCompileExt.COMPLETION_STATUS_KHR
+        parallelShaderCompileExt.COMPLETION_STATUS_KHR,
       );
       await new Promise((resolve) => requestAnimationFrame(resolve));
 
@@ -1006,12 +1051,12 @@ int impreciseI = 0;`
         while (!compiled) {
           const completionStatus = this.ctx.getProgramParameter(
             program,
-            parallelShaderCompileExt.COMPLETION_STATUS_KHR
+            parallelShaderCompileExt.COMPLETION_STATUS_KHR,
           );
           // COMPLETION_STATUS_KHR can be null because of webgl-lint
           if (completionStatus === false) {
             await new Promise((resolve) =>
-              requestIdleCallback(resolve, { timeout: 200 })
+              requestIdleCallback(resolve, { timeout: 200 }),
             );
             await new Promise((resolve) => requestAnimationFrame(resolve));
           } else {
@@ -1064,15 +1109,15 @@ int impreciseI = 0;`
     // Validate these parameters after program compilation to prevent render blocking validation
     const vertexShaderCompiled = this.ctx.getShaderParameter(
       vertexShader,
-      this.ctx.COMPILE_STATUS
+      this.ctx.COMPILE_STATUS,
     );
     const fragmentShaderCompiled = this.ctx.getShaderParameter(
       fragmentShader,
-      this.ctx.COMPILE_STATUS
+      this.ctx.COMPILE_STATUS,
     );
     const programLinked = this.ctx.getProgramParameter(
       program,
-      this.ctx.LINK_STATUS
+      this.ctx.LINK_STATUS,
     );
     if (!vertexShaderCompiled || !fragmentShaderCompiled || !programLinked) {
       const programCompilationError = new Error('Program compilation failed');
@@ -1128,7 +1173,7 @@ int impreciseI = 0;`
 
       try {
         const debugRendererInfo = this.ctx.getExtension(
-          'WEBGL_debug_renderer_info'
+          'WEBGL_debug_renderer_info',
         );
         programCompilationError.details.gpuVendor =
           debugRendererInfo?.UNMASKED_VENDOR_WEBGL
@@ -1205,7 +1250,7 @@ int impreciseI = 0;`
       this.ctx.FLOAT,
       false,
       2 * Float32Array.BYTES_PER_ELEMENT,
-      0
+      0,
     );
     this.ctx.enableVertexAttribArray(vUVLoc);
 
@@ -1218,35 +1263,35 @@ int impreciseI = 0;`
       this.ctx.FLOAT,
       false,
       2 * Float32Array.BYTES_PER_ELEMENT,
-      0
+      0,
     );
     this.ctx.enableVertexAttribArray(vPositionLoc);
 
     const shadowSamplerLoc = this.ctx.getUniformLocation(
       this.program,
-      'shadowSampler'
+      'shadowSampler',
     );
     this.ctx.uniform1i(shadowSamplerLoc, 0);
 
     const textureSamplerLoc = this.ctx.getUniformLocation(
       this.program,
-      'textureSampler'
+      'textureSampler',
     );
     this.ctx.uniform1iv(
       textureSamplerLoc,
-      this.projectorsTexture.map((_, i) => 1 + i)
+      this.projectorsTexture.map((_, i) => 1 + i),
     );
 
     this.fTextureMipmapLevelLoc = this.ctx.getUniformLocation(
       this.program,
-      'fTextureMipmapLevel'
+      'fTextureMipmapLevel',
     );
     this.ctx.uniform1f(this.fTextureMipmapLevelLoc, 0);
 
     if (this.settings.vibrance !== 100) {
       this.fVibranceLoc = this.ctx.getUniformLocation(
         this.program,
-        'fVibrance'
+        'fVibrance',
       );
       this.ctx.uniform1f(this.fVibranceLoc, 0);
     }
@@ -1256,31 +1301,37 @@ int impreciseI = 0;`
 
     this.fScaleStepLoc = this.ctx.getUniformLocation(
       this.program,
-      'fScaleStep'
+      'fScaleStep',
     );
     this.ctx.uniform2fv(this.fScaleStepLoc, new Float32Array([1, 1]));
 
     this.fCropOffsetUVLoc = this.ctx.getUniformLocation(
       this.program,
-      'fCropOffsetUV'
+      'fCropOffsetUV',
     );
     this.ctx.uniform2fv(this.fCropOffsetUVLoc, new Float32Array([0, 0]));
 
     this.fCropScaleUVLoc = this.ctx.getUniformLocation(
       this.program,
-      'fCropScaleUV'
+      'fCropScaleUV',
     );
     this.ctx.uniform2fv(this.fCropScaleUVLoc, new Float32Array([0, 0]));
 
     if (this.projectorsCount > 1) {
       this.fTextureOpacityLoc = this.ctx.getUniformLocation(
         this.program,
-        'fTextureOpacity'
+        'fTextureOpacity',
       );
       this.ctx.uniform1fv(
         this.fTextureOpacityLoc,
-        new Float32Array(Array(this.projectorsCount).fill(0))
+        new Float32Array(Array(this.projectorsCount).fill(0)),
       );
+
+      this.fSubMarginLoc = this.ctx.getUniformLocation(
+        this.program,
+        'fSubMargin',
+      );
+      this.ctx.uniform2f(this.fSubMarginLoc, 0, 0);
     }
 
     this.invalidateShaderCache();
@@ -1289,15 +1340,23 @@ int impreciseI = 0;`
     return true;
   }
 
-  rescale(scales, lastScale, projectorSize, crop, settings) {
+  async rescale(scales, lastScale, projectorSize, crop, settings) {
     if (this.shadow) {
       this.shadow.rescale(lastScale, projectorSize, settings);
     }
 
-    this.scaleStep = {
-      x: scales[2]?.x - scales[1]?.x,
-      y: scales[2]?.y - scales[1]?.y,
-    };
+    if (scales.length > 1) {
+      const secondToLastScale = scales[scales.length - 2];
+      this.scaleStep = {
+        x: lastScale?.x - secondToLastScale?.x,
+        y: lastScale?.y - secondToLastScale?.y,
+      };
+    } else {
+      this.scaleStep = {
+        x: 1,
+        y: 1,
+      };
+    }
     this.scale = lastScale;
     this.scalesLength = scales.length;
     this.crop = crop;
@@ -1353,9 +1412,15 @@ int impreciseI = 0;`
         this.blurCanvas.style.filter = blurFilter;
         this.blurCanvas.style.webkitFilter = blurFilter;
       }
+      this.blurCtx.globalCompositeOperation = 'copy';
     }
 
-    this.updateCtx();
+    // A this.scalesLength higher than 150 requires a shader recompilation to increase the shader loop
+    if (this.scalesLength > 150) {
+      await this.initCtx();
+    } else {
+      this.updateCtx();
+    }
   }
 
   async updateVibrance() {
@@ -1386,7 +1451,7 @@ int impreciseI = 0;`
       this.fScale = this.scale;
       this.ctx.uniform2fv(
         this.fScaleLoc,
-        new Float32Array([this.fScale?.x, this.fScale?.y])
+        new Float32Array([this.fScale?.x, this.fScale?.y]),
       );
     }
 
@@ -1397,23 +1462,23 @@ int impreciseI = 0;`
       this.fScaleStep = this.scaleStep;
       this.ctx.uniform2fv(
         this.fScaleStepLoc,
-        new Float32Array([this.fScaleStep?.x, this.fScaleStep?.y])
+        new Float32Array([this.fScaleStep?.x, this.fScaleStep?.y]),
       );
     }
 
     const crop = this.crop || [0, 0];
     const fCropChanged = crop.some(
-      (crop, i) => crop !== (this.fCrop || [undefined, undefined])[i]
+      (crop, i) => crop !== (this.fCrop || [undefined, undefined])[i],
     );
     if (fCropChanged) {
       this.fCrop = crop;
       const fCropScaleUV = crop.map((crop) => 1 / (1 - crop * 2));
       const fCropOffsetUV = fCropScaleUV.map(
-        (cropScale, i) => crop[i] + 1 / (cropScale * 2)
+        (cropScale, i) => crop[i] + 1 / (cropScale * 2),
       );
       this.ctx.uniform2fv(
         this.fCropOffsetUVLoc,
-        new Float32Array(fCropOffsetUV)
+        new Float32Array(fCropOffsetUV),
       );
       this.ctx.uniform2fv(this.fCropScaleUVLoc, new Float32Array(fCropScaleUV));
     }
@@ -1438,7 +1503,7 @@ int impreciseI = 0;`
       this.ctx.ALPHA,
       this.ctx.ALPHA,
       this.ctx.UNSIGNED_BYTE,
-      this.shadow.elem
+      this.shadow.elem,
     );
     this.ctx.activeTexture(this.ctx.TEXTURE1);
 
@@ -1455,7 +1520,7 @@ int impreciseI = 0;`
         0,
         0,
         this.ctx.drawingBufferWidth,
-        this.ctx.drawingBufferHeight
+        this.ctx.drawingBufferHeight,
       );
     }
 
@@ -1506,7 +1571,7 @@ int impreciseI = 0;`
       right: Math.min(canvasRect.right, windowRect.right),
       bottom: Math.min(
         canvasRect.bottom,
-        windowRect.bottom + (this.settings.fixedPosition ? 0 : 100)
+        windowRect.bottom + (this.settings.fixedPosition ? 0 : 100),
       ), // 100 = a single scroll step
     };
     const cropPerc = {
@@ -1581,7 +1646,7 @@ int impreciseI = 0;`
       };
       this.updatePositionAndUvCoordinates(
         { t: 1, r: 1, b: -1, l: -1 },
-        safariCut
+        safariCut,
       );
       this.cropped = true;
       return;
@@ -1593,7 +1658,7 @@ int impreciseI = 0;`
 
   updatePositionAndUvCoordinates(
     crop = { t: 1, r: 1, b: -1, l: -1 },
-    cut = { t: 0, r: 0, b: 0, l: 0 }
+    cut = { t: 0, r: 0, b: 0, l: 0 },
   ) {
     // Convert cut and crop rectangles to position coordinates
     //   [p1x, p1y, p2x, p2y, p3x, p3y] = triangle points
@@ -1665,7 +1730,7 @@ int impreciseI = 0;`
     this.ctx.bufferData(
       this.ctx.ARRAY_BUFFER,
       new Float32Array(this.vPosition),
-      this.ctx.STATIC_DRAW
+      this.ctx.STATIC_DRAW,
     );
 
     // Convert positions coordinates to UV coördinates
@@ -1673,14 +1738,14 @@ int impreciseI = 0;`
       (p, i) =>
         ((i % 2 == 0 ? p : -p) + // Flip the y-axis of UV coördinates
           1) /
-        2
+        2,
     );
 
     this.ctx.bindBuffer(this.ctx.ARRAY_BUFFER, this.vUVBuffer);
     this.ctx.bufferData(
       this.ctx.ARRAY_BUFFER,
       new Float32Array(this.vUV),
-      this.ctx.STATIC_DRAW
+      this.ctx.STATIC_DRAW,
     );
   }
 
@@ -1703,7 +1768,7 @@ int impreciseI = 0;`
         0,
         this.ctx.RGBA,
         this.ctx.UNSIGNED_BYTE,
-        new Uint8Array([0, 0, 0, 255])
+        new Uint8Array([0, 0, 0, 255]),
       );
       // this.ctx.texImage2D(this.ctx.TEXTURE_2D, 0, this.ctx.ALPHA, this.ctx.ALPHA, this.ctx.UNSIGNED_BYTE, null)
 
@@ -1719,7 +1784,7 @@ int impreciseI = 0;`
           0,
           this.ctx.RGBA,
           this.ctx.UNSIGNED_BYTE,
-          new Uint8Array([0, 0, 0, 255])
+          new Uint8Array([0, 0, 0, 255]),
         );
         this.ctx.generateMipmap(this.ctx.TEXTURE_2D);
         // this.ctx.texImage2D(this.ctx.TEXTURE_2D, 0, this.ctx.RGBA, this.ctx.RGBA, this.ctx.UNSIGNED_BYTE, null)
@@ -1736,7 +1801,7 @@ int impreciseI = 0;`
         0,
         0,
         this.blurCanvas.width,
-        this.blurCanvas.height
+        this.blurCanvas.height,
       );
     }
   }

@@ -63,14 +63,14 @@ Feel free to
 ## Development
 1. Install [Node (LTS)](https://nodejs.org/en/download/)
 2. In the terminal/commandline enter `npm install`.
-3. In the terminal/commandline enter `npm run build:web`. A `/dist` folder will be generated which contains the web-extension resources.
+3. In the terminal/commandline enter `npm run build:chromium` (or `npm run build:firefox`). A `/dist` folder will be generated which contains all the generated files of the extension.
 4. Add the extension to Chrome:
     1. In Chrome go to the url [chrome://extensions/](chrome://extensions/).
     2. Turn on the `Developer mode` toggle.
     3. Click `Load unpacked` and select the `/dist` folder.
     4. `Ambient light for YouTube™` has been added to the list of extensions.
 5. After you've modified a file in the `/src` folder follow these steps:
-    1. In the terminal/commandline enter `npm run build:web`
+    1. In the terminal/commandline enter `npm run build:chromium` or `npm run build:firefox`
     2. In Chrome go to the url [chrome://extensions/](chrome://extensions/) and click the refresh/update button in the card of the extension.
 
 ## Safari Web Extension (macOS)
@@ -84,16 +84,16 @@ Feel free to
    npm run build
    ```
    The app is built under `Xcode/build/Build/Products/Debug/YouTubeAmbilight.app`; this command does not copy it to `/Applications` or install anything elsewhere. To launch the already-built app later, run `npm start`.
-3. Safari requires the embedded extension to be enabled once by the user. Open **Safari > Settings > Extensions**, enable **YouTube Ambilight**, and grant access to `youtube.com`.
-4. Reload YouTube and play a video. The settings button appears in the player controls.
+3. In Safari, enable developer features under **Safari > Settings > Advanced**, then enable **Allow Unsigned Extensions** in the **Develop** menu (the build is ad-hoc signed/unsigned).
+4. Open **Safari > Settings > Extensions**, enable **YouTube Ambilight**, and grant access to `youtube.com`.
+5. Reload YouTube and play a video. The settings button appears in the player controls.
 
 For an optimized build, run `npm run build:safari:release`; launch it with `npm run start:release`.
 
-To build just the web resources for browser-extension development, use `npm run build:web`.
+To build just the Safari web resources for development, use `npm run build:web`. For Chrome or Firefox web resources, use `npm run build:chromium` or `npm run build:firefox`.
 
 ### Privacy and Safari notes
 - The app and extension do not send analytics, telemetry, or crash reports. Errors are written to the local browser console.
 - Safari requires manual one-time extension activation; a macOS app cannot silently activate a Safari extension.
-- The `injected.js` page-world script is declared in the manifest (`world: MAIN`) rather than inserted as a `<script src>`; this avoids YouTube's `script-src` CSP blocking Safari extension URLs.
+- The `content-main.js` page-world script is declared in the manifest (`world: MAIN`) rather than inserted as a `<script src>`; this avoids YouTube's `script-src` CSP blocking Safari extension URLs.
 - The isolated content script and YouTube page communicate through the WebKit-standard DOM `CustomEvent` (`ytal-message`).
-

@@ -1,3 +1,12 @@
+export const uuidv4 = () => {
+  return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
+    (
+      c ^
+      (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
+    ).toString(16),
+  );
+};
+
 const getOS = () => {
   try {
     const list = [
@@ -25,60 +34,67 @@ const browsersUAList = [
   { ua: 'Safari', name: 'Safari' },
 ];
 
+let browser;
 export const getBrowser = () => {
-  try {
-    const ua = globalThis.navigator.userAgent;
-    const browser = browsersUAList.find(
-      (browser) => ua.indexOf(browser.ua) >= 0
-    );
-    if (browser) return browser.name;
-
-    // Safari Web Apps and WKWebView may omit the Safari UA token while still
-    // using WebKit. Keep WebKit-specific rendering workarounds enabled there.
-    if (
-      ua.indexOf('AppleWebKit/') >= 0 &&
-      globalThis.navigator.vendor === 'Apple Computer, Inc.'
-    )
-      return 'Safari';
-
-    return '';
-  } catch {
-    return null;
+  if (browser === undefined) {
+    try {
+      const ua = globalThis.navigator.userAgent;
+      const _browser = browsersUAList.find(
+        (browser) => ua.indexOf(browser.ua) >= 0,
+      );
+      if (_browser) {
+        browser = _browser.name;
+      } else if (
+        ua.indexOf('AppleWebKit/') >= 0 &&
+        globalThis.navigator.vendor === 'Apple Computer, Inc.'
+      ) {
+        // Safari Web Apps and WKWebView may omit the Safari UA token while
+        // still using WebKit. Keep WebKit-specific workarounds enabled there.
+        browser = 'Safari';
+      } else {
+        browser = '';
+      }
+    } catch {
+      browser = null;
+    }
   }
+  return browser;
 };
 
+let browserVersion;
 const getBrowserVersion = () => {
-  try {
-    const browserName = getBrowser();
-    const ua = globalThis.navigator.userAgent;
-    if (browserName === 'Safari') {
-      const matches = ua.match(/Version\/([0-9.]+)/);
-      return matches && matches.length === 2 ? matches[1] : ua;
+  if (browserVersion === undefined) {
+    try {
+      const browserName = getBrowser();
+      const ua = globalThis.navigator.userAgent;
+      let matches;
+      if (browserName === 'Safari') {
+        matches = ua.match(/Version\/([0-9.]+)/);
+      } else {
+        const browserUA = browsersUAList.find(
+          (browser) => browserName === browser.name,
+        ).ua;
+        matches = ua.match(`${browserUA}/([0-9.]+)`);
+      }
+      browserVersion = matches?.length === 2 ? matches[1] : ua;
+    } catch {
+      browserVersion = null;
     }
-    const browserUA = browsersUAList.find(
-      (browser) => browserName === browser.name
-    ).ua;
-    const matches = ua.match(`${browserUA}/([0-9.]+)`);
-    return matches.length === 2 ? matches[1] : ua;
-  } catch {
-    return null;
   }
+  return browserVersion;
 };
 
 export const getVersion = () => {
   try {
-    const api =
-      typeof globalThis.browser !== 'undefined'
-        ? globalThis.browser
-        : globalThis.chrome;
+    const api = globalThis.browser || globalThis.chrome;
     return (api?.runtime?.getManifest() || {}).version;
   } catch {
     return null;
   }
 };
 
-export const getFeedbackFormLink = (version) => {
-  version = version || getVersion() || '';
+export const getFeedbackFormLink = () => {
+  const version = getVersion() || '';
   const os = getOS() || '';
   const browser = getBrowser() || '';
   const browserVersion = getBrowserVersion();

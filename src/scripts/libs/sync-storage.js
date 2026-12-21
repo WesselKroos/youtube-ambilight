@@ -1,4 +1,4 @@
-import { appendErrorStack, wrapErrorHandler } from './generic';
+import { appendErrorStack, wrapErrorHandler } from './errors/generic';
 import extensionAPI, { callExtensionApi } from './extension-api';
 
 class SyncStorage {

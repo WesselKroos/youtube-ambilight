@@ -191,15 +191,30 @@ const exportSettings = async (storageName, exportJson) => {
 
 const importFileButton = document.querySelector('#importFileBtn');
 const importFileInput = document.querySelector('[name="import-settings-file"]');
-on(importFileInput, 'change', async () => {
-  if (!importFileInput.files.length) return;
+const onFilePickerClosedPopupWindow = () => {
+  // Browser does not support opening the file dialog on the options popup, without closing the popup.
+  // Opening the options page instead so that the user can try it there.
+  extensionAPI.runtime.sendMessage({
+    type: 'CLOSED_POPUP_WINDOW_ON_FILE_PICKER',
+  });
+};
+extensionAPI.runtime.onMessage.addListener((message) => {
+  if (message.type === 'CLOSED_POPUP_WINDOW_ON_FILE_PICKER_CONTINUE') {
+    importExportStatus.classList.add('has-error');
+    importExportStatus.textContent = `Failed to import settings: Unable to read the selected file in the options popup in this browser. Please try it again in this options page instead.`;
+  }
+});
+
+on(importFileInput, 'change', async (e) => {
+  const files = e.target.files || importFileInput.files;
+  if (!files.length) return;
 
   await importSettings('a file', async () => {
     return await new Promise((resolve, reject) => {
       try {
         const reader = new FileReader();
         on(reader, 'load', (e) => resolve(e.target.result));
-        reader.readAsText(importFileInput.files[0]);
+        reader.readAsText(files[0]);
       } catch (ex) {
         reject(ex);
       }
@@ -207,7 +222,12 @@ on(importFileInput, 'change', async () => {
     });
   });
 });
-on(importFileButton, 'click', () => importFileInput.click());
+
+on(importFileButton, 'click', () => {
+  window.addEventListener('unload', onFilePickerClosedPopupWindow, { once: true });
+  importFileInput.click();
+  setTimeout(() => window.removeEventListener('unload', onFilePickerClosedPopupWindow, { once: true }), 1000);
+});
 
 let exportedSettingsLink;
 const exportFileButton = document.querySelector('#exportFileBtn');

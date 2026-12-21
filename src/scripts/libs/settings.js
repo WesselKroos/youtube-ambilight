@@ -8,17 +8,13 @@ import {
   VIEW_SMALL,
   VIEW_THEATER,
   VIEW_FULLSCREEN,
-  setDisplayErrorHandler,
 } from './generic';
-import ErrorReporter from './errors/error-reporter';
-import SettingsConfig, {
-  prepareSettingsConfigOnce,
-  WebGLOnlySettings,
-} from './settings-config';
+import SettingsConfig, { prepareSettingsConfigOnce } from './settings-config';
 import { getFeedbackFormLink, getVersion } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
-import extensionAPI from './extension-api';
+import { createDonateSvg } from './images/donate.svg';
+import { catchError, setDisplayErrorHandler } from './errors/generic';
 
 export const FRAMESYNC_DECODEDFRAMES = 0;
 export const FRAMESYNC_DISPLAYFRAMES = 1;
@@ -27,10 +23,8 @@ export const FRAMESYNC_VIDEOFRAMES = 2;
 export const DEBANDING_BLEND_MODE_LCD = 0;
 export const DEBANDING_BLEND_MODE_OLED = 1;
 
-const feedbackFormLink = getFeedbackFormLink(); // document.currentScript?.getAttribute('data-feedback-form-link')
-//  || 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
-const baseUrl = extensionAPI?.runtime?.getURL('') || ''; // document.currentScript?.getAttribute('data-base-url') || ''
-const version = getVersion(); // document.currentScript?.getAttribute('data-version') || ''
+const feedbackFormLink = getFeedbackFormLink(); // 'https://docs.google.com/forms/d/e/1FAIpQLSe5lenJCbDFgJKwYuK_7U_s5wN3D78CEP5LYf2lghWwoE9IyA/viewform'
+const version = getVersion();
 
 const getSettingQuerySelector = (name) =>
   `#setting-${name.replace(/\./g, '\\.')}`;
@@ -87,9 +81,9 @@ But if this happens frequently, here are some possible causes:
 - Another extension is blocking code execution on this webpage for a long duration.
   Disable other extensions temporarely to find out which one it is.
 - If your computer is very slow or frequently freezing in other applications as well,
-  there could be a problem with your hardware, likely the memory (DDR).`
+  there could be a problem with your hardware, likely the memory (DDR).`,
         ),
-      5000
+      5000,
     );
     try {
       Settings.storedSettingsCached = (await storage.get(names, true)) || {};
@@ -131,7 +125,7 @@ But if this happens frequently, here are some possible causes:
     if (Settings.storedSettingsCached['setting-frameFading'] != null) {
       const value = Settings.storedSettingsCached['setting-frameFading'];
       const max = SettingsConfig.find(
-        (setting) => setting.name === 'frameFading'
+        (setting) => setting.name === 'frameFading',
       ).max;
       if (value > max) {
         const newValue = Math.min(max, Math.round(Math.sqrt(value) * 50) / 50);
@@ -149,21 +143,15 @@ But if this happens frequently, here are some possible causes:
       if (!supportsWebGL()) {
         Settings.storedSettingsCached['setting-webGL'] = null;
         SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
-      } else {
-        SettingsConfig.find(
-          (setting) => setting.name === 'saturation'
-        ).advanced = true;
       }
     } else {
       SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
-      for (const settingName of WebGLOnlySettings) {
-        if (
-          Settings.storedSettingsCached[`setting-${settingName}`] !== undefined
-        )
-          delete Settings.storedSettingsCached[`setting-${settingName}`];
-      }
       if (Settings.storedSettingsCached['setting-spread'] > 200)
         Settings.storedSettingsCached['setting-spread'] = 200;
+
+      SettingsConfig.find((setting) => setting.name === 'edge').min = 1;
+      if (Settings.storedSettingsCached['setting-edge'] < 1)
+        Settings.storedSettingsCached['setting-edge'] = 1;
     }
 
     return Settings.storedSettingsCached;
@@ -175,7 +163,7 @@ But if this happens frequently, here are some possible causes:
       storedSettings = await Settings.getStoredSettingsCached();
     } catch {
       this.setWarning(
-        'Your previous settings cannot be loaded because the extension could have been updated.\nRefresh the page to retry again.'
+        'Your previous settings cannot be loaded because the extension could have been updated.\nRefresh the page to retry again.',
       );
     }
 
@@ -209,7 +197,7 @@ But if this happens frequently, here are some possible causes:
     if (this.enabled)
       document.documentElement.toggleAttribute(
         'data-ambientlight-hide-scrollbar',
-        this.hideScrollbar
+        this.hideScrollbar,
       );
   }
 
@@ -240,7 +228,7 @@ But if this happens frequently, here are some possible causes:
     SettingsConfig.find((setting) => setting.name === 'spread').max = 200;
     if (this.spread > 200) this.set('spread', 200, true, false); // Override potential crash reason
     const spreadRangeInputElem = this.menuElem.querySelector(
-      `#setting-spread-range`
+      `#setting-spread-range`,
     );
     if (spreadRangeInputElem) spreadRangeInputElem.max = 200;
 
@@ -252,10 +240,10 @@ But if this happens frequently, here are some possible causes:
     const disabledText =
       SettingsConfig.find((setting) => setting.name === 'webGL').disabled || '';
     const labelElem = this.menuElem.querySelector(
-      '#setting-webGL .ytp-menuitem-label'
+      '#setting-webGL .ytp-menuitem-label',
     );
     let descriptionElem = this.menuElem.querySelector(
-      '#setting-webGL .ytp-menuitem-label .ytpa-menuitem-description'
+      '#setting-webGL .ytp-menuitem-label .ytpa-menuitem-description',
     );
     if (!descriptionElem) {
       descriptionElem = document.createElement('span');
@@ -284,6 +272,9 @@ But if this happens frequently, here are some possible causes:
       this.advancedSettings ? 'ytpa-ambientlight-settings-menu--advanced' : ''
     }`;
     elem.id = 'ytp-id-190';
+    elem.tabIndex = 0;
+    elem.role = 'region';
+    elem.ariaLabel = 'Ambient light settings menu';
 
     const panel = document.createElement('div');
     panel.className = 'ytp-panel';
@@ -294,37 +285,80 @@ But if this happens frequently, here are some possible causes:
     menu.role = 'menu';
     panel.appendChild(menu);
 
-    // const updates = document.createElement('div');
-    // updates.className = 'ytp-menuitem ytpa-menuitem--updates';
-    // updates.style.display = 'none';
-    // updates.title = 'Click to dismiss';
-    // menu.appendChild(updates);
+    const isFocusableVisible = (el) => {
+      if (el.closest('[inert]')) return false;
 
-    // const updatesLabel = document.createElement('div');
-    // updatesLabel.className = 'ytp-menuitem-label';
-    // updatesLabel.rowspan = '2';
-    // updates.appendChild(updatesLabel);
+      if (typeof el.checkVisibility === 'function') {
+        return el.checkVisibility({
+          checkVisibilityCSS: true,
+          visibilityProperty: true,
+        });
+      }
+      return true;
+    };
+    const getFirstFocusableElement = () =>
+      Array.from(
+        menu.querySelectorAll(
+          'a, button, input, [contenteditable="true"], [tabindex="0"]:not(.ytpa-panel-menu-focustrap-before)',
+        ),
+      ).find(isFocusableVisible);
+    const getLastFocusableElement = () =>
+      Array.from(
+        menu.querySelectorAll(
+          'a, button, input, [contenteditable="true"], [tabindex="0"]:not(.ytpa-panel-menu-focustrap-after)',
+        ),
+      ).findLast(isFocusableVisible);
 
-    // const updatesSpan = document.createElement('span');
-    // updatesSpan.className = 'ytpa-updates';
-    // updatesLabel.appendChild(updatesSpan);
+    const focusTrapBefore = document.createElement('div');
+    focusTrapBefore.classList.add('ytpa-panel-menu-focustrap-before');
+    focusTrapBefore.tabIndex = 0;
+    focusTrapBefore.addEventListener('focus', (e) => {
+      if (menu.contains(e.relatedTarget)) {
+        getLastFocusableElement().focus();
+      } else {
+        getFirstFocusableElement().focus();
+      }
+    });
+    menu.appendChild(focusTrapBefore);
 
-    // const updatesTitle = document.createElement('b');
-    // updatesTitle.textContent = `Important changes in version ${version}:`;
-    // updatesSpan.appendChild(updatesTitle);
+    const addUpdatesListItem = (items) => {
+      const updates = document.createElement('div');
+      updates.className = 'ytp-menuitem ytpa-menuitem--updates';
+      updates.style.display = 'none';
+      updates.title = 'Click to dismiss';
+      menu.appendChild(updates);
 
-    // const updatesList = document.createElement('ul');
-    // updatesSpan.appendChild(updatesList);
+      const updatesLabel = document.createElement('div');
+      updatesLabel.className = 'ytp-menuitem-label';
+      updatesLabel.rowspan = '2';
+      updates.appendChild(updatesLabel);
 
-    // const addUpdatesListItem = (text) => {
-    //   const updatesListItem = document.createElement('li');
-    //   updatesListItem.textContent = text;
-    //   updatesList.appendChild(updatesListItem);
-    // };
+      const updatesSpan = document.createElement('span');
+      updatesSpan.className = 'ytpa-updates';
+      updatesLabel.appendChild(updatesSpan);
 
-    // addUpdatesListItem(
-    //   'The "Video: size" setting has been split into a size setting per view (small, theater, fullscreen)'
-    // );
+      const updatesTitle = document.createElement('b');
+      updatesTitle.textContent = `Changes in version ${version}:`;
+      updatesSpan.appendChild(updatesTitle);
+
+      const updatesList = document.createElement('ul');
+      updatesSpan.appendChild(updatesList);
+
+      for (const item of items) {
+        const updatesListItem = document.createElement('li');
+        updatesListItem.textContent = item;
+        updatesList.appendChild(updatesListItem);
+      }
+    };
+
+    addUpdatesListItem([
+      `Search results are clickable again`,
+      `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
+      `Colored YouTube's new 2026 design`,
+      `Restored VR/360-videos support`,
+      `Performance improvements`,
+      `See the changelog for more fixes.`,
+    ]);
 
     const warning = document.createElement('div');
     warning.className = 'ytp-menuitem ytpa-menuitem--warning';
@@ -409,7 +443,8 @@ But if this happens frequently, here are some possible causes:
     toolbar.appendChild(resetBtn);
 
     const header2 = document.createElement('div');
-    header2.className = 'ytp-menuitem ytpa-menuitem--header';
+    header2.className =
+      'ytp-menuitem ytpa-menuitem--header ytpa-menuitem--header-2';
     menu.appendChild(header2);
 
     const header2Label = document.createElement('div');
@@ -434,17 +469,14 @@ But if this happens frequently, here are some possible causes:
 
     const donateLink = document.createElement('a');
     donateLink.className = 'ytpa-donate-link';
+    donateLink.title = 'Support me via a donation';
     donateLink.href = 'https://ko-fi.com/G2G59EK8L';
     donateLink.target = '_blank';
     donateLink.rel = 'noopener';
     header2Content.appendChild(donateLink);
 
-    const donateLinkImage = document.createElement('img');
-    donateLinkImage.className = 'ytpa-donate-link__image';
-    donateLinkImage.alt = 'Support me via a donation';
-    donateLinkImage.title = 'Support me via a donation';
-    donateLinkImage.src = `${baseUrl}images/donate.svg`;
-    donateLinkImage.height = '23';
+    const donateLinkImage = createDonateSvg(23);
+    donateLinkImage.classList.add('ytpa-donate-link__image');
     donateLink.appendChild(donateLinkImage);
 
     let sectionContent;
@@ -464,31 +496,48 @@ But if this happens frequently, here are some possible causes:
       labelElems.push(document.createTextNode(setting.label));
 
       if (setting.key) {
-        labelElems.push(document.createTextNode('['));
+        labelElems.push(document.createTextNode(' '));
 
         const labelKey = document.createElement('span');
         labelKey.contentEditable = true;
         labelKey.className = 'ytpa-menuitem-key';
         labelKey.title =
-          'Click here and press a key to change the hotkey\n(Or press the escape key to disable this hotkey)';
+          'Click here and press a key to change the hotkey\n(Or to disable this hotkey press the backspace, delete or escape key)';
         labelKey.textContent = setting.key;
         labelElems.push(labelKey);
 
-        labelElems.push(document.createTextNode(']'));
+        labelElems.push(document.createTextNode(' '));
       }
 
       if (setting.questionMark) {
         const questionMark = document.createElement('a');
-        questionMark.title = setting.questionMark.title;
+        questionMark.dataset.title = setting.questionMark.title;
         questionMark.style.padding = '0 5px';
         questionMark.textContent = '?';
         if (setting.questionMark.href) {
           questionMark.href = setting.questionMark.href;
           questionMark.target = '_blank';
           questionMark.rel = 'noopener';
+          questionMark.title = 'Click for more information';
         } else {
           questionMark.href = '#';
-          questionMark.addEventListener('click', () => false);
+          questionMark.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            questionMark.classList.toggle('is-active');
+          });
+          questionMark.addEventListener('mouseenter', () => {
+            questionMark.classList.add('is-active');
+          });
+          questionMark.addEventListener('focus', () => {
+            questionMark.classList.add('is-active');
+          });
+          questionMark.addEventListener('mouseleave', () => {
+            questionMark.classList.remove('is-active');
+          });
+          questionMark.addEventListener('blur', () => {
+            questionMark.classList.remove('is-active');
+          });
         }
         labelElems.push(questionMark);
       }
@@ -507,6 +556,7 @@ But if this happens frequently, here are some possible causes:
           setting.advanced ? 'ytpa-section--advanced' : ''
         } ${setting.hdr ? 'ytpa-section--hdr' : ''}`;
         section.dataset.name = setting.name;
+        section.tabIndex = 0;
         menu.appendChild(section);
 
         const cell1 = document.createElement('div');
@@ -543,7 +593,7 @@ But if this happens frequently, here are some possible causes:
           checkbox.title = 'This setting is unavailable';
         } else {
           checkbox.title = 'Right click to reset';
-          checkbox.tabindex = '0';
+          checkbox.tabIndex = '0';
         }
         sectionContent.appendChild(checkbox);
 
@@ -580,7 +630,6 @@ But if this happens frequently, here are some possible causes:
         list.className = classes;
         list.ariaHasPopup = 'false';
         list.role = 'menuitemrange';
-        list.tabIndex = 0;
         wrapper.appendChild(list);
 
         const label = document.createElement('div');
@@ -652,11 +701,24 @@ But if this happens frequently, here are some possible causes:
             option.value = value.toString();
             option.label = label || '';
             option.textContent = option.label;
+            option.tabIndex = 0;
             datalist.appendChild(option);
           }
         }
       }
     }
+
+    const focusTrapAfter = document.createElement('div');
+    focusTrapAfter.classList.add('ytpa-panel-menu-focustrap-after');
+    focusTrapAfter.tabIndex = 0;
+    focusTrapAfter.addEventListener('focus', (e) => {
+      if (menu.contains(e.relatedTarget)) {
+        getFirstFocusableElement().focus();
+      } else {
+        getLastFocusableElement().focus();
+      }
+    });
+    menu.appendChild(focusTrapAfter);
 
     return elem;
   }
@@ -678,54 +740,54 @@ But if this happens frequently, here are some possible causes:
     this.settingsMenuBtnTooltipText = document.createElement('span');
     this.settingsMenuBtnTooltipText.className = 'ytp-tooltip-bottom-text';
     this.settingsMenuBtnTooltipText.appendChild(
-      document.createTextNode('Ambient light loading is paused.')
+      document.createTextNode(
+        `Ambient light ${this.enabled ? '& ' : ''}menu loading is paused.`,
+      ),
     );
     this.settingsMenuBtnTooltipText.appendChild(document.createElement('br'));
     this.settingsMenuBtnTooltipText.appendChild(
       document.createTextNode(
-        'Waiting for the video and page to be loaded first...'
-      )
+        'Waiting for the video and page to be loaded first...',
+      ),
     );
     settingsMenuBtnTooltipTextWrapper.prepend(this.settingsMenuBtnTooltipText);
 
     this.menuBtn.prepend(settingsMenuBtnTooltip);
     const videoPlayerElem = this.ambientlight.videoPlayerElem;
-    const ytSettingsBtn = videoPlayerElem.querySelector(
-      '.ytp-settings-button'
-    );
+    const ytSettingsBtn = videoPlayerElem.querySelector('.ytp-settings-button');
     const ytAutonavBtn = videoPlayerElem.querySelector(
-      '[data-tooltip-target-id="ytp-autonav-toggle-button"]'
+      '[data-tooltip-target-id="ytp-autonav-toggle-button"]',
     );
     const referenceBtn = ytAutonavBtn || ytSettingsBtn;
     const buttonParent = referenceBtn?.parentElement || this.menuBtnParent;
 
     if (!buttonParent?.isConnected) {
       throw new AmbientlightError(
-        'Cannot add the ambient light settings button to the YouTube player controls.'
+        'Cannot add the ambient light settings button to the YouTube player controls.',
       );
     }
 
     buttonParent.insertBefore(
       this.menuBtn,
-      referenceBtn?.parentElement === buttonParent ? referenceBtn : null
+      referenceBtn?.parentElement === buttonParent ? referenceBtn : null,
     );
     setDisplayErrorHandler(this.onError);
 
     this.menuElem = this.createMenuElement();
 
     this.updateItemElem = this.menuElem.querySelector(
-      '.ytpa-menuitem--updates'
+      '.ytpa-menuitem--updates',
     );
     if (this.updateItemElem) {
       on(this.updateItemElem, 'click', this.hideUpdatesMessage);
     }
 
     this.warningItemElem = this.menuElem.querySelector(
-      '.ytpa-menuitem--warning'
+      '.ytpa-menuitem--warning',
     );
     this.warningElem = this.warningItemElem.querySelector('.ytpa-warning');
     this.warningCloseBtn = this.warningItemElem.querySelector(
-      '.ytpa-warning-close-btn'
+      '.ytpa-warning-close-btn',
     );
     if (this.warningCloseBtn) {
       on(this.warningCloseBtn, 'click', () => this.setWarning());
@@ -735,12 +797,12 @@ But if this happens frequently, here are some possible causes:
     this.infoElem = this.infoItemElem.querySelector('.ytpa-info');
 
     const resetSettingsBtnElem = this.menuElem.querySelector(
-      '.ytpa-reset-settings-btn'
+      '.ytpa-reset-settings-btn',
     );
     on(resetSettingsBtnElem, 'click', async () => {
       if (
         !confirm(
-          'Are you sure you want to reset ALL the settings and reload the watch page?'
+          'Are you sure you want to reset ALL the settings and reload the watch page?',
         )
       )
         return;
@@ -757,13 +819,13 @@ But if this happens frequently, here are some possible causes:
     });
 
     for (const label of this.menuElem.querySelectorAll(
-      '.setting-range-datalist__label'
+      '.setting-range-datalist__label',
     )) {
       on(label, 'click', (e) => {
         const value = e.target.value;
         const name = e.target.parentNode.id.replace('snap-points-', '');
         const inputElem = this.menuElem.querySelector(
-          `${getSettingQuerySelector(name)}-range`
+          `${getSettingQuerySelector(name)}-range`,
         );
         inputElem.value = value;
         inputElem.dispatchEvent(new Event('change', { bubbles: true }));
@@ -771,7 +833,9 @@ But if this happens frequently, here are some possible causes:
     }
 
     for (const section of this.menuElem.querySelectorAll('.ytpa-section')) {
-      on(section, 'click', async () => {
+      on(section, 'click keydown', async (e) => {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+
         const name = section.getAttribute('data-name');
         const value = !this[name];
         this.set(name, value);
@@ -782,8 +846,8 @@ But if this happens frequently, here are some possible causes:
 
         const sectionContent = section.nextElementSibling;
         sectionContent.style.opacity = '';
-        let startHeight = value ? sectionContent.clientHeight ?? 0 : 0;
-        let endHeight = value ? 0 : sectionContent.clientHeight ?? 0;
+        let startHeight = value ? (sectionContent.clientHeight ?? 0) : 0;
+        let endHeight = value ? 0 : (sectionContent.clientHeight ?? 0);
         sectionContent.style.opacity = '';
         sectionContent.style.height = `${startHeight}px`;
         sectionContent.style.marginBottom = value ? '0' : '-5px';
@@ -819,11 +883,19 @@ But if this happens frequently, here are some possible causes:
       'mousemove click dblclick contextmenu touchstart touchmove touchend',
       (e) => {
         e.stopPropagation();
-      }
+      },
     );
     on(this.menuElem, 'contextmenu', (e) => {
       e.preventDefault();
     });
+    on(
+      this.menuElem,
+      'wheel',
+      (e) => {
+        e.stopPropagation();
+      },
+      { capture: true },
+    );
 
     this.menuElemParent.prepend(this.menuElem);
 
@@ -833,13 +905,13 @@ But if this happens frequently, here are some possible causes:
 
     for (const setting of SettingsConfig) {
       const settingElem = this.menuElem.querySelector(
-        getSettingQuerySelector(setting.name)
+        getSettingQuerySelector(setting.name),
       );
       if (!settingElem) continue;
 
       const keyElem = settingElem.querySelector('.ytpa-menuitem-key');
       if (keyElem) {
-        on(keyElem, 'click', (e) => {
+        on(keyElem, 'click dblclick', (e) => {
           e.stopPropagation();
           e.preventDefault();
         });
@@ -851,17 +923,31 @@ But if this happens frequently, here are some possible causes:
           sel.removeAllRanges();
           sel.addRange(range);
         });
-        on(keyElem, 'keydown keyup keypress', (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          keyElem.blur();
+        on(
+          keyElem,
+          'keydown keyup keypress',
+          (e) => {
+            if (e.key === 'Tab') return;
 
-          const key = e.key.length === 1 ? e.key?.toUpperCase() : ' ';
-          if (keyElem.textContent === key) return;
+            e.stopPropagation();
+            e.preventDefault();
+            if (e.type === 'keypress' || e.type === 'keyup') return;
 
-          keyElem.textContent = key;
-          this.setKey(setting.name, key);
-        });
+            const key = ['Backspace', 'Delete', 'Escape'].some(
+              (key) => e.key === key,
+            )
+              ? ' '
+              : e.key.length === 1
+                ? e.key?.toUpperCase()
+                : '';
+            if (key.length === 0 || keyElem.textContent === key) return;
+
+            keyElem.blur();
+            keyElem.textContent = key;
+            this.setKey(setting.name, key);
+          },
+          { capture: true },
+        );
         on(keyElem, 'blur', () => {
           // Deselect all
           const sel = window.getSelection();
@@ -871,14 +957,14 @@ But if this happens frequently, here are some possible causes:
 
       if (setting.type === 'list') {
         const inputElem = this.menuElem.querySelector(
-          `${getSettingQuerySelector(setting.name)}-range`
+          `${getSettingQuerySelector(setting.name)}-range`,
         );
         const valueElem = this.menuElem.querySelector(
-          `${getSettingQuerySelector(setting.name)}-value`
+          `${getSettingQuerySelector(setting.name)}-value`,
         );
 
         const manualInputElem = this.menuElem.querySelector(
-          `${getSettingQuerySelector(setting.name)}-manualinput`
+          `${getSettingQuerySelector(setting.name)}-manualinput`,
         );
         if (manualInputElem) {
           on(manualInputElem, 'keydown keyup keypress', (e) => {
@@ -899,20 +985,42 @@ But if this happens frequently, here are some possible causes:
 
         on(
           inputElem,
-          'change mousemove dblclick contextmenu touchmove',
+          'change mousemove dblclick contextmenu touchmove keydown',
           async (e) => {
             if (e.type === 'mousemove' && e.buttons === 0) return;
 
             let value = parseFloat(inputElem.value);
-            if (e.type === 'dblclick' || e.type === 'contextmenu') {
+            if (
+              e.type === 'keydown' &&
+              (e.key === 'ArrowLeft' ||
+                e.key === 'ArrowRight' ||
+                e.key === 'Delete')
+            ) {
+              e.stopPropagation();
+              e.preventDefault();
+              let step = parseFloat(inputElem.step) || 1;
+              if (e.shiftKey) step = step * 10;
+              if (e.key === 'ArrowLeft') {
+                value -= step;
+              } else if (e.key === 'ArrowRight') {
+                value += step;
+              }
+              inputElem.value = Math.round(parseFloat(value) * 1000) / 1000; // Fix js rounding errors (112.1 + 0.1 = 112.1999999)
+              value = parseFloat(inputElem.value); // Clamp to min/max
+            }
+            if (
+              e.type === 'dblclick' ||
+              e.type === 'contextmenu' ||
+              e.key === 'Delete'
+            ) {
               value = SettingsConfig.find(
-                (s) => s.name === setting.name
+                (s) => s.name === setting.name,
               ).default;
               if (setting.valuePoints) {
                 value = setting.valuePoints.indexOf(value);
               }
             } else if (
-              inputElem.value === inputElem.getAttribute('data-previous-value')
+              value === inputElem.getAttribute('data-previous-value')
             ) {
               return;
             }
@@ -930,7 +1038,7 @@ But if this happens frequently, here are some possible causes:
             this.set(setting.name, value);
             valueElem.textContent = this.getSettingListDisplayText(setting);
 
-            if (setting.name === 'theme') {
+            if (setting.name === 'theme' || setting.name.startsWith('theme.')) {
               this.ambientlight.theming.updateTheme(true);
               return;
             }
@@ -941,14 +1049,14 @@ But if this happens frequently, here are some possible causes:
                   value <= 5 ? 2 : value >= 42.5 ? 17 : value / 2.5;
 
                 const edgeSetting = SettingsConfig.find(
-                  (setting) => setting.name === 'edge'
+                  (setting) => setting.name === 'edge',
                 );
                 const edgeInputElem = this.menuElem.querySelector(
-                  `#setting-${edgeSetting.name}-range`
+                  `#setting-${edgeSetting.name}-range`,
                 );
                 edgeInputElem.value = edgeValue;
                 edgeInputElem.dispatchEvent(
-                  new Event('change', { bubbles: true })
+                  new Event('change', { bubbles: true }),
                 );
               }
             }
@@ -967,7 +1075,7 @@ But if this happens frequently, here are some possible causes:
                 }[setting.name];
                 if (this[controllerSetting]) {
                   const controllerInput = this.menuElem.querySelector(
-                    `#setting-${controllerSetting}`
+                    `#setting-${controllerSetting}`,
                   );
                   controllerInput.dontResetControlledSetting = true;
                   controllerInput.click();
@@ -1033,7 +1141,7 @@ But if this happens frequently, here are some possible causes:
                 }
               } else {
                 const defaultValue = SettingsConfig.find(
-                  (s) => s.name === 'framerateLimit'
+                  (s) => s.name === 'framerateLimit',
                 ).default;
                 if (this['framerateLimit'] !== defaultValue) {
                   this.set('framerateLimit', defaultValue, true);
@@ -1065,6 +1173,7 @@ But if this happens frequently, here are some possible causes:
             }
 
             if (setting.name === 'spread' || setting.name === 'blur2') {
+              this.ambientlight.updateHiddenBehindVideo();
               if (this.ambientlight.chromiumBugVideoJitterWorkaround?.update)
                 this.ambientlight.chromiumBugVideoJitterWorkaround.update();
             }
@@ -1095,7 +1204,8 @@ But if this happens frequently, here are some possible causes:
 
             this.ambientlight.sizesChanged = true;
             await this.ambientlight.optionalFrame(true);
-          }
+          },
+          { capture: true },
         );
       } else if (setting.type === 'checkbox') {
         on(settingElem, 'dblclick contextmenu click', async (e) => {
@@ -1144,6 +1254,7 @@ But if this happens frequently, here are some possible causes:
               'enableInPictureInPicture',
               'enableInEmbed',
               'enableInVRVideos',
+              'enableWhileDischarging',
             ].some((name) => name === setting.name)
           ) {
             if (setting.name !== 'webGL') this.set(setting.name, value);
@@ -1154,7 +1265,7 @@ But if this happens frequently, here are some possible causes:
 
           if (
             ['chromiumBugVideoJitterWorkaround'].some(
-              (name) => name === setting.name
+              (name) => name === setting.name,
             )
           ) {
             this.ambientlight.applyChromiumBugVideoJitterWorkaround();
@@ -1162,14 +1273,14 @@ But if this happens frequently, here are some possible causes:
 
           if (
             ['chromiumDirectVideoOverlayWorkaround'].some(
-              (name) => name === setting.name
+              (name) => name === setting.name,
             )
           ) {
             this.ambientlight.applyChromiumBugDirectVideoOverlayWorkaround();
           }
           if (
             ['detectVideoFillScaleEnabled'].some(
-              (name) => name === setting.name
+              (name) => name === setting.name,
             )
           ) {
             this.displayBezel(setting.key, !value);
@@ -1188,16 +1299,16 @@ But if this happens frequently, here are some possible causes:
                 detectVerticalBarSizeEnabled: 'verticalBarsClipPercentage',
               }[setting.name];
               const percentageSetting = SettingsConfig.find(
-                (setting) => setting.name === controlledSettingName
+                (setting) => setting.name === controlledSettingName,
               );
               const percentageInputElem = this.menuElem.querySelector(
-                `#setting-${percentageSetting.name}-range`
+                `#setting-${percentageSetting.name}-range`,
               );
               if (percentageInputElem.value != percentageSetting.default) {
                 percentageInputElem.dontResetControllerSetting = true;
                 percentageInputElem.value = percentageSetting.default;
                 percentageInputElem.dispatchEvent(
-                  new Event('change', { bubbles: true })
+                  new Event('change', { bubbles: true }),
                 );
                 return;
               }
@@ -1215,6 +1326,10 @@ But if this happens frequently, here are some possible causes:
             this.enabled
           ) {
             this.ambientlight.updateLayoutPerformanceImprovements();
+          }
+
+          if (setting.name === 'enableWhileDischarging') {
+            this.ambientlight.updateChargingListener();
           }
 
           const html = document.documentElement;
@@ -1243,7 +1358,7 @@ But if this happens frequently, here are some possible causes:
               this.resetFrameFading();
             } else {
               const defaultValue = SettingsConfig.find(
-                (s) => s.name === 'framerateLimit'
+                (s) => s.name === 'framerateLimit',
               ).default;
               if (this['framerateLimit'] !== defaultValue) {
                 this.set('framerateLimit', defaultValue, true);
@@ -1292,11 +1407,11 @@ But if this happens frequently, here are some possible causes:
           if (setting.name === 'advancedSettings') {
             if (value) {
               this.menuElem.classList.add(
-                'ytpa-ambientlight-settings-menu--advanced'
+                'ytpa-ambientlight-settings-menu--advanced',
               );
             } else {
               this.menuElem.classList.remove(
-                'ytpa-ambientlight-settings-menu--advanced'
+                'ytpa-ambientlight-settings-menu--advanced',
               );
             }
             this.updateVisibility();
@@ -1319,9 +1434,13 @@ But if this happens frequently, here are some possible causes:
             }
           }
 
+          if (setting.name === 'fixedPosition') {
+            this.ambientlight.updateHiddenBehindVideo();
+          }
+
           if (
             ['surroundingContentTextAndBtnOnly', 'fixedPosition'].some(
-              (name) => name === setting.name
+              (name) => name === setting.name,
             )
           ) {
             this.ambientlight.updateStyles();
@@ -1348,7 +1467,7 @@ But if this happens frequently, here are some possible causes:
       document,
       'visibilitychange',
       this.handleDocumentVisibilityChange,
-      false
+      false,
     );
   }
 
@@ -1392,29 +1511,30 @@ But if this happens frequently, here are some possible causes:
 
     const xmlns = 'http://www.w3.org/2000/svg';
     const is2020PlayerUI = !!document.querySelector(
-      '.ytp-settings-button svg[viewBox="0 0 36 36"]'
+      '.ytp-settings-button svg[viewBox="0 0 36 36"]',
     );
     const is2025PlayerUI = !!document.querySelector(
-      '.ytp-settings-button svg[viewBox="0 0 24 24"]'
+      '.ytp-settings-button svg[viewBox="0 0 24 24"]',
     );
     if (!is2020PlayerUI && !is2025PlayerUI) {
       const error = new AmbientlightError('Updated player (controls) UI');
       const settingsMenuBtnParentSelector = [
         '.html5-video-player .ytp-right-controls',
         '.html5-video-player .ytp-chrome-controls > *:last-child',
+        '.html5-video-player .ytp-chrome-controls',
       ].join(', ');
       error.details = {
         controlsHTML: document.querySelector(settingsMenuBtnParentSelector)
-          ?.outerHTML,
+          ?.innerHTML,
       };
-      ErrorReporter.captureException(error);
+      catchError(error);
     }
 
     const svgElem = document.createElementNS(xmlns, 'svg');
     svgElem.setAttributeNS(
       null,
       'viewBox',
-      is2025PlayerUI ? '0 0 24 24' : '0 0 36 36'
+      is2025PlayerUI ? '0 0 24 24' : '0 0 36 36',
     );
     svgElem.setAttributeNS(null, 'height', is2025PlayerUI ? '24' : '100%');
     svgElem.setAttributeNS(null, 'width', is2025PlayerUI ? '24' : '100%');
@@ -1439,7 +1559,7 @@ But if this happens frequently, here are some possible causes:
       'd',
       is2025PlayerUI
         ? 'M12.84 1H11.15C10.72 .99 10.30 1.14 9.95 1.40C9.60 1.66 9.35 2.02 9.23 2.44L9.19 2.61C9.11 3.00 8.96 3.38 8.73 3.71C8.51 4.04 8.22 4.33 7.89 4.55L7.75 4.64C7.37 4.85 6.96 4.98 6.53 5.02C6.11 5.06 5.68 5.01 5.27 4.87C4.86 4.73 4.42 4.73 4.00 4.86C3.59 5.00 3.23 5.26 2.99 5.62L2.89 5.77L2.05 7.23C1.82 7.63 1.73 8.10 1.81 8.55C1.88 9.01 2.12 9.43 2.47 9.73L2.58 9.84C3.15 10.39 3.50 11.15 3.50 12L3.49 12.16C3.47 12.56 3.37 12.95 3.19 13.31C3.01 13.67 2.77 13.99 2.47 14.26C2.12 14.56 1.88 14.98 1.81 15.43C1.73 15.89 1.82 16.36 2.05 16.76L2.89 18.22L2.99 18.37C3.24 18.73 3.59 18.99 4.01 19.13C4.42 19.26 4.86 19.26 5.27 19.12L5.42 19.07C5.81 18.96 6.21 18.93 6.61 18.98C7.01 19.03 7.40 19.15 7.75 19.36L7.89 19.44C8.22 19.66 8.51 19.95 8.73 20.28C8.96 20.61 9.11 20.99 9.19 21.38C9.28 21.84 9.52 22.24 9.88 22.54C10.24 22.83 10.69 23.00 11.15 23H12.84C13.30 23.00 13.75 22.83 14.11 22.54C14.47 22.24 14.71 21.84 14.80 21.38C14.89 20.96 15.06 20.56 15.31 20.21C15.55 19.86 15.88 19.57 16.25 19.36L16.39 19.28C16.75 19.10 17.14 18.99 17.54 18.96C17.94 18.94 18.34 18.99 18.72 19.12L18.89 19.17C19.31 19.27 19.75 19.24 20.15 19.07C20.55 18.90 20.88 18.60 21.10 18.23L21.95 16.76C22.18 16.36 22.26 15.89 22.19 15.43C22.11 14.98 21.88 14.56 21.53 14.26C21.23 13.99 20.98 13.67 20.80 13.31C20.63 12.95 20.52 12.56 20.50 12.16L20.50 12C20.50 11.57 20.59 11.14 20.77 10.75C20.94 10.36 21.20 10.01 21.53 9.73C21.88 9.43 22.11 9.01 22.19 8.55C22.26 8.10 22.18 7.63 21.95 7.23L21.10 5.76C20.88 5.39 20.55 5.09 20.15 4.92C19.76 4.75 19.31 4.72 18.89 4.82L18.72 4.87C18.34 5.00 17.94 5.05 17.54 5.03C17.14 5.00 16.75 4.89 16.4 4.71L16.25 4.63C15.88 4.42 15.56 4.13 15.31 3.78C15.06 3.43 14.89 3.03 14.80 2.61C14.71 2.15 14.47 1.74 14.11 1.45C13.75 1.16 13.30 .99 12.84 1ZM11.15 3H12.84C12.98 3.70 13.26 4.36 13.68 4.94C14.09 5.52 14.63 6.01 15.25 6.37C15.87 6.72 16.55 6.94 17.26 7.01C17.97 7.08 18.69 6.99 19.37 6.76L20.21 8.23C19.67 8.69 19.24 9.27 18.94 9.92C18.65 10.57 18.50 11.28 18.5 12C18.50 12.71 18.65 13.42 18.95 14.07C19.24 14.72 19.67 15.29 20.21 15.76L19.37 17.23C18.69 16.99 17.97 16.91 17.26 16.98C16.55 17.05 15.86 17.27 15.25 17.63C14.63 17.98 14.09 18.47 13.68 19.05C13.26 19.63 12.98 20.29 12.84 21H11.15C11.01 20.29 10.73 19.63 10.31 19.05C9.90 18.47 9.36 17.98 8.75 17.62C8.13 17.27 7.44 17.05 6.73 16.98C6.02 16.91 5.30 16.99 4.62 17.23L3.78 15.76C4.32 15.29 4.75 14.71 5.05 14.06C5.34 13.41 5.49 12.71 5.5 12C5.50 11.28 5.34 10.57 5.05 9.92C4.75 9.27 4.32 8.69 3.78 8.23L4.62 6.76C5.30 7.00 6.02 7.08 6.73 7.01C7.44 6.94 8.13 6.72 8.75 6.37C9.36 6.01 9.90 5.52 10.31 4.94C10.73 4.36 11.01 3.70 11.15 3ZM12.00 8C10.94 8 9.92 8.42 9.17 9.17C8.42 9.92 8.00 10.93 8.00 12C8.00 13.06 8.42 14.07 9.17 14.82C9.92 15.57 10.94 16 12.00 16C13.06 16 14.08 15.57 14.83 14.82C15.58 14.07 16.00 13.06 16.00 12C16.00 10.93 15.58 9.92 14.83 9.17C14.08 8.42 13.06 8 12.00 8ZM12.00 10H12L12.20 10.01C12.69 10.06 13.15 10.29 13.48 10.65C13.81 11.02 14.00 11.50 14 12L13.99 12.20C13.95 12.58 13.80 12.95 13.55 13.25C13.31 13.55 12.98 13.78 12.62 13.90C12.25 14.02 11.85 14.03 11.48 13.93C11.11 13.83 10.77 13.62 10.51 13.34C10.25 13.05 10.08 12.69 10.02 12.31C9.96 11.93 10.01 11.54 10.17 11.18C10.32 10.83 10.58 10.53 10.91 10.32C11.23 10.11 11.61 10.00 12 10'
-        : 'm 23.94,18.78 c .03,-0.25 .05,-0.51 .05,-0.78 0,-0.27 -0.02,-0.52 -0.05,-0.78 l 1.68,-1.32 c .15,-0.12 .19,-0.33 .09,-0.51 l -1.6,-2.76 c -0.09,-0.17 -0.31,-0.24 -0.48,-0.17 l -1.99,.8 c -0.41,-0.32 -0.86,-0.58 -1.35,-0.78 l -0.30,-2.12 c -0.02,-0.19 -0.19,-0.33 -0.39,-0.33 l -3.2,0 c -0.2,0 -0.36,.14 -0.39,.33 l -0.30,2.12 c -0.48,.2 -0.93,.47 -1.35,.78 l -1.99,-0.8 c -0.18,-0.07 -0.39,0 -0.48,.17 l -1.6,2.76 c -0.10,.17 -0.05,.39 .09,.51 l 1.68,1.32 c -0.03,.25 -0.05,.52 -0.05,.78 0,.26 .02,.52 .05,.78 l -1.68,1.32 c -0.15,.12 -0.19,.33 -0.09,.51 l 1.6,2.76 c .09,.17 .31,.24 .48,.17 l 1.99,-0.8 c .41,.32 .86,.58 1.35,.78 l .30,2.12 c .02,.19 .19,.33 .39,.33 l 3.2,0 c .2,0 .36,-0.14 .39,-0.33 l .30,-2.12 c .48,-0.2 .93,-0.47 1.35,-0.78 l 1.99,.8 c .18,.07 .39,0 .48,-0.17 l 1.6,-2.76 c .09,-0.17 .05,-0.39 -0.09,-0.51 l -1.68,-1.32 0,0 z m -5.94,2.01 c -1.54,0 -2.8,-1.25 -2.8,-2.8 0,-1.54 1.25,-2.8 2.8,-2.8 1.54,0 2.8,1.25 2.8,2.8 0,1.54 -1.25,2.8 -2.8,2.8 l 0,0 z'
+        : 'm 23.94,18.78 c .03,-0.25 .05,-0.51 .05,-0.78 0,-0.27 -0.02,-0.52 -0.05,-0.78 l 1.68,-1.32 c .15,-0.12 .19,-0.33 .09,-0.51 l -1.6,-2.76 c -0.09,-0.17 -0.31,-0.24 -0.48,-0.17 l -1.99,.8 c -0.41,-0.32 -0.86,-0.58 -1.35,-0.78 l -0.30,-2.12 c -0.02,-0.19 -0.19,-0.33 -0.39,-0.33 l -3.2,0 c -0.2,0 -0.36,.14 -0.39,.33 l -0.30,2.12 c -0.48,.2 -0.93,.47 -1.35,.78 l -1.99,-0.8 c -0.18,-0.07 -0.39,0 -0.48,.17 l -1.6,2.76 c -0.10,.17 -0.05,.39 .09,.51 l 1.68,1.32 c -0.03,.25 -0.05,.52 -0.05,.78 0,.26 .02,.52 .05,.78 l -1.68,1.32 c -0.15,.12 -0.19,.33 -0.09,.51 l 1.6,2.76 c .09,.17 .31,.24 .48,.17 l 1.99,-0.8 c .41,.32 .86,.58 1.35,.78 l .30,2.12 c .02,.19 .19,.33 .39,.33 l 3.2,0 c .2,0 .36,-0.14 .39,-0.33 l .30,-2.12 c .48,-0.2 .93,-0.47 1.35,-0.78 l 1.99,.8 c .18,.07 .39,0 .48,-0.17 l 1.6,-2.76 c .09,-0.17 .05,-0.39 -0.09,-0.51 l -1.68,-1.32 0,0 z m -5.94,2.01 c -1.54,0 -2.8,-1.25 -2.8,-2.8 0,-1.54 1.25,-2.8 2.8,-2.8 1.54,0 2.8,1.25 2.8,2.8 0,1.54 -1.25,2.8 -2.8,2.8 l 0,0 z',
     );
 
     svgElem.appendChild(pathElem);
@@ -1465,7 +1585,7 @@ But if this happens frequently, here are some possible causes:
 
   resetFrameFading() {
     const frameFadingDefaultValue = SettingsConfig.find(
-      (s) => s.name === 'frameFading'
+      (s) => s.name === 'frameFading',
     )?.default;
     if (this['frameFading'] === frameFadingDefaultValue) return;
 
@@ -1489,16 +1609,18 @@ But if this happens frequently, here are some possible causes:
   }
 
   reloadPage() {
+    if (!globalThis.location) return;
+
     const search = new URLSearchParams(location.search);
     const time = Math.max(
       0,
-      Math.floor(this.ambientlight.videoElem?.currentTime || 0) - 2
+      Math.floor(this.ambientlight.videoElem?.currentTime || 0) - 2,
     );
     time ? search.set('t', time) : search.delete('t');
     history.replaceState(
       null,
       null,
-      `${location.pathname}?${search.toString()}`
+      `${location.pathname}?${search.toString()}`,
     );
     location.reload();
   }
@@ -1538,9 +1660,13 @@ But if this happens frequently, here are some possible causes:
     if (setting.name === 'frameFading') {
       return this.frameFadingValueToDuration(value);
     }
-    if (setting.name === 'theme' || setting.name === 'enableInViews') {
+    if (
+      setting.name === 'theme' ||
+      setting.name.startsWith('theme.') ||
+      setting.name === 'enableInViews'
+    ) {
       const snapPoint = setting.snapPoints.find(
-        (point) => point.value === value
+        (point) => point.value === value,
       );
       return snapPoint?.hiddenLabel || snapPoint?.label;
     }
@@ -1575,15 +1701,34 @@ But if this happens frequently, here are some possible causes:
 
     if (this.ambientlight.videoPlayerElem) {
       this.ambientlight.videoPlayerElem.classList.add(
-        'ytp-ambientlight-settings-shown'
+        'ytp-ambientlight-settings-shown',
       );
     }
 
-    on(document.body, 'click', this.onCloseMenu, { capture: true });
+    on(document, 'click', this.onCloseMenu, { capture: true });
+    on(window, 'keydown', this.onMenuEscape, { capture: true });
+    on(window, 'focusin', this.onUnfocusMenu, { capture: true });
 
     setTimeout(() => {
       this.scrollToWarning();
+      this.menuElem.focus();
     }, 100);
+  };
+
+  onMenuEscape = (e) => {
+    if (e.key !== 'Escape') return;
+
+    e.stopPropagation();
+    e.preventDefault();
+
+    this.menuBtn.focus();
+    this.onCloseMenu();
+  };
+
+  onUnfocusMenu = async (e) => {
+    // Let any click events fire first
+    await new Promise((r) => setTimeout(r, 500));
+    this.onCloseMenu({ target: e.target });
   };
 
   onCloseMenu = (e) => {
@@ -1592,9 +1737,21 @@ But if this happens frequently, here are some possible causes:
       this.menuElem.classList.contains('fade-out');
     if (!isOpen) return;
 
-    if (this.menuElem === e.target || this.menuElem.contains(e.target)) return;
+    if (e && (this.menuElem === e.target || this.menuElem.contains(e.target)))
+      return;
 
-    e.stopPropagation();
+    // Prevent play/pause on click on video element
+    if (
+      e &&
+      [
+        'html5-video-player',
+        'html5-video-container',
+        'html5-main-video',
+        'ytp-player-content',
+      ].some((className) => e.target.classList?.contains?.(className))
+    ) {
+      e.stopPropagation?.();
+    }
 
     this.menuOnCloseScrollBottom = !this.menuElem.scrollTop
       ? -1
@@ -1615,11 +1772,13 @@ But if this happens frequently, here are some possible causes:
 
     if (this.ambientlight.videoPlayerElem) {
       this.ambientlight.videoPlayerElem.classList.remove(
-        'ytp-ambientlight-settings-shown'
+        'ytp-ambientlight-settings-shown',
       );
     }
 
-    off(document.body, 'click', this.onCloseMenu);
+    off(document, 'click', this.onCloseMenu);
+    off(window, 'keydown', this.onMenuEscape);
+    off(window, 'focusin', this.onUnfocusMenu);
 
     this.hideUpdatesBadge();
   };
@@ -1735,7 +1894,7 @@ But if this happens frequently, here are some possible causes:
         'vibrance',
         'frameFading',
         'flickerReduction',
-        'fixedPosition',
+        'chromiumBugVideoJitterWorkaround',
       ],
       visible: () => this.webGL,
     },
@@ -1767,35 +1926,41 @@ But if this happens frequently, here are some possible causes:
       visible: () => this.ambientlight.view === VIEW_THEATER,
     },
     {
-      names: [`videoScale.${VIEW_FULLSCREEN}`],
+      names: [`videoScale.${VIEW_FULLSCREEN}`, `theme.${VIEW_FULLSCREEN}`],
       visible: () => this.ambientlight.view === VIEW_FULLSCREEN,
+    },
+    {
+      names: [`theme`],
+      visible: () => this.ambientlight.view !== VIEW_FULLSCREEN,
     },
   ];
   updateVisibility() {
     for (const setting of this.controlledSettings) {
       if (
         !SettingsConfig.find(
-          (settingConfig) => settingConfig.name === setting.name
+          (settingConfig) => settingConfig.name === setting.name,
         )
       )
         continue; // Skip removed settings
 
       const valueElem = this.menuElem.querySelector(
         `${getSettingQuerySelector(
-          setting.name
-        )}.ytp-menuitem, ${getSettingQuerySelector(setting.name)} .ytp-menuitem`
+          setting.name,
+        )}.ytp-menuitem, ${getSettingQuerySelector(setting.name)} .ytp-menuitem`,
       );
+      if (!valueElem) return;
+
       const controlledByName = setting.controllers.find((name) => this[name]);
       const controlledByLabel = SettingsConfig.find(
         (setting) =>
           setting.name === controlledByName &&
-          (this.advancedSettings || !setting.advanced)
+          (this.advancedSettings || !setting.advanced),
       )?.label;
       if (controlledByLabel) {
         valueElem.classList.add('is-controlled-by-setting');
         valueElem.setAttribute(
           'title',
-          `Controlled by the "${controlledByLabel}" setting.\nManually adjusting this setting will turn off "${controlledByLabel}"`
+          `Controlled by the "${controlledByLabel}" setting.\nManually adjusting this setting will turn off "${controlledByLabel}"`,
         );
       } else {
         valueElem.classList.remove('is-controlled-by-setting');
@@ -1807,7 +1972,7 @@ But if this happens frequently, here are some possible causes:
     for (const optionalGroup of this.optionalSettings) {
       const optionalSettings = optionalGroup.names
         .map((name) =>
-          this.menuElem.querySelector(getSettingQuerySelector(name))
+          this.menuElem.querySelector(getSettingQuerySelector(name)),
         )
         .filter((setting) => setting);
       const visible = optionalGroup.visible();
@@ -1885,7 +2050,7 @@ But if this happens frequently, here are some possible causes:
     const clear = value === undefined;
     if (clear)
       value = SettingsConfig.find(
-        (setting) => setting.name === name
+        (setting) => setting.name === name,
       )?.defaultValue;
 
     const changed = this[name] !== value;
@@ -1910,26 +2075,26 @@ But if this happens frequently, here are some possible causes:
       SettingsConfig.find((setting) => setting.name === name) || {};
     if (setting.type === 'checkbox') {
       const checkboxInput = this.menuElem.querySelector(
-        getSettingQuerySelector(name)
+        getSettingQuerySelector(name),
       );
       if (checkboxInput) {
         checkboxInput.setAttribute(
           'aria-checked',
-          this[name] ? 'true' : 'false'
+          this[name] ? 'true' : 'false',
         );
       }
     } else if (setting.type === 'list') {
       const rangeInput = this.menuElem.querySelector(
-        `${getSettingQuerySelector(name)}-range`
+        `${getSettingQuerySelector(name)}-range`,
       );
       if (rangeInput) {
         rangeInput.value = this.getInputRangeValue(name);
         rangeInput.setAttribute('data-previous-value', rangeInput.value);
         this.menuElem.querySelector(
-          `${getSettingQuerySelector(name)}-value`
+          `${getSettingQuerySelector(name)}-value`,
         ).textContent = this.getSettingListDisplayText(setting);
         const manualInput = this.menuElem.querySelector(
-          `${getSettingQuerySelector(name)}-manualinput`
+          `${getSettingQuerySelector(name)}-manualinput`,
         );
         if (manualInput) {
           manualInput.value = rangeInput.value;
@@ -1949,7 +2114,8 @@ But if this happens frequently, here are some possible causes:
   }
 
   clickUI(name) {
-    this.menuElem.querySelector(getSettingQuerySelector(name)).click();
+    const elem = this.menuElem.querySelector(getSettingQuerySelector(name));
+    if (elem) elem.click();
   }
 
   processStorageEntry(name, value) {
@@ -1993,7 +2159,7 @@ But if this happens frequently, here are some possible causes:
         delete this.saveStorageEntryTimeout;
         this.flushPendingStorageEntries();
       }.bind(this),
-      500
+      500,
     );
   }
 
@@ -2007,32 +2173,31 @@ But if this happens frequently, here are some possible causes:
         await storage.set(
           `setting-${name}`,
           this.pendingStorageEntries[name],
-          true
+          true,
         );
         delete this.pendingStorageEntries[name];
       }
     } catch (ex) {
       if (ex.message.includes('QuotaExceededError')) {
         this.setWarning(
-          'The changes could not be saved because the settings have changed too often.\nWait a few seconds...'
+          'The changes could not be saved because the settings have changed too often.\nWait a few seconds...',
         );
         return;
       }
 
       if (ex.message === 'uninstalled') {
         this.setWarning(
-          'The changes could not be saved because the extension has been updated.\nRefresh the webpage to reload the updated extension.'
+          'The changes could not be saved because the extension has been updated.\nRefresh the webpage to load the updated extension.',
         );
         return;
       }
 
-      if (ex.message !== 'An unexpected error occurred')
-        ErrorReporter.captureException(ex);
+      if (ex.message !== 'An unexpected error occurred') catchError(ex);
 
       this.logStorageWarningOnce(
         `Failed to save settings ${JSON.stringify(
-          this.pendingStorageEntries
-        )}: ${ex.message}`
+          this.pendingStorageEntries,
+        )}: ${ex.message}`,
       );
     }
   }
@@ -2047,13 +2212,13 @@ But if this happens frequently, here are some possible causes:
   getKeys = () => ({
     enabled: SettingsConfig.find((setting) => setting.name === 'enabled').key,
     detectHorizontalBarSizeEnabled: SettingsConfig.find(
-      (setting) => setting.name === 'detectHorizontalBarSizeEnabled'
+      (setting) => setting.name === 'detectHorizontalBarSizeEnabled',
     ).key,
     detectVerticalBarSizeEnabled: SettingsConfig.find(
-      (setting) => setting.name === 'detectVerticalBarSizeEnabled'
+      (setting) => setting.name === 'detectVerticalBarSizeEnabled',
     ).key,
     detectVideoFillScaleEnabled: SettingsConfig.find(
-      (setting) => setting.name === 'detectVideoFillScaleEnabled'
+      (setting) => setting.name === 'detectVideoFillScaleEnabled',
     ).key,
   });
 
@@ -2132,7 +2297,7 @@ But if this happens frequently, here are some possible causes:
         "Ambient light has been updated with new settings\nClick to see what's new";
       this.showingUpdatesMessage = true;
     } catch (ex) {
-      ErrorReporter.captureException(ex);
+      catchError(ex);
     }
   };
 

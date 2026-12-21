@@ -1,12 +1,9 @@
+import {
+  appendErrorStack,
+  catchError,
+  wrapErrorHandler,
+} from './errors/generic';
 import { getBrowser } from './utils';
-export const uuidv4 = () => {
-  return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
-    (
-      c ^
-      (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))
-    ).toString(16)
-  );
-};
 
 export const waitForDomElement = (check, container, timeout) =>
   new Promise((resolve, reject) => {
@@ -22,7 +19,7 @@ export const waitForDomElement = (check, container, timeout) =>
           observer.disconnect();
           resolve();
         }.bind(this),
-        true
+        true,
       );
       if (timeout) {
         timeoutId = setTimeout(() => {
@@ -38,61 +35,6 @@ export const waitForDomElement = (check, container, timeout) =>
     }
   });
 
-let errorHandler = (ex) => {
-  console.error(ex);
-};
-export const setErrorHandler = (handler) => {
-  errorHandler = handler;
-};
-
-let displayErrorHandler;
-export const setDisplayErrorHandler = (handler) => {
-  displayErrorHandler = handler;
-};
-
-const wrapErrorHandlerHandleError = (stack, ex, reportOnce, reported) => {
-  if (reportOnce) {
-    if (reported.includes(ex.message)) return;
-    reported.push(ex.message);
-  }
-  appendErrorStack(stack, ex);
-  if (errorHandler) errorHandler(ex);
-  if (displayErrorHandler) displayErrorHandler(ex);
-};
-
-const withErrorHandler = (callback, reportOnce, stack, reported) => {
-  const callbackName = callback.name || 'anonymous';
-  const container = {
-    [callbackName]: (...args) => {
-      try {
-        return callback(...args);
-      } catch (ex) {
-        wrapErrorHandlerHandleError(stack, ex, reportOnce, reported);
-      }
-    },
-  };
-  return container[callbackName];
-};
-
-const withAsyncErrorHandler = (callback, reportOnce, stack, reported) => {
-  const callbackName = callback.name || 'anonymous';
-  const container = {
-    [callbackName]: async (...args) => {
-      try {
-        return await callback(...args);
-      } catch (ex) {
-        wrapErrorHandlerHandleError(stack, ex, reportOnce, reported);
-      }
-    },
-  };
-  return container[callbackName];
-};
-
-export const wrapErrorHandler = (callback, reportOnce = false) =>
-  (callback.constructor.name === 'AsyncFunction'
-    ? withAsyncErrorHandler
-    : withErrorHandler)(callback, reportOnce, new Error().stack, []);
-
 export const setTimeout = (handler, timeout) => {
   return globalThis.setTimeout(wrapErrorHandler(handler), timeout);
 };
@@ -100,9 +42,9 @@ export const setTimeout = (handler, timeout) => {
 const eventListenerCallbacks = [];
 export function on(elem, eventNames, callback, options, reportOnce = false) {
   try {
-    const stack = new Error().stack;
+    const stackHolder = new Error();
     const callbacksName = `on_${eventNames.split(' ').join('_')}`;
-    let reported = [];
+    let reported = reportOnce ? [] : undefined;
     const namedCallbacks = {
       [callbacksName]: async (...args) => {
         try {
@@ -114,8 +56,9 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
           }
 
           const e = args.length ? args[0] : {};
-          const type =
-            e.type === 'keydown' ? `${e.type} keyCode: ${e.keyCode}` : e.type;
+          const type = e.type?.startsWith('key')
+            ? `${e.type} key: ${e.key}`
+            : e.type;
           ex.message = `${ex.message} \nOn event: ${type}`;
 
           try {
@@ -166,8 +109,8 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
             reportOnce,
           };
 
-          appendErrorStack(stack, ex);
-          if (errorHandler) errorHandler(ex);
+          appendErrorStack(stackHolder.stack, ex);
+          catchError(ex);
         }
       },
     };
@@ -178,7 +121,7 @@ export function on(elem, eventNames, callback, options, reportOnce = false) {
       (e) =>
         e.args.elem === elem &&
         e.args.callback === callback &&
-        JSON.stringify(e.args.options) === JSON.stringify(options)
+        JSON.stringify(e.args.options) === JSON.stringify(options),
     );
 
     for (const eventName of eventNamesList) {
@@ -238,26 +181,26 @@ export function off(elem, eventNames, callback) {
         (e) =>
           e.args.elem === elem &&
           e.args.callback === callback &&
-          e.args.eventNamesList.includes(eventName)
+          e.args.eventNamesList.includes(eventName),
       );
       if (!eventListenerCallback) continue;
 
       eventListenerCallback.args.eventNamesList.splice(
         eventListenerCallback.args.eventNamesList.indexOf(eventName),
-        1
+        1,
       );
 
       if (eventListenerCallback.args.eventNamesList.length === 0) {
         eventListenerCallbacks.splice(
           eventListenerCallbacks.indexOf(eventListenerCallback),
-          1
+          1,
         );
       }
 
       elem.removeEventListener(
         eventName,
         eventListenerCallback.callback,
-        eventListenerCallback.args.options
+        eventListenerCallback.args.options,
       );
     }
   } catch (ex) {
@@ -290,20 +233,18 @@ const colorSpace =
   // globalThis.matchMedia('(color-gamut: rec2020)').matches
   //   ? 'rec2020'
   //   : (
-  globalThis.matchMedia('(color-gamut: p3)').matches ? 'display-p3' : 'srgb';
+  globalThis.matchMedia?.('(color-gamut: p3)')?.matches ? 'display-p3' : 'srgb';
 //  )
 
 const extendedColorSpace =
   // rec2020 in canvas is not yet supported
-  globalThis.matchMedia('(color-gamut: rec2020)').matches
+  globalThis.matchMedia?.('(color-gamut: rec2020)')?.matches
     ? 'rec2020'
-    : globalThis.matchMedia('(color-gamut: p3)').matches
-    ? 'display-p3'
-    : 'srgb';
+    : globalThis.matchMedia?.('(color-gamut: p3)')?.matches
+      ? 'display-p3'
+      : 'srgb';
 
 export const ctxOptions = {
-  // alpha: false, // Decreases performance on some platforms
-  // desynchronized: true,
   imageSmoothingQuality: 'low',
   colorSpace,
   extendedColorSpace,
@@ -341,27 +282,10 @@ export function requestIdleCallback(callback, options, reportOnce = false) {
   return globalThis.requestIdleCallback
     ? globalThis.requestIdleCallback(
         wrapErrorHandler(callback, reportOnce),
-        options
+        options,
       )
     : globalThis.setTimeout(wrapErrorHandler(callback, reportOnce), 1); // Safari (not supported but there are users that try)
 }
-
-export const appendErrorStack = (stack, ex) => {
-  try {
-    const stackToAppend = stack?.substring(stack?.indexOf('\n') + 1);
-    const stackToSearch = stackToAppend?.substring(
-      stackToAppend?.indexOf('\n') + 1
-    ); // The first line in the stack trace can contain an extra function name
-    const alreadyContainsStack =
-      (ex?.stack || ex?.message || ex?.toString())?.indexOf(stackToSearch) !==
-      -1;
-    if (!alreadyContainsStack) {
-      ex.stack = `${ex.stack || ex.message || ex.toString()}\n${stackToAppend}`;
-    }
-  } catch (ex) {
-    console.warn(ex);
-  }
-};
 
 let _supportsWebGL;
 export const supportsWebGL = () => {
@@ -383,7 +307,7 @@ export const supportsColorMix = () => {
   if (_supportsColorMix === undefined) {
     try {
       _supportsColorMix = CSS.supports(
-        'background-color: color-mix(in srgb, #000 0%, #000)'
+        'background-color: color-mix(in srgb, #000 0%, #000)',
       );
     } catch {
       _supportsColorMix = false;
@@ -392,11 +316,20 @@ export const supportsColorMix = () => {
   return _supportsColorMix;
 };
 
-export const isWatchPageUrl = () =>
-  ['/watch', '/live/'].some((path) => location.pathname.startsWith(path)) ||
-  isEmbedPageUrl();
+const getPathname = () => globalThis.location?.pathname ?? '';
 
-export const isEmbedPageUrl = () => location.pathname?.startsWith('/embed/');
+export const isEmbedPageUrl = getPathname().startsWith('/embed/');
+
+export const isWatchPageUrl = (() => {
+  const watchUrls = ['/watch', '/live/'];
+  return () => {
+    const pathname = getPathname();
+    for (const watchUrl of watchUrls) {
+      if (pathname.startsWith(watchUrl)) return true;
+    }
+    return pathname.startsWith('/embed/');
+  };
+})();
 
 export const getCookie = async (name) =>
   globalThis.cookieStore
@@ -418,9 +351,9 @@ export const networkStateToString = (value) =>
     1: 'NETWORK_IDLE',
     2: 'NETWORK_LOADING',
     3: 'NETWORK_NO_SOURCE',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const readyStateToString = (value) =>
   (({
@@ -429,9 +362,9 @@ export const readyStateToString = (value) =>
     2: 'HAVE_CURRENT_DATA',
     3: 'HAVE_FUTURE_DATA',
     4: 'HAVE_ENOUGH_DATA',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const mediaErrorToString = (value) =>
   (({
@@ -439,9 +372,9 @@ export const mediaErrorToString = (value) =>
     2: 'MEDIA_ERR_NETWORK',
     3: 'MEDIA_ERR_DECODE',
     4: 'MEDIA_ERR_SRC_NOT_SUPPORTED',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
 export const webGLErrorToString = (value) =>
   (({
@@ -451,12 +384,10 @@ export const webGLErrorToString = (value) =>
     1285: 'GL_OUT_OF_MEMORY',
     1286: 'GL_INVALID_FRAMEBUFFER_OPERATION',
     1287: 'GL_CONTEXT_LOST_WEBGL',
-  }[value] ||
+  })[value] ||
     value) ??
-  'UNKNOWN');
+  'UNKNOWN';
 
-export const VIEW_DISABLED = 'DISABLED';
-export const VIEW_DETACHED = 'DETACHED';
 export const VIEW_SMALL = 'SMALL';
 export const VIEW_THEATER = 'THEATER';
 export const VIEW_FULLSCREEN = 'FULLSCREEN';
@@ -488,6 +419,7 @@ export const setWarning = (text) => {
     elem.style.fontFamily = 'sans-serif';
     elem.style.overflowWrap = 'anywhere';
     elem.style.overflow = 'hidden';
+    elem.style.transition = '.5s transform';
     warningElem = elem;
 
     const closeButton = document.createElement('button');
@@ -526,10 +458,30 @@ export const setWarning = (text) => {
   if (text) {
     warningElemText.textContent = text;
     document.documentElement.appendChild(elem);
+  } else if (warningElemText.textContent) {
+    elem.style.transform = 'translate(0, 100%)';
+    setTimeout(() => {
+      warningElemText.textContent = '';
+      elem.remove();
+      elem.style.transform = 'translate(0, 100%)';
+    }, 500);
   } else {
     warningElemText.textContent = '';
     elem.remove();
   }
+};
+
+export const setResourceWarning = (url) => {
+  setWarning(
+    url
+      ? `Failed to load a resource. Reload the webpage to try it again. 
+This can happen after you have updated the extension. 
+
+Or if this happens often, view the error in your browser's DevTools javascript console panel. 
+Tip: Look for errors about these urls: ${url}`
+      : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
+Reload the webpage to reload the extension.`,
+  );
 };
 
 export const isNetworkError = (ex) =>
@@ -538,6 +490,8 @@ export const isNetworkError = (ex) =>
   ex?.message === 'Load failed'; // Safari WebKit
 
 export const setStyleProperty = (elem, name, value, priority = '') => {
+  if (!elem) return;
+
   const currentValue = elem.style.getPropertyValue(name) ?? '';
   const currentPriority = elem.style.getPropertyPriority(name) ?? '';
   if (currentValue === value && currentPriority === priority) return; // Prevent MutationObservers from firing
@@ -547,7 +501,7 @@ export const setStyleProperty = (elem, name, value, priority = '') => {
 
 export const canvas2DCrashTips = `
 
-Reload the webpage to try it again.
+Reload the webpage to try it again, or restart your browser.
 
 Possible causes:
 - The memory of your GPU is fully used by another application.

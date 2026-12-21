@@ -1,446 +1,430 @@
-import {
-  on,
-  wrapErrorHandler,
-  isWatchPageUrl,
-  setErrorHandler,
-  watchSelectors,
-  isEmbedPageUrl,
-  setWarning,
-  off,
-} from './libs/generic';
-import { ErrorEvents } from './libs/errors/events';
-import {
-  getNodeTreeString,
-  getOtherUnknownAppElems,
-  getPageElems,
-  getSelectorTreeString,
-} from './libs/errors/dom';
-import { AmbientlightError } from './libs/errors/ambient-light-error';
-import ErrorReporter from './libs/errors/error-reporter';
-import Ambientlight from './libs/ambientlight';
-import Settings from './libs/settings';
-// NOTE: This module must not auto-execute on import. `content.js` imports it
-// statically, and module evaluation happens before `content.js` has injected
-// `injected.js` into the page. All initialization happens in `initContentMain`,
-// which `content.js` calls explicitly once the injection has completed.
+import { setErrorHandler } from './libs/errors/generic';
+import { setResourceWarning, setStyleProperty } from './libs/generic';
+import { getBrowser } from './libs/utils';
+import { isolatedScript } from './libs/messaging/content-isolated';
 
-let errorEvents;
-
-const logErrorEventWithPageTrees = (message, details = {}) => {
-  if (!isWatchPageUrl()) return;
-  if (isVideoInKnownInvalidLocation()) return;
-
-  details = {
-    ...details,
-    ...getPageElems(),
-  };
-
-  errorEvents.add(message, details);
-};
-
-const isVideoInKnownInvalidLocation = () => {
-  const ytdAppPlayerVideoElem = () =>
-    document.querySelector(
-      'ytd-app > #container.ytd-player video.html5-main-video'
-    );
-  const playerApiVideoElem = () =>
-    document.querySelector('#player-api video.html5-main-video');
-  const ytPlayerManagerVideoElem = () =>
-    document.querySelector('yt-player-manager video.html5-main-video');
-  const ytdInlinePreviewPlayerVideoElem = () =>
-    document.querySelector('#inline-preview-player video.html5-main-video');
-  const ytdBrowseVideoElem = () =>
-    document.querySelector('ytd-browse video.html5-main-video');
-  const ytdMiniplayerVideoElem = () =>
-    document.querySelector('ytd-miniplayer video.html5-main-video');
-  const channelPlayerVideoElem = () =>
-    document.querySelector(
-      'ytd-channel-video-player-renderer video.html5-main-video'
-    );
-  const isInShorts = () =>
-    document.querySelector('ytd-shorts video.html5-main-video');
-  const isControlledByAnotherExtension = () =>
-    document.querySelector('.html5-video-container video.stefanvdvideotop');
-  const outsideYtdAppVideoElem = () =>
-    document.querySelector(
-      'html > *:not(body) video.html5-main-video, body > *:not(ytd-app) video.html5-main-video, body > video.html5-main-video'
-    );
-  return !!(
-    ytdAppPlayerVideoElem() ||
-    playerApiVideoElem() ||
-    ytPlayerManagerVideoElem() ||
-    ytdInlinePreviewPlayerVideoElem() ||
-    ytdBrowseVideoElem() ||
-    ytdMiniplayerVideoElem() ||
-    channelPlayerVideoElem() ||
-    isInShorts() ||
-    isControlledByAnotherExtension() ||
-    outsideYtdAppVideoElem()
-  );
-};
-
-const detectDetachedVideo = () => {
-  const observer = new MutationObserver(
-    wrapErrorHandler(function detectDetachedVideo() {
-      if (!isWatchPageUrl()) return;
-
-      const videoElem = ambientlight.videoElem;
-      const ytdAppElem = ambientlight.ytdAppElem ?? document.body;
-
-      const isDetached =
-        !videoElem ||
-        !ytdAppElem?.contains(videoElem) ||
-        !document.contains(ytdAppElem);
-      if (!isDetached) {
-        if (errorEvents.list.length) {
-          errorEvents.list = [];
-        }
-        return;
-      }
-
-      if (!document.querySelector('video')) return;
-
-      const newVideoElem =
-        document.body !== ytdAppElem
-          ? document.querySelector(
-              watchSelectors
-                .map(
-                  (selector) =>
-                    `ytd-app #content.ytd-app ${selector} video.html5-main-video`
-                )
-                .join(', ')
-            )
-          : ytdAppElem.querySelector('video.html5-main-video');
-      if (!newVideoElem) {
-        logErrorEventWithPageTrees('detectDetachedVideo');
-        return;
-      }
-
-      if (document.body !== ytdAppElem) {
-        const newYtdAppElem = newVideoElem.closest('ytd-app');
-        if (newYtdAppElem !== ytdAppElem) {
-          const details = {
-            documentHasOldVideo: document.contains(videoElem),
-            documentHasOldYtdApp: document.contains(ytdAppElem),
-            htmlHasOldVideo: document.documentElement?.contains(videoElem),
-            htmlHasOldYtdApp: document.documentElement?.contains(ytdAppElem),
-            newYtdAppHasOldVideo: newYtdAppElem?.contains(videoElem),
-            oldYtdAppHasOldVideo: ytdAppElem?.contains(videoElem),
-            oldYtdAppTree: getNodeTreeString(ytdAppElem),
-            oldVideoTree: getNodeTreeString(videoElem),
-          };
-          logErrorEventWithPageTrees('detectDetachedYtdApp', details);
-          return;
-          // Migrating to a new ytd-app element is not supported,
-          // because it will also require moving or re-creating the
-          // settings menu, canvasses and other elements
-        }
-      }
-
-      if (videoElem !== newVideoElem) {
-        ambientlight.initVideoElem(newVideoElem);
-      }
-
-      ambientlight.start();
-
-      if (errorEvents.list.length) {
-        errorEvents.list = [];
-      }
-    }, true)
-  );
-
-  observer.observe(document, {
-    attributes: false,
-    attributeOldValue: false,
-    characterData: false,
-    characterDataOldValue: false,
-    childList: true,
-    subtree: true,
-  });
-};
-
-const getSettingsMenuBtnParent = (videoElem) =>
-  videoElem?.closest('.html5-video-player')?.querySelector(
-    '.ytp-right-controls, .ytp-chrome-controls > *:last-child, .ytp-chrome-controls'
-  );
-
-const waitForVideoInteraction = async (videoElem) => {
-  if (videoElem.readyState > 2 && !videoElem.paused && !videoElem.ended) return;
-
-  await new Promise((resolve, reject) => {
-    try {
-      const onInteraction = () => {
-        off(videoElem, 'playing', onInteraction);
-        off(window, 'click', onInteraction);
-        resolve();
-      };
-      on(videoElem, 'playing', onInteraction, { once: true });
-      on(window, 'click', onInteraction, { once: true });
-    } catch (ex) {
-      reject(ex);
-    }
-  });
-};
-
-const tryInitAmbientlight = async () => {
-  if (window.ambientlight) return true;
-  if (!isWatchPageUrl()) return;
-  if (!document.querySelector('video')) return;
-
-  if (isEmbedPageUrl()) {
-    const videoElem = document.querySelector(
-      '#player .html5-video-player .html5-video-container video.html5-main-video'
-    );
-    if (!videoElem) {
-      logErrorEventWithPageTrees(
-        'initialize - not found yet: #player .html5-video-player .html5-video-container video.html5-main-video'
-      );
-      return;
-    }
-    if (!getSettingsMenuBtnParent(videoElem)) return;
-
-    await waitForVideoInteraction(videoElem);
-    if (!document.body?.contains(videoElem)) return;
-
-    window.ambientlight = await new Ambientlight(videoElem);
-
-    errorEvents.list = [];
-    detectDetachedVideo();
-    return true;
-  }
-
-  const videoElem = document.querySelector(
-    watchSelectors
-      .map(
-        (selector) =>
-          `ytd-app #content.ytd-app ${selector} .html5-video-player .html5-video-container video.html5-main-video`
-      )
-      .join(', ')
-  );
-  if (!videoElem) {
-    logErrorEventWithPageTrees(
-      'initialize - not found yet: ytd-app ytd-watch-... .html5-video-player .html5-video-container video.html5-main-video'
-    );
-    return;
-  }
-  if (!getSettingsMenuBtnParent(videoElem)) return;
-
-  const ytdAppElem = document.querySelector('ytd-app');
-  if (!ytdAppElem) {
-    logErrorEventWithPageTrees('initialize - not found yet: ytd-app');
-    return;
-  }
-
-  const contentElem = document.querySelector('#content.ytd-app');
-  if (!contentElem) {
-    logErrorEventWithPageTrees('initialize - not found yet: #content.ytd-app');
-    return;
-  }
-
-  const ytdWatchElem = document.querySelector(
-    watchSelectors.map((selector) => `ytd-app ${selector}`).join(', ')
-  );
-  if (!ytdWatchElem) {
-    logErrorEventWithPageTrees(
-      `initialize - not found yet: ytd-app ytd-watch-...`
-    );
-    return;
-  }
-
-  const mastheadElem = document.querySelector('ytd-app #masthead-container');
-  if (!mastheadElem) {
-    logErrorEventWithPageTrees(
-      'initialize - not found yet: #masthead-container'
-    );
-    return;
-  }
-  window.ambientlight = await new Ambientlight(
-    videoElem,
-    ytdAppElem,
-    ytdWatchElem,
-    mastheadElem
-  );
-
-  errorEvents.list = [];
-  detectDetachedVideo();
-  detectPageTransitions(ytdAppElem);
-  if (!window.ambientlight.isOnVideoPage) {
-    detectWatchPageVideo(ytdAppElem);
-  }
-
-  return true;
-};
-
-const getWatchPageViewObserver = (function initGetWatchPageViewObserver() {
-  let observer;
-  return function getWatchPageViewObserver() {
-    if (!observer) {
-      observer = new MutationObserver(
-        wrapErrorHandler(function watchPageViewObserved() {
-          startIfWatchPageHasVideo();
-        }, true)
-      );
-    }
-    return observer;
-  };
-})();
-const detectWatchPageVideo = (ytdAppElem) => {
-  getWatchPageViewObserver().observe(ytdAppElem, {
-    childList: true,
-    subtree: true,
-  });
-};
-const startIfWatchPageHasVideo = () => {
-  if (!isWatchPageUrl() || window.ambientlight.isOnVideoPage) {
-    getWatchPageViewObserver().disconnect();
-    return;
-  }
-
-  const videoElem = document.querySelector(
-    watchSelectors
-      .map((selector) => `ytd-app ${selector} video.html5-main-video`)
-      .join(', ')
-  );
-  if (!videoElem) return;
-
-  getWatchPageViewObserver().disconnect();
-  window.ambientlight.isOnVideoPage = true;
-  window.ambientlight.start();
-};
-
-const detectPageTransitions = (ytdAppElem) => {
-  on(
-    document,
-    'yt-navigate-finish',
-    async function onYtNavigateFinish() {
-      getWatchPageViewObserver().disconnect();
-      if (isWatchPageUrl()) {
-        startIfWatchPageHasVideo();
-        if (!window.ambientlight.isOnVideoPage) {
-          detectWatchPageVideo(ytdAppElem);
-        }
-      } else {
-        if (window.ambientlight.isOnVideoPage) {
-          window.ambientlight.isOnVideoPage = false;
-          await window.ambientlight.hide();
-        }
-      }
-    },
-    undefined,
-    true
-  );
-};
-
-const loadAmbientlight = async () => {
-  // Mobile player
-  if (document.querySelector('#player-control-container')) return;
-
-  // Validate YouTube desktop web app or embedded page
-  let observerTarget = document.querySelector('ytd-app');
-  if (!observerTarget) {
-    if (isEmbedPageUrl()) {
-      observerTarget = document.documentElement;
-    } else {
-      const otherAppElems = getOtherUnknownAppElems();
-      if (otherAppElems.length) {
-        const selectorTree = getSelectorTreeString(
-          otherAppElems.map((elem) => elem.tagName).join(',')
-        );
-        throw new AmbientlightError(
-          'Found one or more *-app elements but cannot find desktop app element: ytd-app',
-          selectorTree
-        );
-      }
-      return;
-    }
-  }
-
-  if (await tryInitAmbientlight()) return;
-  // Not on the watch page yet
+let reporting = false; // Prevent infinite loops
+setErrorHandler((ex) => {
+  if (reporting) return;
 
   try {
-    await Settings.getStoredSettingsCached();
-  } catch (ex) {
-    setWarning(
-      `Your previous settings cannot be loaded. Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension. ${'\n\n'}${ex?.toString()}`
-    );
+    reporting = true;
 
-    if (
-      !(
-        ex.message === 'uninstalled' ||
-        ex.message?.includes('QuotaExceededError')
-      )
-    ) {
-      console.error(ex);
+    let componentFunctionsAreNative;
+    try {
+      const ytdAppElem = document.querySelector('ytd-app');
+      if (ytdAppElem) {
+        const elementFunctionNames = [
+          'querySelector',
+          'querySelectorAll',
+          'closest',
+          'prepend',
+          'append',
+          'appendChild',
+          'contains',
+        ];
+        componentFunctionsAreNative = elementFunctionNames.reduce(
+          (list, name) => {
+            list[name] = document.documentElement[name] === ytdAppElem[name];
+            return list;
+          },
+          {},
+        );
+        componentFunctionsAreNative.example = document.documentElement.closest
+          ?.toString()
+          ?.substring(0, 36);
+      }
+    } catch (ex) {
+      componentFunctionsAreNative = { error: ex };
     }
+
+    isolatedScript.postMessage('error', {
+      name: ex.name,
+      message: ex.message,
+      stack: ex.stack,
+      details: ex.details,
+      componentFunctionsAreNative,
+    });
+  } catch (reportEx) {
+    console.warn('Failed to report error:', ex, 'innerError:', reportEx);
+  } finally {
+    reporting = false;
   }
-
-  // Listen to DOM changes
-  let initializing = false;
-  let tryAgain = true;
-  const observer = new MutationObserver(
-    wrapErrorHandler(async function ytdAppObserved(mutationsList, observer) {
-      if (initializing) {
-        tryAgain = true;
-        return;
-      }
-
-      if (window.ambientlight) {
-        observer.disconnect();
-        return;
-      }
-
-      initializing = true;
-      try {
-        if (await tryInitAmbientlight()) {
-          // Initialized
-          observer.disconnect();
-        } else {
-          while (tryAgain && !window.ambientlight) {
-            tryAgain = false;
-            if (await tryInitAmbientlight()) {
-              // Initialized
-              observer.disconnect();
-              tryAgain = false;
-            }
-          }
-          initializing = false;
-        }
-      } catch (ex) {
-        // Disconnect to prevent infinite loops
-        observer.disconnect();
-        throw ex;
-      }
-    }, true)
-  );
-  observer.observe(observerTarget, {
-    childList: true,
-    subtree: true,
-  });
-};
-
-const onLoad = wrapErrorHandler(async function onLoadCallback() {
-  if (window.ambientlight !== undefined) return;
-
-  window.ambientlight = false;
-  await loadAmbientlight();
 });
 
-let initialized = false;
-export const initContentMain = async () => {
-  if (initialized) return;
-  initialized = true;
-
-  try {
-    setErrorHandler((ex) => ErrorReporter.captureException(ex));
-    errorEvents = new ErrorEvents();
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', onLoad, { once: true });
-    } else {
-      await onLoad();
+const isContentJsLoaded = (() => {
+  let loaded = false;
+  let onLoaded;
+  isolatedScript.addMessageListener('content-loaded', () => {
+    loaded = true;
+    onLoaded?.();
+  });
+  return async (timeoutDuration = 5000) => {
+    if (!loaded) {
+      await new Promise((resolve) => {
+        const done = () => {
+          onLoaded = undefined;
+          clearTimeout(timeout);
+          resolve();
+        };
+        onLoaded = done;
+        const timeout = setTimeout(done, timeoutDuration);
+      });
     }
-  } catch (ex) {
-    ErrorReporter.captureException(ex);
+    return loaded;
+  };
+})();
+
+const checkResourcesLoaded = async () => {
+  if (document.readyState === 'loading') {
+    await new Promise((resolve) =>
+      document.addEventListener('DOMContentLoaded', resolve, { once: true }),
+    );
   }
+  await new Promise((resolve) => setTimeout(resolve, 1));
+
+  const canPost = await isolatedScript.postMessage('injected-loaded');
+  const missing = [
+    !(await isContentJsLoaded()) && 'scripts/content-isolated.js',
+    !canPost &&
+      '(scripts/content-main.js cannot communicate with scripts/content-isolated.js)',
+  ].filter(Boolean);
+  if (!missing.length) return;
+
+  setResourceWarning(missing.join(', '));
 };
+checkResourcesLoaded();
+
+const getElem = (() => {
+  const elems = {};
+  return (name) => {
+    if (!elems[name]?.isConnected) {
+      if (elems[name] && !elems[name].isConnected) {
+        elems[name].dataset.ytalElem = name;
+      }
+      elems[name] = document.querySelector(`[data-ytal-elem="${name}"]`);
+      if (elems[name]) {
+        delete elems[name].dataset.ytalElem;
+      }
+    }
+    return elems[name];
+  };
+})();
+
+function updateTheme(toDark) {
+  document.documentElement.toggleAttribute('dark', toDark);
+
+  const ytdAppElem = getElem('ytd-app');
+  if (ytdAppElem?.setMastheadTheme) {
+    ytdAppElem.setMastheadTheme();
+  }
+
+  setLiveChatTheme(toDark);
+}
+
+isolatedScript.addMessageListener(
+  'update-theme',
+  function onUpdateTheme(toDark) {
+    updateTheme(toDark);
+    isolatedScript.postMessage('update-theme');
+  },
+);
+
+const updateImmersiveMode = function updateImmersiveMode(
+  enable,
+  skipVideoPlayerSetSize = false,
+) {
+  const html = document.documentElement;
+  const enabled = html.getAttribute('data-ambientlight-immersive') != null;
+  if (enabled === enable) return;
+
+  const scroll = {
+    x: window.scrollX,
+    y: window.scrollY,
+  };
+
+  html.toggleAttribute('data-ambientlight-immersive', enable);
+  const shift = enable ? 29 : -29;
+  if (scroll.y > 50 && scroll.y < 100) {
+    window.scrollTo(scroll.x, (scroll.y += shift));
+  }
+
+  const ytdApp = getElem('ytd-app');
+  if (ytdApp?.mastheadHeight) {
+    ytdApp.mastheadHeight += shift;
+    ytdApp.updateMastheadCssHeight?.();
+  }
+
+  if (!skipVideoPlayerSetSize && enabled !== enable) videoPlayerSetSize();
+};
+
+isolatedScript.addMessageListener(
+  'update-immersive-mode',
+  function onUpdateImmersiveMode(enable) {
+    updateImmersiveMode(enable);
+    isolatedScript.postMessage('update-immersive-mode');
+  },
+);
+
+function setLiveChatTheme(toDark) {
+  const liveChatElem = getElem('live-chat');
+  if (!liveChatElem) return;
+
+  liveChatElem.postToContentWindow({
+    'yt-live-chat-set-dark-theme': toDark,
+  });
+}
+
+isolatedScript.addMessageListener('set-live-chat-theme', setLiveChatTheme);
+
+isolatedScript.addMessageListener('is-hdr-video', function isHdrVideo() {
+  const videoPlayerElem = getElem('video-player');
+  const isHdr = videoPlayerElem?.getVideoData?.()?.isHdr ?? false;
+  isolatedScript.postMessage('is-hdr-video', isHdr);
+});
+
+isolatedScript.addMessageListener(
+  'player-storyboard-format',
+  function playerStoryboardSpec() {
+    const player = getElem('video-player');
+    const format = player?.getStoryboardFormat?.();
+    isolatedScript.postMessage('player-storyboard-format', format);
+  },
+);
+
+function videoPlayerSetSize() {
+  const videoPlayerElem = getElem('video-player');
+  if (videoPlayerElem) {
+    try {
+      videoPlayerElem.setSize();
+      videoPlayerElem.setInternalSize();
+    } catch (ex) {
+      console.warn(
+        `Failed to resize the video player${
+          ex?.message ? `: ${ex?.message}` : ''
+        }`,
+      );
+    }
+  }
+  isolatedScript.postMessage('sizes-changed');
+}
+
+isolatedScript.addMessageListener(
+  'video-player-set-size',
+  function onVideoPlayerSetSize() {
+    videoPlayerSetSize();
+    isolatedScript.postMessage('video-player-set-size');
+  },
+);
+
+let vrVideoCtx;
+let vrVideoCtxDrawArrays;
+const drawVR = (...args) => {
+  const result = vrVideoCtxDrawArrays.bind(vrVideoCtx)(...args);
+  isolatedScript.postMessage('next-vr-frame');
+  return result;
+};
+
+isolatedScript.addMessageListener('init-vr-video', function initVrVideo() {
+  const vrVideoElem = getElem('vr-video');
+  vrVideoCtx =
+    vrVideoElem?.getContext('webgl') ?? vrVideoElem?.getContext('webgl2');
+  if (!vrVideoCtx) return;
+  if (vrVideoCtx.drawArrays === drawVR) return;
+
+  vrVideoCtxDrawArrays = vrVideoCtx.drawArrays;
+  vrVideoCtx.drawArrays = drawVR;
+});
+
+isolatedScript.addMessageListener(
+  'dispose-vr-video',
+  function disposeVrVideo() {
+    if (!vrVideoCtx) return;
+
+    vrVideoCtx.drawArrays = vrVideoCtxDrawArrays;
+    vrVideoCtx = undefined;
+  },
+);
+
+isolatedScript.addMessageListener(
+  'show',
+  function show({
+    ytdAppElemBackground,
+    toDark,
+    hideScrollbar,
+    relatedScrollbar,
+    immersiveMode,
+  }) {
+    const mastheadElem = getElem('masthead');
+    if (mastheadElem) mastheadElem.classList.add('no-animation');
+
+    const ytdAppElem = getElem('ytd-app');
+    // const playerTheaterContainerElem = getElem(
+    //   watchSelectors
+    //     .map((selector) => `${selector} #full-bleed-container`)
+    //     .join(', ')
+    // );
+
+    // Temporary backgrounds
+    // if (playerTheaterContainerElem) {
+    //   setStyleProperty(
+    //     playerTheaterContainerElem,
+    //     'background',
+    //     'none',
+    //     'important'
+    //   );
+    // }
+    if (ytdAppElem)
+      setStyleProperty(
+        ytdAppElem,
+        'background',
+        ytdAppElemBackground,
+        'important',
+      );
+
+    const html = document.documentElement;
+    if (hideScrollbar)
+      html.toggleAttribute('data-ambientlight-hide-scrollbar', true);
+    if (relatedScrollbar)
+      html.toggleAttribute('data-ambientlight-related-scrollbar', true);
+    if (immersiveMode) updateImmersiveMode(true, true);
+
+    updateTheme(toDark);
+
+    // await new Promise((resolve) => raf(resolve));
+    // // eslint-disable-next-line no-unused-vars
+    // const _1 = videoElem.clientWidth;
+    html.toggleAttribute('data-ambientlight-enabled', true);
+    if (getBrowser() === 'Safari')
+      html.toggleAttribute('data-ambientlight-safari', true);
+
+    videoPlayerSetSize();
+
+    // Restore default backgrounds
+    // if (playerTheaterContainerElem)
+    //   playerTheaterContainerElem.style.background = '';
+    if (ytdAppElem) ytdAppElem.style.background = '';
+
+    if (mastheadElem) mastheadElem.classList.remove('no-animation');
+    isolatedScript.postMessage('show');
+  },
+);
+
+isolatedScript.addMessageListener('hide', function hide({ toDark }) {
+  const mastheadElem = getElem('masthead');
+  if (mastheadElem) mastheadElem.classList.add('no-animation');
+
+  const html = document.documentElement;
+  html.toggleAttribute('data-ambientlight-enabled', false);
+  html.toggleAttribute('data-ambientlight-safari', false);
+
+  html.toggleAttribute('data-ambientlight-hide-scrollbar', false);
+  html.toggleAttribute('data-ambientlight-related-scrollbar', false);
+
+  updateImmersiveMode(false, true);
+
+  updateTheme(toDark);
+
+  videoPlayerSetSize();
+
+  if (mastheadElem) mastheadElem.classList.remove('no-animation');
+  isolatedScript.postMessage('hide');
+});
+
+isolatedScript.addMessageListener(
+  'video-player-update-video-data-keywords',
+  function videoPlayerUpdateVideoDataKeywords(keywords) {
+    const videoPlayerElem = getElem('video-player');
+    if (!videoPlayerElem) return;
+
+    videoPlayerElem.updateVideoData({ keywords });
+  },
+);
+
+isolatedScript.addMessageListener(
+  'video-player-reload-video-by-id',
+  function videoPlayerReloadVideoById() {
+    const videoPlayerElem = getElem('video-player');
+    if (videoPlayerElem) {
+      const id = videoPlayerElem.getVideoData()?.video_id;
+      if (id) videoPlayerElem.loadVideoById(id); // Refreshes auto quality setting range above 480p
+    }
+    isolatedScript.postMessage('video-player-reload-video-by-id');
+  },
+);
+
+let videoObserver;
+let videoObserverElem;
+isolatedScript.addMessageListener(
+  'apply-chromium-bug-1142112-workaround',
+  function applyChromiumBug1142112Workaround() {
+    try {
+      const videoElem = getElem('video');
+      if (videoObserverElem === videoElem) return;
+
+      if (videoObserver) {
+        videoObserver.disconnect();
+        videoObserver = undefined;
+      }
+      videoObserverElem = videoElem;
+      if (!videoElem || videoElem.ambientlightGetVideoPlaybackQuality) return;
+
+      let videoIsHidden = false; // IntersectionObserver is always executed at least once when the observation starts
+      let videoVisibilityChangeTime;
+      videoObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (videoObserverElem !== entry.target) continue;
+            videoIsHidden = entry.intersectionRatio === 0;
+            videoVisibilityChangeTime = performance.now();
+          }
+        },
+        {
+          rootMargin: '-70px 0px 0px 0px', // masthead height (56px) + additional pixel to be safe
+          threshold: 0.0001, // Because sometimes a pixel in not visible on screen but the intersectionRatio is already 0
+        },
+      );
+      videoObserver.observe(videoElem);
+
+      Object.defineProperty(videoElem, 'ambientlightGetVideoPlaybackQuality', {
+        value: videoElem.getVideoPlaybackQuality,
+      });
+
+      let previousDroppedVideoFrames = 0;
+      let droppedVideoFramesCorrection = 0;
+      let previousTime = performance.now();
+
+      videoElem.getVideoPlaybackQuality = function () {
+        // Use scoped properties instead of this from here on
+        const original = videoElem.ambientlightGetVideoPlaybackQuality();
+        let droppedVideoFrames = original.droppedVideoFrames;
+        if (droppedVideoFrames < previousDroppedVideoFrames) {
+          previousDroppedVideoFrames = 0;
+          droppedVideoFramesCorrection = 0;
+        }
+        // Ignore dropped frames for 2 seconds due to requestVideoFrameCallback dropping frames when the video is offscreen
+        if (videoIsHidden || videoVisibilityChangeTime > previousTime - 2000) {
+          droppedVideoFramesCorrection +=
+            droppedVideoFrames - previousDroppedVideoFrames;
+        }
+        previousDroppedVideoFrames = droppedVideoFrames;
+        droppedVideoFrames = Math.max(
+          0,
+          droppedVideoFrames - droppedVideoFramesCorrection,
+        );
+        previousTime = performance.now();
+        return {
+          corruptedVideoFrames: original.corruptedVideoFrames,
+          creationTime: original.creationTime,
+          droppedVideoFrames,
+          totalVideoFrames: original.totalVideoFrames,
+        };
+      };
+    } catch (ex) {
+      console.warn(
+        'Failed to apply getVideoPlaybackQuality workaround. Continuing ambientlight initialization...',
+      );
+      throw ex;
+    }
+  }.bind(this),
+);

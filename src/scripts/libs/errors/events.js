@@ -1,5 +1,5 @@
 import { on } from '../generic';
-import ErrorReporter from './error-reporter';
+import { catchError } from './generic';
 import { AmbientlightError } from './ambient-light-error';
 
 export class ErrorEvents {
@@ -15,7 +15,7 @@ export class ErrorEvents {
         this.add('tab beforeunload');
         this.send();
       },
-      false
+      false,
     );
 
     on(
@@ -26,7 +26,7 @@ export class ErrorEvents {
 
         this.add('tab pagehide');
       },
-      false
+      false,
     );
 
     on(
@@ -39,7 +39,7 @@ export class ErrorEvents {
         this.add('tab visibilitychange hidden');
         this.send();
       },
-      false
+      false,
     );
   }
 
@@ -58,11 +58,11 @@ export class ErrorEvents {
     };
     this.list = [];
 
-    ErrorReporter.captureException(
+    catchError(
       new AmbientlightError(
         message ?? 'Closed or hid the page with pending errors',
-        details
-      )
+        details,
+      ),
     );
   };
 
