@@ -31,7 +31,17 @@ export const getBrowser = () => {
     const browser = browsersUAList.find(
       (browser) => ua.indexOf(browser.ua) >= 0
     );
-    return browser ? browser.name : '';
+    if (browser) return browser.name;
+
+    // Safari Web Apps and WKWebView may omit the Safari UA token while still
+    // using WebKit. Keep WebKit-specific rendering workarounds enabled there.
+    if (
+      ua.indexOf('AppleWebKit/') >= 0 &&
+      globalThis.navigator.vendor === 'Apple Computer, Inc.'
+    )
+      return 'Safari';
+
+    return '';
   } catch {
     return null;
   }

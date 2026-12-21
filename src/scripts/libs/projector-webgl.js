@@ -418,6 +418,10 @@ export default class ProjectorWebGL {
     if (!this.blurCtx) {
       throw new Error('ProjectorWebGL blur context creation failed');
     }
+    // WebKit (Safari) does not implement CanvasRenderingContext2D.filter:
+    // assigning to it silently does nothing. In that case the blur has to be
+    // applied with a CSS filter on the visible canvas instead.
+    this.supportsCanvasFilter = 'filter' in this.blurCtx;
     if (getBrowser() === 'Safari') {
       this.blurCtx.imageSmoothingEnabled = true;
       this.blurCtx.imageSmoothingQuality = 'high';
@@ -829,16 +833,8 @@ export default class ProjectorWebGL {
             croppedUvScale !== '1.'
               ? `(croppedUV * ${croppedUvScale})`
               : 'croppedUV';
-          const nextBaseUV =
-            croppedUvScale !== '1.'
-              ? `(croppedUVNext * ${croppedUvScale})`
-              : 'croppedUVNext';
 
-          return `vec2 uv${i} = ${baseUV}${offset};${
-            smoothProjectorRings
-              ? `\nvec2 uvNext${i} = ${nextBaseUV}${offset};`
-              : ''
-          }`;
+          return `vec2 uv${i} = ${baseUV}${offset};`;
         })
         .join('\n');
     const getTextureSampleExpression = (uvPrefix) => {
@@ -855,25 +851,18 @@ export default class ProjectorWebGL {
         })
         .join('\n+ ');
     };
+    // WebKit samples at the fractional ring scale directly. Blending discrete
+    // ring samples repeats source-edge colors and creates visible stripes when
+    // blur is low or disabled.
     const ringIndexCode = smoothProjectorRings
       ? `float ringPosition = max(0., min(iUV.x, iUV.y));
-int impreciseI = int(floor(ringPosition));`
+vec2 smoothScale = max(fScale - fScaleStep * vec2(ringPosition), vec2(0.0001));
+int impreciseI = 0;`
       : 'int impreciseI = int(min(iUV.x, iUV.y));';
-    const ringBlendCode = smoothProjectorRings
-      ? 'float ringBlend = clamp(ringPosition - float(i), 0., 1.);'
-      : 'float ringBlend = 0.;';
-    const nextUvCode = smoothProjectorRings
-      ? `vec2 nextScale = max(fScale - fScaleStep * vec2(i + 1), vec2(0.0001));
-vec2 scaledUVNext = (fUV - .5) * (fScale / nextScale);
-vec2 croppedUVNext = fCropOffsetUV + (scaledUVNext / fCropScaleUV);`
-      : '';
-    const sampleReturnCode = smoothProjectorRings
-      ? `return mix(
-${getTextureSampleExpression('')},
-${getTextureSampleExpression('Next')},
-ringBlend
-);`
-      : `return ${getTextureSampleExpression('')};`;
+    const scaleForSample = smoothProjectorRings
+      ? 'smoothScale'
+      : '(fScale - fScaleStep * vec2(i))';
+    const sampleReturnCode = `return ${getTextureSampleExpression('')};`;
     const fragmentShaderSrc = `
       precision ${shaderFloatPrecision} float;
       varying vec2 fUV;
@@ -898,11 +887,8 @@ ringBlend
         for (int preciseI = 0; preciseI < 200; preciseI++) {
           if (preciseI < impreciseI) continue;
           int i = ${this.webGLVersion === 1 ? 'impreciseI' : 'preciseI'};
-          ${ringBlendCode}
-          vec2 scaledUV = (fUV - .5) * (fScale / (fScale - fScaleStep * vec2(i)));
+          vec2 scaledUV = (fUV - .5) * (fScale / ${scaleForSample});
           vec2 croppedUV = fCropOffsetUV + (scaledUV / fCropScaleUV);
-          ${nextUvCode}
-
           ${getUvDeclarations()}
 
           ${sampleReturnCode}
@@ -1343,9 +1329,30 @@ ringBlend
       }, ${this.scale.y + (this.blurBound * 2) / projectorSize.h})`;
     }
     if (this.blurCtx) {
-      this.blurCanvas.style.filter = '';
-      this.blurCanvas.style.webkitFilter = '';
-      this.blurCtx.filter = `blur(${blurPx / this.blurCanvasScale}px)`;
+      if (this.supportsCanvasFilter) {
+        this.blurCanvas.style.filter = '';
+        this.blurCanvas.style.webkitFilter = '';
+        this.blurCtx.filter = `blur(${blurPx / this.blurCanvasScale}px)`;
+      } else {
+        // CanvasRenderingContext2D.filter is not supported by WebKit.
+        // blurPx is expressed in canvas pixels, while a CSS filter works in
+        // the element's CSS pixel coordinate space. Convert using the actual
+        // rendered height of the canvas (fall back to the explicit CSS size
+        // when the element is not laid out yet, e.g. while hidden).
+        const cssHeight =
+          this.blurCanvas.offsetHeight ||
+          parseFloat(this.ambientlight?.projectorsElem?.style?.height) ||
+          this.blurCanvas.height;
+        const cssBlurPx =
+          (blurPx * cssHeight) / Math.max(1, this.blurCanvas.height);
+        // Very small radii provide almost no visible smoothing after the
+        // canvas is scaled to CSS pixels; keep a subtle floor for nonzero blur.
+        const effectiveCssBlurPx = cssBlurPx > 0 ? Math.max(0.5, cssBlurPx) : 0;
+        const blurFilter =
+          effectiveCssBlurPx > 0 ? `blur(${effectiveCssBlurPx}px)` : '';
+        this.blurCanvas.style.filter = blurFilter;
+        this.blurCanvas.style.webkitFilter = blurFilter;
+      }
     }
 
     this.updateCtx();
