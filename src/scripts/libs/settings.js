@@ -2269,7 +2269,7 @@ But if this happens frequently, here are some possible causes:
       try {
         entries = (await storage.get(['shown-version-updates'], true)) || {};
       } catch (ex) {
-        console.log(ex);
+        console.warn(ex);
         return;
       }
       const installedVersion = entries['shown-version-updates'];

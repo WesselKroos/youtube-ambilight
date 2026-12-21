@@ -9,7 +9,7 @@ import {
 } from '@sentry/browser';
 
 import { defaultCrashOptions, storage } from '../storage';
-import { getVersion, uuidv4 } from '../utils';
+import { getVersion, isStorageIOError, uuidv4 } from '../utils';
 
 const release = getVersion() || 'pending';
 
@@ -126,6 +126,13 @@ export default class SentryReporter {
   static overflowProtection = 0;
   static async captureException(ex) {
     try {
+      if (isStorageIOError(ex)) {
+        console.error(
+          `Your browser extension storage has been deleted/broken. ${'\n'}Restore your extension storage and then reload the extension. ${'\n\n'}${ex?.toString()}`,
+        );
+        return;
+      }
+
       this.overflowProtection++;
       if (this.overflowProtection > 2) {
         return;
@@ -183,7 +190,7 @@ export default class SentryReporter {
             });
           } else {
             console.warn(
-              'Dropped error report because too many reports has been sent today or in the last 7 days'
+              'Dropped error report because too many reports has been sent today or in the last 7 days',
             );
             return;
           }

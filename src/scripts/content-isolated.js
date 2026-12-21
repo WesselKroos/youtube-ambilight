@@ -25,6 +25,7 @@ import BrowserTabErrorHandler from './libs/errors/browser-tab';
 import Ambientlight from './libs/ambientlight';
 import Settings from './libs/settings';
 import { mainScript } from './libs/messaging/content-main';
+import { isStorageIOError } from './libs/utils';
 
 setErrorHandler((ex) => BrowserTabErrorHandler.catchError(ex));
 
@@ -490,14 +491,19 @@ const loadAmbientlight = async () => {
   try {
     await Settings.getStoredSettingsCached();
   } catch (ex) {
+    // Error: IO error: .../MANIFEST-000001: Unable to create sequential file (ChromeMethodBFE: 7::NewSequentialFile::4)
+    const tip = isStorageIOError(ex)
+      ? `Your browser extension storage has been deleted/broken. ${'\n'}Restore your extension storage and then reload the extension.`
+      : `Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension.`;
     setWarning(
-      `Your previous settings cannot be loaded. Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension. ${'\n\n'}${ex?.toString()}`,
+      `Your previous settings cannot be loaded. ${tip} ${'\n\n'}${ex?.toString()}`,
     );
 
     if (
       !(
-        ex.message === 'uninstalled' ||
-        ex.message?.includes('QuotaExceededError')
+        isStorageIOError(ex) ||
+        ex?.message === 'uninstalled' ||
+        ex?.message?.includes('QuotaExceededError')
       )
     ) {
       console.error(ex);

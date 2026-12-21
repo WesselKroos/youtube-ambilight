@@ -1320,8 +1320,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         if (!this.settings.webGLCrashDate) {
           catchError(ex);
         } else {
-          console.log(ex);
-          if (ex?.details) console.log(ex.details);
+          console.warn(ex);
+          if (ex?.details) console.warn(ex.details);
         }
         this.settings.handleWebGLCrash();
       }
@@ -1397,8 +1397,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
         if (!this.settings.webGLCrashDate) {
           catchError(ex);
         } else {
-          console.log(ex);
-          if (ex?.details) console.log(ex.details);
+          console.warn(ex);
+          if (ex?.details) console.warn(ex.details);
         }
         this.settings.handleWebGLCrash();
       }

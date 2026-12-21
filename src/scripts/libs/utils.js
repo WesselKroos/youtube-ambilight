@@ -94,3 +94,7 @@ export const getPrivacyPolicyLink = () => {
     'https://github.com/WesselKroos/youtube-ambilight#privacy--security'
   );
 };
+
+export const isStorageIOError = (ex) =>
+  ex?.message?.toLowerCase().includes('io error') &&
+  ex?.message?.toLowerCase().includes('unable to create sequential file');
