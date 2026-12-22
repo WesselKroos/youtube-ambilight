@@ -1168,14 +1168,20 @@ const getImageDataFromImage = (() => {
       setTimeout(function clientWaitSyncPoll() {
         try {
           const r = gl.clientWaitSync(sync, 0, 0);
-          if (r === gl.WAIT_FAILED)
-            return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
           if (r === gl.TIMEOUT_EXPIRED)
             return setTimeout(
               clientWaitSyncPoll,
               performance.now() - start > 2000
                 ? afterTwoSecondsTimeout
                 : recurringTimeout,
+            );
+          if (r === gl.WAIT_FAILED)
+            return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
+          if (r !== gl.ALREADY_SIGNALED && r !== gl.CONDITION_SATISFIED)
+            return reject(
+              new Error(
+                `WebGL clientWaitSync not CONDITION_SATISFIED or ALREADY_SIGNALED. GL error: ${gl.getError()}`,
+              ),
             );
           resolve();
         } catch (ex) {
@@ -1192,10 +1198,19 @@ const getImageDataFromImage = (() => {
     gl.bufferData(gl.PIXEL_PACK_BUFFER, W * H * 4, gl.STREAM_READ); // Signal webgl that the previous buffer can be discarded
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, 0); // Queue the command to copy pixeldata into the PIXEL_PACK_BUFFER pbo
     const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); // Create a fence that will signal once the gpu has executed all previous commands
+    if (!sync) {
+      throw new Error(`fenceSync returned null, GL error: ${gl.getError()}`);
+    }
     gl.flush(); // Send the queued command to the gpu
 
-    await clientWaitSyncFence(sync); // Wacht tot de fence signaleert dat de gpu klaar is met het uitvoeren van de commands
-    gl.deleteSync(sync); // Delete the fence
+    try {
+      await clientWaitSyncFence(sync); // Wacht tot de fence signaleert dat de gpu klaar is met het uitvoeren van de commands
+    } finally {
+      gl.deleteSync(sync); // Delete the fence
+    }
+    if (gl.isContextLost()) {
+      throw new Error('WebGL context lost after clientWaitSync');
+    }
 
     const imageData = new ImageData(W, H); // Create new imagedata objects to prevent Firefox from throwing exception. Investigate todo: Could cause a lot of garbage collections that have a negative impact?
     gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, imageData.data);
