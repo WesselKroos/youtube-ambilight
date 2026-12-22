@@ -1167,6 +1167,10 @@ const getImageDataFromImage = (() => {
     return new Promise((resolve, reject) => {
       setTimeout(function clientWaitSyncPoll() {
         try {
+          if (gl.isContextLost()) {
+            return reject(new Error('WebGL context lost in clientWaitSync'));
+          }
+
           const r = gl.clientWaitSync(sync, 0, 0);
           if (r === gl.TIMEOUT_EXPIRED)
             return setTimeout(
@@ -1175,14 +1179,17 @@ const getImageDataFromImage = (() => {
                 ? afterTwoSecondsTimeout
                 : recurringTimeout,
             );
+
           if (r === gl.WAIT_FAILED)
             return reject(new Error('WebGL clientWaitSync WAIT_FAILED'));
+
           if (r !== gl.ALREADY_SIGNALED && r !== gl.CONDITION_SATISFIED)
             return reject(
               new Error(
                 `WebGL clientWaitSync not CONDITION_SATISFIED or ALREADY_SIGNALED. GL error: ${gl.getError()}`,
               ),
             );
+
           resolve();
         } catch (ex) {
           reject(ex);
