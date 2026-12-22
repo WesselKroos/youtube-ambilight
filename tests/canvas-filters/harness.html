@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas Filter Harness — running…</title>
+    <!-- Inline data favicons so Safari does not log 404s for /favicon.ico or /apple-touch-icon*.png. -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+    />
+    <style>
+      :root {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          'Liberation Mono', monospace;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f7f7f8;
+        color: #111;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .note {
+        max-width: 1000px;
+        margin: 0 0 12px;
+        color: #444;
+      }
+
+      code {
+        padding: 1px 4px;
+        border-radius: 3px;
+        background: rgba(0, 0, 0, 0.07);
+      }
+
+      .summary {
+        display: inline-block;
+        padding: 8px 12px;
+        border: 1px solid #999;
+        border-radius: 4px;
+        font-weight: 700;
+      }
+
+      .summary.pending {
+        background: #eee;
+        color: #333;
+      }
+
+      .summary.pass {
+        border-color: #2f9e44;
+        background: #e6f6ea;
+        color: #0a6b25;
+      }
+
+      .summary.fail {
+        border-color: #d64545;
+        background: #fdeaea;
+        color: #a61b1b;
+      }
+
+      .results {
+        max-width: 1100px;
+        margin-top: 16px;
+        overflow: hidden;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: #fff;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 4px 12px;
+        padding: 8px 10px;
+        border-top: 1px solid #e3e3e3;
+      }
+
+      .row:first-child {
+        border-top: 0;
+      }
+
+      .row.fail {
+        background: #fff5f5;
+      }
+
+      .row .status {
+        font-weight: 700;
+      }
+
+      .row.pass .status {
+        color: #157f3b;
+      }
+
+      .row.fail .status {
+        color: #c92a2a;
+      }
+
+      .row .name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      .row .details {
+        grid-column: 2;
+        color: #333;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+
+      /*
+       * Local copy of the production light-theme rule
+       * (`&:not([dark]) .ambientlight__shadow { filter: invert(1); }` in
+       * src/styles/content.scss). Kept next to an off-screen, laid-out host so
+       * the harness can verify that shadow canvases never override it inline.
+       */
+      #shadow-theme-host {
+        position: absolute;
+        top: 0;
+        left: -10000px;
+        width: 256px;
+        height: 256px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      #shadow-theme-host:not([dark]) .ambientlight__shadow {
+        filter: invert(1);
+      }
+    </style>
+
+    <!--
+      Production shadow modules use extensionless relative imports
+      (e.g. projector-shadow.js -> "./generic", generic.js -> "./errors/generic"
+      and "./utils"), which bundlers resolve but raw browsers do not. Serving the
+      repo root (see PLAN.md §3.2) makes these URL-like mappings possible.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "/src/scripts/libs/generic": "/src/scripts/libs/generic.js",
+          "/src/scripts/libs/errors/generic": "/src/scripts/libs/errors/generic.js",
+          "/src/scripts/libs/utils": "/src/scripts/libs/utils.js",
+          "/src/scripts/libs/canvas-filter": "/src/scripts/libs/canvas-filter.js",
+          "/src/scripts/libs/canvas-filter-core": "/src/scripts/libs/canvas-filter-core.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>Canvas Filter Harness</h1>
+      <p class="note">
+        Self-checking browser harness for the Safari canvas-filter
+        compatibility layer. Target: Safari / WebKit (also runnable on
+        Chromium/Firefox via feature detection). Serve the repo root with
+        <code>python3 -m http.server 8000</code> and open
+        <code>http://localhost:8000/tests/canvas-filters/harness.html</code>.
+        Results are rendered below and exposed on
+        <code>window.__CANVAS_FILTER_RESULTS__</code>.
+      </p>
+      <p id="summary" class="summary pending">RUNNING…</p>
+    </header>
+
+    <main>
+      <div id="results" class="results" aria-live="polite"></div>
+    </main>
+
+    <!-- Off-screen layout host for the theme `invert(1)` computed-style check. -->
+    <div id="shadow-theme-host" aria-hidden="true"></div>
+
+    <script>
+      // Safety net: if a module fails to load (for example a missing import-map
+      // entry or a syntax error), surface a visible FAIL row and still expose
+      // __CANVAS_FILTER_RESULTS__ so automated runners do not hang forever.
+      window.__HARNESS_BOOT_ERROR__ = '';
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (window.__CANVAS_FILTER_RESULTS__) return;
+          var detail =
+            event &&
+            (event.message || (event.error && event.error.message));
+          if (detail) window.__HARNESS_BOOT_ERROR__ = String(detail);
+        },
+        true,
+      );
+      window.__HARNESS_BOOT_TIMER__ = setTimeout(function () {
+        if (window.__CANVAS_FILTER_RESULTS__) return;
+        var details =
+          'Harness did not finish within 15 s. ' +
+          (window.__HARNESS_BOOT_ERROR__ ||
+            'Check the console/network for module load errors (import map or 404).');
+        var result = {
+          name: 'Harness boot / module load',
+          status: 'FAIL',
+          details: details,
+        };
+        window.__CANVAS_FILTER_RESULTS__ = {
+          passed: 0,
+          failed: 1,
+          results: [result],
+        };
+        document.title = 'FAIL 0/1 — Canvas Filter Harness';
+        document.body.dataset.harnessResult = 'fail';
+        document.body.dataset.harnessPassed = '0';
+        document.body.dataset.harnessFailed = '1';
+        var summary = document.getElementById('summary');
+        if (summary) {
+          summary.textContent = 'FAIL — ' + details;
+          summary.className = 'summary fail';
+        }
+        var list = document.getElementById('results');
+        if (list) {
+          var row = document.createElement('div');
+          row.className = 'row fail';
+          row.dataset.status = 'FAIL';
+          row.textContent = 'FAIL — Harness boot / module load — ' + details;
+          list.appendChild(row);
+        }
+      }, 15000);
+    </script>
+    <script type="module" src="./harness.js"></script>
+  </body>
+</html>

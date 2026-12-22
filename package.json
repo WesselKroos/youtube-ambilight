@@ -14,6 +14,7 @@
   "homepage": "https://github.com/WesselKroos/youtube-ambilight#readme",
   "type": "module",
   "scripts": {
+    "test": "node --test tests/canvas-filters/*.test.js",
     "build:manifest": "node manifest-copy.js --safari",
     "build:manifest:chromium": "node manifest-copy.js --chromium",
     "build:manifest:firefox": "node manifest-copy.js --firefox",

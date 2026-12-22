@@ -1,4 +1,5 @@
 import { Canvas, ctxOptions, SafeOffscreenCanvas } from './generic';
+import { OffscreenBlurFilter } from './canvas-filter';
 const WIDTH = 512;
 const HEIGHT = 512;
 
@@ -8,6 +9,7 @@ export default class ProjectorShadow {
       ? new SafeOffscreenCanvas(512, 512, true)
       : new Canvas(512, 512);
     this.ctx = this.elem.getContext('2d', ctxOptions);
+    this.blurFilter = new OffscreenBlurFilter(this.elem, this.ctx);
   }
 
   rescale(scale, projectorSize, settings) {
@@ -85,9 +87,7 @@ export default class ProjectorShadow {
 
     // Directions
 
-    this.ctx.fillStyle = '#000000';
     const blurSize = 1.5;
-    this.ctx.filter = `blur(${blurSize}px)`;
     const blurGapBridge = blurSize * 2;
     const canvasBlurGapOvershoot = blurGapBridge * 2;
     const scaleW = WIDTH / (video.w + edge.w + edge.w);
@@ -105,55 +105,64 @@ export default class ProjectorShadow {
     const videoCenterX = scaleW * (edge.w + video.w / 2);
     const videoCenterY = scaleH * (edge.h + video.h / 2);
 
-    if (!directionTopEnabled) {
-      this.ctx.beginPath();
+    if (
+      !directionTopEnabled ||
+      !directionRightEnabled ||
+      !directionBottomEnabled ||
+      !directionLeftEnabled
+    ) {
+      this.blurFilter.drawWithBlur(blurSize, (ctx) => {
+        ctx.fillStyle = '#000000';
 
-      this.ctx.moveTo(canvasLeft - blurGapBridge, canvasTop);
-      this.ctx.lineTo(videoLeft - blurGapBridge, videoTop);
-      this.ctx.lineTo(videoCenterX, videoCenterY);
-      this.ctx.lineTo(videoRight + blurGapBridge, videoTop);
-      this.ctx.lineTo(canvasRight + blurGapBridge, canvasTop);
+        if (!directionTopEnabled) {
+          ctx.beginPath();
 
-      this.ctx.fill();
+          ctx.moveTo(canvasLeft - blurGapBridge, canvasTop);
+          ctx.lineTo(videoLeft - blurGapBridge, videoTop);
+          ctx.lineTo(videoCenterX, videoCenterY);
+          ctx.lineTo(videoRight + blurGapBridge, videoTop);
+          ctx.lineTo(canvasRight + blurGapBridge, canvasTop);
+
+          ctx.fill();
+        }
+
+        if (!directionRightEnabled) {
+          ctx.beginPath();
+
+          ctx.lineTo(canvasRight, canvasTop - blurGapBridge);
+          ctx.lineTo(videoRight, videoTop - blurGapBridge);
+          ctx.lineTo(videoCenterX, videoCenterY);
+          ctx.lineTo(videoRight, videoBottom + blurGapBridge);
+          ctx.lineTo(canvasRight, canvasBottom + blurGapBridge);
+
+          ctx.fill();
+        }
+
+        if (!directionBottomEnabled) {
+          ctx.beginPath();
+
+          ctx.moveTo(canvasLeft - blurGapBridge, canvasBottom);
+          ctx.lineTo(videoLeft - blurGapBridge, videoBottom);
+          ctx.lineTo(videoCenterX, videoCenterY);
+          ctx.lineTo(videoRight + blurGapBridge, videoBottom);
+          ctx.lineTo(canvasRight + blurGapBridge, canvasBottom);
+
+          ctx.fill();
+        }
+
+        if (!directionLeftEnabled) {
+          ctx.beginPath();
+
+          ctx.moveTo(canvasLeft, canvasTop - blurGapBridge);
+          ctx.lineTo(videoLeft, videoTop - blurGapBridge);
+          ctx.lineTo(videoCenterX, videoCenterY);
+          ctx.lineTo(videoLeft, videoBottom + blurGapBridge);
+          ctx.lineTo(canvasLeft, canvasBottom + blurGapBridge);
+
+          ctx.fill();
+        }
+      });
     }
-
-    if (!directionRightEnabled) {
-      this.ctx.beginPath();
-
-      this.ctx.lineTo(canvasRight, canvasTop - blurGapBridge);
-      this.ctx.lineTo(videoRight, videoTop - blurGapBridge);
-      this.ctx.lineTo(videoCenterX, videoCenterY);
-      this.ctx.lineTo(videoRight, videoBottom + blurGapBridge);
-      this.ctx.lineTo(canvasRight, canvasBottom + blurGapBridge);
-
-      this.ctx.fill();
-    }
-
-    if (!directionBottomEnabled) {
-      this.ctx.beginPath();
-
-      this.ctx.moveTo(canvasLeft - blurGapBridge, canvasBottom);
-      this.ctx.lineTo(videoLeft - blurGapBridge, videoBottom);
-      this.ctx.lineTo(videoCenterX, videoCenterY);
-      this.ctx.lineTo(videoRight + blurGapBridge, videoBottom);
-      this.ctx.lineTo(canvasRight + blurGapBridge, canvasBottom);
-
-      this.ctx.fill();
-    }
-
-    if (!directionLeftEnabled) {
-      this.ctx.beginPath();
-
-      this.ctx.moveTo(canvasLeft, canvasTop - blurGapBridge);
-      this.ctx.lineTo(videoLeft, videoTop - blurGapBridge);
-      this.ctx.lineTo(videoCenterX, videoCenterY);
-      this.ctx.lineTo(videoLeft, videoBottom + blurGapBridge);
-      this.ctx.lineTo(canvasLeft, canvasBottom + blurGapBridge);
-
-      this.ctx.fill();
-    }
-
-    this.ctx.filter = 'none';
 
     this.cacheKey = cacheKey;
   }

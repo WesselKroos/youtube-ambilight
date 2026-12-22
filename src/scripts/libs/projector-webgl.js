@@ -1,3 +1,5 @@
+import { CompositedCanvasFilter } from './canvas-filter';
+import { resolveCssHeight } from './canvas-filter-core';
 import { AmbientlightError } from './errors/ambient-light-error';
 import { catchError, wrapErrorHandler } from './errors/generic';
 import {
@@ -474,10 +476,14 @@ export default class ProjectorWebGL {
     if (!this.blurCtx) {
       throw new Error('ProjectorWebGL blur context creation failed');
     }
-    // WebKit (Safari) does not implement CanvasRenderingContext2D.filter:
-    // assigning to it silently does nothing. In that case the blur has to be
-    // applied with a CSS filter on the visible canvas instead.
-    this.supportsCanvasFilter = 'filter' in this.blurCtx;
+    this.blurFilter = new CompositedCanvasFilter(this.blurCanvas, this.blurCtx, {
+      getCssHeight: () =>
+        resolveCssHeight(
+          this.blurCanvas?.offsetHeight,
+          this.ambientlight?.projectorsElem?.style?.height,
+          this.blurCanvas?.height,
+        ),
+    });
     if (getBrowser() === 'Safari') {
       this.blurCtx.imageSmoothingEnabled = true;
       this.blurCtx.imageSmoothingQuality = 'high';
@@ -1388,30 +1394,7 @@ int impreciseI = 0;`
       }, ${this.scale.y + (this.blurBound * 2) / projectorSize.h})`;
     }
     if (this.blurCtx) {
-      if (this.supportsCanvasFilter) {
-        this.blurCanvas.style.filter = '';
-        this.blurCanvas.style.webkitFilter = '';
-        this.blurCtx.filter = `blur(${blurPx / this.blurCanvasScale}px)`;
-      } else {
-        // CanvasRenderingContext2D.filter is not supported by WebKit.
-        // blurPx is expressed in canvas pixels, while a CSS filter works in
-        // the element's CSS pixel coordinate space. Convert using the actual
-        // rendered height of the canvas (fall back to the explicit CSS size
-        // when the element is not laid out yet, e.g. while hidden).
-        const cssHeight =
-          this.blurCanvas.offsetHeight ||
-          parseFloat(this.ambientlight?.projectorsElem?.style?.height) ||
-          this.blurCanvas.height;
-        const cssBlurPx =
-          (blurPx * cssHeight) / Math.max(1, this.blurCanvas.height);
-        // Very small radii provide almost no visible smoothing after the
-        // canvas is scaled to CSS pixels; keep a subtle floor for nonzero blur.
-        const effectiveCssBlurPx = cssBlurPx > 0 ? Math.max(0.5, cssBlurPx) : 0;
-        const blurFilter =
-          effectiveCssBlurPx > 0 ? `blur(${effectiveCssBlurPx}px)` : '';
-        this.blurCanvas.style.filter = blurFilter;
-        this.blurCanvas.style.webkitFilter = blurFilter;
-      }
+      this.blurFilter?.setBlur(blurPx / this.blurCanvasScale);
       this.blurCtx.globalCompositeOperation = 'copy';
     }
 
