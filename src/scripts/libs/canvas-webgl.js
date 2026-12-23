@@ -356,6 +356,8 @@ export class WebGLContext {
       program,
       this.ctx.LINK_STATUS,
     );
+    if (this.isContextLost()) return;
+
     if (!vertexShaderCompiled || !fragmentShaderCompiled || !programLinked) {
       const programCompilationError = new Error('Program compilation failed');
       programCompilationError.name = 'WebGLError';
