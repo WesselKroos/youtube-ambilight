@@ -129,28 +129,39 @@ isolatedScript.addMessageListener(
   },
 );
 
+let originalMastHeadHeight;
+let wasAmbientEnabled = false;
+let wasEnableAndVisible = false;
 const updateImmersiveMode = function updateImmersiveMode(
   enable,
   skipVideoPlayerSetSize = false,
+  ambientEnabled,
 ) {
   const html = document.documentElement;
+  ambientEnabled ??= html.getAttribute('data-ambientlight-enabled') != null;
   const enabled = html.getAttribute('data-ambientlight-immersive') != null;
-  if (enabled === enable) return;
-
-  const scroll = {
-    x: window.scrollX,
-    y: window.scrollY,
-  };
-
+  const enableAndVisible = enable && ambientEnabled;
   html.toggleAttribute('data-ambientlight-immersive', enable);
-  const shift = enable ? 29 : -29;
-  if (scroll.y > 50 && scroll.y < 100) {
-    window.scrollTo(scroll.x, (scroll.y += shift));
+
+  if (wasEnableAndVisible === enableAndVisible) return;
+  wasEnableAndVisible = enableAndVisible;
+
+  if (wasAmbientEnabled && ambientEnabled) {
+    const scroll = {
+      x: window.scrollX,
+      y: window.scrollY,
+    };
+    const shift = enableAndVisible ? 29 : -29;
+    if (scroll.y > 50 && scroll.y < 100) {
+      window.scrollTo(scroll.x, (scroll.y += shift));
+    }
   }
 
   const ytdApp = getElem('ytd-app');
   if (ytdApp?.mastheadHeight) {
-    ytdApp.mastheadHeight += shift;
+    originalMastHeadHeight ??= ytdApp.mastheadHeight;
+    const shift = enableAndVisible ? 29 : 0;
+    ytdApp.mastheadHeight = originalMastHeadHeight + shift;
     ytdApp.updateMastheadCssHeight?.();
   }
 
@@ -299,7 +310,7 @@ isolatedScript.addMessageListener(
       html.toggleAttribute('data-ambientlight-hide-scrollbar', true);
     if (relatedScrollbar)
       html.toggleAttribute('data-ambientlight-related-scrollbar', true);
-    if (immersiveMode) updateImmersiveMode(true, true);
+    if (immersiveMode) updateImmersiveMode(true, true, true);
 
     updateTheme(toDark);
 
@@ -330,7 +341,7 @@ isolatedScript.addMessageListener('hide', function hide({ toDark }) {
   html.toggleAttribute('data-ambientlight-hide-scrollbar', false);
   html.toggleAttribute('data-ambientlight-related-scrollbar', false);
 
-  updateImmersiveMode(false, true);
+  updateImmersiveMode(false, true, false);
 
   updateTheme(toDark);
 

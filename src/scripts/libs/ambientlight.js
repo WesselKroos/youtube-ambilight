@@ -1254,6 +1254,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
   async initAmbientlightElems() {
     this.elem = document.createElement('div');
     this.elem.classList.add('ambientlight');
+    this.elem.style.display = 'none';
 
     this.containerElem = document.createElement('div');
     this.containerElem.classList.add('ambientlight__container');
@@ -3919,6 +3920,7 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     // if (this.settings.relatedScrollbar)
     //   html.setAttribute('data-ambientlight-related-scrollbar', true);
 
+    this.elem.style.display = '';
     const toDark = this.theming.shouldBeDarkTheme(true);
     await mainScript.postAndReceiveMessage('show', {
       // Todo: Set to the correct pageBackgroundGreyness setting value
