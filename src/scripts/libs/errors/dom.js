@@ -103,17 +103,25 @@ export const getOtherUnknownAppElems = () =>
       ].includes(elem.tagName),
   );
 
-export const getPageElems = () => {
+export const getPageElems = (ownElements) => {
   const allSelector =
     'html, body, ytd-app, #content.ytd-app, ytd-watch-flexy, ytd-watch-fixie, ytd-watch-grid, #player-container, ytd-player, #container.ytd-player, .html5-video-player, .ytp-right-controls, .ytp-chrome-controls, .html5-video-container, video, .video-stream, .html5-main-video';
   const otherAppElems = getOtherUnknownAppElems();
 
+  const ownTreeIndexes = {};
   return {
     counts: allSelector.split(',').reduce((counts, selector) => {
       selector = selector.trim();
-      counts[selector] = document.querySelectorAll(selector).length;
+      const elements = Array.from(document.querySelectorAll(selector));
+      if (ownElements[selector]) {
+        ownTreeIndexes[selector] = elements.findIndex(
+          (element) => element === ownElements[selector],
+        );
+      }
+      counts[selector] = elements.length;
       return counts;
     }, {}),
+    ownTreeIndexes,
     otherApps: otherAppElems.map((elem) => elem.tagName),
     otherAppsTree:
       otherAppElems.length > 0

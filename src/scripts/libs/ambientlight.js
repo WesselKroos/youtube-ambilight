@@ -186,7 +186,10 @@ export default class Ambientlight {
       const error = new Error(
         'Cannot find videoPlayerElem: .html5-video-player',
       );
-      error.details = getPageElems();
+      error.details = getPageElems({
+        video: videoElem,
+        '.html5-video-player': this.videoPlayerElem,
+      });
       error.details.videoIsInDocument = document.contains(videoElem);
       error.details.videoIsInBody = document.body?.contains(videoElem);
       error.details.videoTree = getNodeTreeString(videoElem);
@@ -208,7 +211,12 @@ export default class Ambientlight {
       const error = new Error(
         'Cannot find settingsMenuBtnParent: .ytp-right-controls, .ytp-chrome-controls > *:last-child',
       );
-      error.details = getPageElems();
+      error.details = getPageElems({
+        video: this.videoElem,
+        '.html5-video-player': this.videoPlayerElem,
+        'ytd-player': this.ytdPlayerElem,
+        '.html5-video-container': this.videoContainerElem,
+      });
       setWarning(`Failed to load.\n${error.message}`);
       throw error;
     }
