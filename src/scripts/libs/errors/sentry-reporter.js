@@ -126,6 +126,8 @@ export default class SentryReporter {
   static overflowProtection = 0;
   static async captureException(ex) {
     try {
+      if (ex.doNotReport) return;
+
       if (isStorageIOError(ex)) {
         console.error(
           `Your browser extension storage has been deleted/broken. ${'\n'}Restore your extension storage and then reload the extension. ${'\n\n'}${ex?.toString()}`,

@@ -60,6 +60,7 @@ export class WebGLOffscreenCanvas {
 
 export class WebGLContext {
   lostCount = 0;
+  webglcontextlostErrors = [];
 
   constructor(canvas, type, options, ambientlight, settings) {
     return async function WebGLContextConstructor() {
@@ -75,6 +76,7 @@ export class WebGLContext {
 
             this.lost = true;
             this.lostCount++;
+            this.webglcontextlostErrors.push(event.statusMessage);
             this.viewport = undefined;
             this.scaleX = undefined;
             this.scaleY = undefined;
@@ -359,11 +361,22 @@ export class WebGLContext {
     if (this.isContextLost()) return;
 
     if (!vertexShaderCompiled || !fragmentShaderCompiled || !programLinked) {
-      const programCompilationError = new Error('Program compilation failed');
+      const glErrors = [];
+      for (let i = 0; i < 10; i++) {
+        const glError = this.ctx.getError();
+        if (glError === this.ctx.NO_ERROR) break;
+        glErrors.push(webGLErrorToString(glError));
+      }
+      const programCompilationError = new Error(
+        `Program compilation failed: ${glErrors.join(', ')}`,
+      );
       programCompilationError.name = 'WebGLError';
       programCompilationError.details = {
+        glErrors,
         webGLVersion: this.webGLVersion,
         ctxOptions: this.ctxOptions,
+        webglcontextlostErrors: this.webglcontextlostErrors,
+        webglcontextcreationerrors: this.webglcontextcreationerrors,
       };
 
       try {
@@ -411,17 +424,68 @@ export class WebGLContext {
       }
 
       try {
+        programCompilationError.details.VERSION = this.ctx.getParameter(
+          this.ctx.VERSION,
+        );
+        programCompilationError.details.SHADING_LANGUAGE_VERSION =
+          this.ctx.getParameter(this.ctx.SHADING_LANGUAGE_VERSION);
+        programCompilationError.details.MAX_TEXTURE_SIZE =
+          this.ctx.getParameter(this.ctx.MAX_TEXTURE_SIZE);
+        programCompilationError.details.MAX_VERTEX_ATTRIBS =
+          this.ctx.getParameter(this.ctx.MAX_VERTEX_ATTRIBS);
+        programCompilationError.details.MAX_TEXTURE_IMAGE_UNITS =
+          this.ctx.getParameter(this.ctx.MAX_TEXTURE_IMAGE_UNITS);
+        programCompilationError.details.MAX_VARYING_VECTORS =
+          this.ctx.getParameter(this.ctx.MAX_VARYING_VECTORS);
+
+        programCompilationError.details.drawingBuffer = {
+          width: this.ctx.drawingBufferWidth,
+          height: this.ctx.drawingBufferHeight,
+        };
+
+        programCompilationError.details.contextAttributes =
+          this.ctx.getContextAttributes();
+        programCompilationError.details.supportedExtensions =
+          this.ctx.getSupportedExtensions();
+
+        const getPrecisionFormat = (shaderType) => {
+          const format = this.ctx.getShaderPrecisionFormat(
+            shaderType,
+            this.ctx.LOW_FLOAT,
+          );
+          if (!format) return null;
+
+          return {
+            rangeMin: format.rangeMin,
+            rangeMax: format.rangeMax,
+            precision: format.precision,
+          };
+        };
+        programCompilationError.details.lowFloatPrecision = {
+          vertex: getPrecisionFormat(this.ctx.VERTEX_SHADER),
+          fragment: getPrecisionFormat(this.ctx.FRAGMENT_SHADER),
+        };
+      } catch (ex) {
+        programCompilationError.details.webglInformationError = ex;
+      }
+
+      try {
         const debugRendererInfo = this.ctx.getExtension(
           'WEBGL_debug_renderer_info',
         );
-        programCompilationError.details.gpuVendor =
-          debugRendererInfo?.UNMASKED_VENDOR_WEBGL
-            ? this.ctx.getParameter(debugRendererInfo.UNMASKED_VENDOR_WEBGL)
-            : 'unknown';
-        programCompilationError.details.gpuRenderer =
-          debugRendererInfo?.UNMASKED_RENDERER_WEBGL
-            ? this.ctx.getParameter(debugRendererInfo.UNMASKED_RENDERER_WEBGL)
-            : 'unknown';
+        if (debugRendererInfo) {
+          programCompilationError.details.UNMASKED_VENDOR_WEBGL =
+            debugRendererInfo.UNMASKED_VENDOR_WEBGL
+              ? this.ctx.getParameter(debugRendererInfo.UNMASKED_VENDOR_WEBGL)
+              : 'unknown';
+          programCompilationError.details.UNMASKED_RENDERER_WEBGL =
+            debugRendererInfo.UNMASKED_RENDERER_WEBGL
+              ? this.ctx.getParameter(debugRendererInfo.UNMASKED_RENDERER_WEBGL)
+              : 'unknown';
+        } else {
+          programCompilationError.details.WEBGL_debug_renderer_info =
+            debugRendererInfo;
+        }
       } catch (ex) {
         programCompilationError.details.gpuError = ex;
       }

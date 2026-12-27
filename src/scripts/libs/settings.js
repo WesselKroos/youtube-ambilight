@@ -39,6 +39,14 @@ export default class Settings {
       this.menuElemParent = menuElemParent;
 
       await this.getAll();
+      if (!this.menuBtnParent?.isConnected) {
+        throw new AmbientlightError(
+          'Page was navigated away before the ambient light could load.',
+          undefined,
+          true,
+        );
+      }
+
       this.initMenu();
       if (this.webGLCrashDate) this.updateWebGLCrashDescription();
       if (this.pendingWarning) this.pendingWarning();
@@ -1029,7 +1037,7 @@ But if this happens frequently, here are some possible causes:
             valueElem.textContent = this.getSettingListDisplayText(setting);
 
             if (setting.name === 'theme' || setting.name.startsWith('theme.')) {
-              this.ambientlight.theming.updateTheme(true);
+              this.ambientlight.theming?.updateTheme(true);
               return;
             }
 
@@ -1076,7 +1084,7 @@ But if this happens frequently, here are some possible causes:
               }
               this.updateVisibility();
 
-              this.ambientlight.barDetection.reset();
+              this.ambientlight.barDetection?.reset();
               if (this.enabled && this.webGL) {
                 this.ambientlight.buffersCleared = true; // Force a buffer redraw because the buffer can be transferred to the bar detection worker
               }
@@ -1093,7 +1101,7 @@ But if this happens frequently, here are some possible causes:
                 'barSizeDetectionAllowedUnevenBarsPercentage',
               ].includes(setting.name)
             ) {
-              this.ambientlight.barDetection.reset();
+              this.ambientlight.barDetection?.reset();
               if (this.enabled && this.webGL) {
                 this.ambientlight.buffersCleared = true; // Force a buffer redraw because the buffer can be transferred to the bar detection worker
               }
@@ -1386,7 +1394,7 @@ But if this happens frequently, here are some possible causes:
               'detectColoredHorizontalBarSizeEnabled',
             ].some((name) => name === setting.name)
           ) {
-            this.ambientlight.barDetection.reset();
+            this.ambientlight.barDetection?.reset();
             if (this.enabled && this.webGL) {
               this.ambientlight.buffersCleared = true; // Force a buffer redraw because the buffer can be transferred to the bar detection worker
             }
@@ -1418,9 +1426,9 @@ But if this happens frequently, here are some possible causes:
             ].some((name) => name === setting.name)
           ) {
             if (value) {
-              this.ambientlight.stats.update();
+              this.ambientlight.stats?.update();
             } else {
-              this.ambientlight.stats.hide(true);
+              this.ambientlight.stats?.hide(true);
             }
           }
 

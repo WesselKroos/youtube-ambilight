@@ -169,6 +169,19 @@ function setLiveChatTheme(toDark) {
   const liveChatElem = getElem('live-chat');
   if (!liveChatElem) return;
 
+  if (typeof liveChatElem.postToContentWindow !== 'function') {
+    if (!customElements.get('ytd-live-chat-frame')) return; // not yet loaded by YouTube
+
+    const error = new Error('ytd-live-chat-frame has no postToContentWindow');
+    error.details = {
+      tagName: liveChatElem.tagName,
+      constructorName: liveChatElem.constructor?.name,
+      isConnected: liveChatElem.isConnected,
+      hasIframe: !!liveChatElem.querySelector('iframe'),
+    };
+    throw error;
+  }
+
   liveChatElem.postToContentWindow({
     'yt-live-chat-set-dark-theme': toDark,
   });

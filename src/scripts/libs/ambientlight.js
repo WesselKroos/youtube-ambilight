@@ -447,9 +447,10 @@ export default class Ambientlight {
   };
 
   initStyles() {
+    const parent = document.head || document.documentElement;
     this.styleElem = document.createElement('style');
     this.styleElem.appendChild(document.createTextNode(''));
-    document.head.appendChild(this.styleElem);
+    parent.appendChild(this.styleElem);
   }
 
   lastVideoElemSrc = '';

@@ -1,6 +1,8 @@
 export class AmbientlightError extends Error {
-  constructor(message, details) {
+  doNotReport = false;
+  constructor(message, details, doNotReport = false) {
     super(message);
     this.details = details;
+    this.doNotReport = doNotReport;
   }
 }
