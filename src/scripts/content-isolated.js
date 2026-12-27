@@ -499,7 +499,7 @@ const loadAmbientlight = async () => {
   } catch (ex) {
     // Error: IO error: .../MANIFEST-000001: Unable to create sequential file (ChromeMethodBFE: 7::NewSequentialFile::4)
     const tip = isStorageIOError(ex)
-      ? `Your browser extension storage has been deleted/broken. ${'\n'}Restore your extension storage and then reload the extension.`
+      ? `Your browser extension storage has been damaged. ${'\n'}Restore your browser storage and then reload the extension.`
       : `Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension.`;
     setWarning(
       `Your previous settings cannot be loaded. ${tip} ${'\n\n'}${ex?.toString()}`,
@@ -507,7 +507,6 @@ const loadAmbientlight = async () => {
 
     if (
       !(
-        isStorageIOError(ex) ||
         ex?.message === 'uninstalled' ||
         ex?.message?.includes('QuotaExceededError')
       )

@@ -116,7 +116,7 @@ const initializeStorageEntries = (async () => {
     }
   } catch (ex) {
     console.warn(
-      `Failed to initializeStorageEntries | ${ex?.name}: ${ex?.message}`,
+      `Failed to initializeStorageEntries. ${ex?.name}: ${ex?.message}`,
       ex,
     );
   }
@@ -130,7 +130,7 @@ export default class SentryReporter {
 
       if (isStorageIOError(ex)) {
         console.error(
-          `Your browser extension storage has been deleted/broken. ${'\n'}Restore your extension storage and then reload the extension. ${'\n\n'}${ex?.toString()}`,
+          `Your browser extension storage has been deleted/broken. ${'\n'}Restore your browser storage and then reload the extension. ${'\n\n'}${ex?.toString()}`,
         );
         return;
       }

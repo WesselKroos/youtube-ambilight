@@ -10,7 +10,7 @@ import {
   VIEW_FULLSCREEN,
 } from './generic';
 import SettingsConfig, { prepareSettingsConfigOnce } from './settings-config';
-import { getFeedbackFormLink, getVersion } from './utils';
+import { getFeedbackFormLink, getVersion, isStorageIOError } from './utils';
 import { storage } from './storage';
 import { AmbientlightError } from './errors/ambient-light-error';
 import { createDonateSvg } from './images/donate.svg';
@@ -169,9 +169,12 @@ But if this happens frequently, here are some possible causes:
     let storedSettings = {};
     try {
       storedSettings = await Settings.getStoredSettingsCached();
-    } catch {
-      this.setWarning(
-        'Your previous settings cannot be loaded because the extension could have been updated.\nRefresh the page to retry again.',
+    } catch (ex) {
+      const tip = isStorageIOError(ex)
+        ? `Your browser extension storage has been damaged. ${'\n'}Restore your browser storage and then reload the extension.`
+        : `Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension.`;
+      setWarning(
+        `Your previous settings cannot be loaded. ${tip} ${'\n\n'}${ex?.toString()}`,
       );
     }
 
@@ -2277,7 +2280,9 @@ But if this happens frequently, here are some possible causes:
       try {
         entries = (await storage.get(['shown-version-updates'], true)) || {};
       } catch (ex) {
-        console.warn(ex);
+        console.warn(
+          `Failed to retrieve 'shown-version-updates' from storage. ${ex?.name}: ${ex?.message}`,
+        );
         return;
       }
       const installedVersion = entries['shown-version-updates'];

@@ -484,7 +484,9 @@ export default class ProjectorWebGL {
     try {
       return (await storage.get('majorPerformanceCaveatDetected')) || false;
     } catch (ex) {
-      catchError(ex);
+      console.warn(
+        `Failed to retrieve 'majorPerformanceCaveatDetected' from storage. ${ex?.name}: ${ex?.message}`,
+      );
     }
   }
 
