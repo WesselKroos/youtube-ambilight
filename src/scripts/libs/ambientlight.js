@@ -204,9 +204,18 @@ export default class Ambientlight {
     // videoContainerElem is optional and only used in the videoOverlayEnabled setting
     this.videoContainerElem = videoElem.closest('.html5-video-container');
 
-    this.settingsMenuBtnParent = this.videoPlayerElem.querySelector(
-      '.ytp-right-controls, .ytp-chrome-controls > *:last-child',
-    );
+    let potentialContainer = this.videoPlayerElem;
+    const btnParentSelector =
+      '.ytp-right-controls, .ytp-chrome-controls > *:last-child';
+    this.settingsMenuBtnParent =
+      potentialContainer.querySelector(btnParentSelector);
+    // Support custom user configurations where the settings are located elsewhere
+    while (!this.settingsMenuBtnParent && potentialContainer?.parentElement) {
+      potentialContainer = potentialContainer?.parentElement;
+      this.settingsMenuBtnParent =
+        potentialContainer.querySelector(btnParentSelector);
+    }
+
     if (!this.settingsMenuBtnParent) {
       const error = new Error(
         'Cannot find settingsMenuBtnParent: .ytp-right-controls, .ytp-chrome-controls > *:last-child',
