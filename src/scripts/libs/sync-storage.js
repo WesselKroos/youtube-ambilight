@@ -1,4 +1,4 @@
-import { appendErrorStack, wrapErrorHandler } from "./errors/generic";
+import { appendErrorStack, wrapErrorHandler } from './errors/generic';
 
 class SyncStorage {
   async set(nameOrNamesAndValues, value = undefined) {
@@ -44,8 +44,8 @@ class SyncStorage {
               multiple
                 ? result
                 : result[nameOrNames] === undefined
-                ? null
-                : result[nameOrNames]
+                  ? null
+                  : result[nameOrNames],
             );
           } catch (ex) {
             appendErrorStack(stackHolder.stack, ex);
@@ -68,7 +68,7 @@ class SyncStorage {
       this.onChangedListeners.push({ handler, wrappedHandler });
     } catch (ex) {
       console.warn(
-        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them.",
       );
       console.debug(ex);
     }
@@ -77,11 +77,11 @@ class SyncStorage {
   removeListener(handler) {
     try {
       const entry = this.onChangedListeners.find(
-        (entry) => entry.handler === handler
+        (entry) => entry.handler === handler,
       );
       if (!entry)
         throw new Error(
-          'Cannot remove a storage.sync.onChange listener that has never been added'
+          'Cannot remove a storage.sync.onChange listener that has never been added',
         );
 
       chrome.storage.sync.onChanged.removeListener(entry.wrappedHandler);
@@ -89,7 +89,7 @@ class SyncStorage {
       this.onChangedListeners.splice(this.onChangedListeners.indexOf(entry), 1);
     } catch {
       console.warn(
-        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them."
+        "Failed to listen to sync-storage changes. If any setting changes you'll have to manually refresh the page to update them.",
       );
     }
   }

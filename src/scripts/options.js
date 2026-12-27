@@ -27,7 +27,7 @@ for (const input of checkboxInputs) {
       await storage.set('crashOptions', crashOptions);
     } catch {
       alert(
-        'Crash reports options changed to many times. Please wait a few seconds.'
+        'Crash reports options changed to many times. Please wait a few seconds.',
       );
       input.checked = !input.checked;
       crashOptions[input.name] = input.checked;
@@ -58,7 +58,7 @@ if (!chrome?.storage?.local?.onChanged) {
 
 const importExportStatus = document.querySelector('#importExportStatus');
 const importExportStatusDetails = document.querySelector(
-  '#importExportStatusDetails'
+  '#importExportStatusDetails',
 );
 let importWarnings = [];
 const importSettings = async (storageName, importJson) => {
@@ -94,8 +94,8 @@ const importSettings = async (storageName, importJson) => {
       if (!setting) {
         importWarnings.push(
           `Skipped "${name}": ${JSON.stringify(
-            value
-          )}. This settings might have been removed or migrated to another name after an update.`
+            value,
+          )}. This settings might have been removed or migrated to another name after an update.`,
         );
         continue;
       }
@@ -104,14 +104,14 @@ const importSettings = async (storageName, importJson) => {
       if (type === 'checkbox' || type === 'section') {
         if (typeof value !== 'boolean') {
           importWarnings.push(
-            `Skipped "${name}": ${JSON.stringify(value)} is not a boolean.`
+            `Skipped "${name}": ${JSON.stringify(value)} is not a boolean.`,
           );
           continue;
         }
       } else if (type === 'list') {
         if (typeof value !== 'number') {
           importWarnings.push(
-            `Skipped "${name}": ${JSON.stringify(value)} is not a number.`
+            `Skipped "${name}": ${JSON.stringify(value)} is not a number.`,
           );
           continue;
         }
@@ -119,26 +119,26 @@ const importSettings = async (storageName, importJson) => {
         if (valueRoundingLeft !== 0) {
           importWarnings.push(
             `Rounded down "${name}": ${JSON.stringify(
-              value
+              value,
             )} is not in steps of ${step}${
               min === undefined ? '' : ` from ${min}`
-            }.`
+            }.`,
           );
           value = Math.round(value * 1000 - valueRoundingLeft) / 1000;
         }
         if (min !== undefined && value < min) {
           importWarnings.push(
             `Clipped "${name}": ${JSON.stringify(
-              value
-            )} is lower than the minimum of ${min}.`
+              value,
+            )} is lower than the minimum of ${min}.`,
           );
           value = min;
         }
         if (max !== undefined && value > max) {
           importWarnings.push(
             `Clipped "${name}": ${JSON.stringify(
-              value
-            )} is higher than the maximum of ${max}.`
+              value,
+            )} is higher than the maximum of ${max}.`,
           );
           value = max;
         }
@@ -158,7 +158,7 @@ const importSettings = async (storageName, importJson) => {
 (Refresh any open YouTube browser tabs to use the new settings.)${
       importWarnings.length
         ? `\n\nWith ${importWarnings.length} warnings:\n- ${importWarnings.join(
-            '\n- '
+            '\n- ',
           )}`
         : ''
     }`;
@@ -168,13 +168,13 @@ const importSettings = async (storageName, importJson) => {
     importWarnings = [];
 
     importExportStatusDetails.textContent = `View imported settings (Click to view)\nNote: The blur setting is internally converted to blur2\n\n${Object.keys(
-      settings
+      settings,
     )
       .map(
         (key) =>
           `${key.substring('setting-'.length)}: ${JSON.stringify(
-            settings[key]
-          )}`
+            settings[key],
+          )}`,
       )
       .join('\n')}`;
   } catch (ex) {
@@ -194,12 +194,12 @@ const exportSettings = async (storageName, exportJson) => {
 
     let exportObject = {};
     const settings = Object.keys(storageData).filter((key) =>
-      key.startsWith('setting-')
+      key.startsWith('setting-'),
     );
     for (const key of settings) {
       const name = key.substring('setting-'.length);
       const existsInConfig = SettingsConfig.some(
-        (setting) => setting.name === name
+        (setting) => setting.name === name,
       );
       if (!existsInConfig) continue;
 
@@ -207,7 +207,7 @@ const exportSettings = async (storageName, exportJson) => {
     }
     if (!Object.keys(exportObject).length)
       throw new Error(
-        'Nothing to export. All settings still have their default values.'
+        'Nothing to export. All settings still have their default values.',
       );
 
     // Temporarely export the setting blur2 as blur
@@ -227,7 +227,7 @@ const exportSettings = async (storageName, exportJson) => {
       Object.keys(exportObject).length
     } settings to ${storageName}`;
     importExportStatusDetails.textContent = `View exported settings (Click to view)\n\n${Object.keys(
-      exportObject
+      exportObject,
     )
       .map((key) => `${key}: ${JSON.stringify(exportObject[key])}`)
       .join('\n')}`;
@@ -273,9 +273,17 @@ on(importFileInput, 'change', async (e) => {
 });
 
 on(importFileButton, 'click', () => {
-  window.addEventListener('unload', onFilePickerClosedPopupWindow, { once: true });
+  window.addEventListener('unload', onFilePickerClosedPopupWindow, {
+    once: true,
+  });
   importFileInput.click();
-  setTimeout(() => window.removeEventListener('unload', onFilePickerClosedPopupWindow, { once: true }), 1000);
+  setTimeout(
+    () =>
+      window.removeEventListener('unload', onFilePickerClosedPopupWindow, {
+        once: true,
+      }),
+    1000,
+  );
 });
 
 let exportedSettingsLink;
@@ -290,7 +298,7 @@ on(exportFileButton, 'click', async () => {
     link.setAttribute('download', 'ambient-light-for-youtube-settings.json');
     link.setAttribute(
       'title',
-      'If the automatic download was blocked:\n1. Right click on this link \n2. Click on "Save link as..."'
+      'If the automatic download was blocked:\n1. Right click on this link \n2. Click on "Save link as..."',
     );
     link.style.display = 'block';
     link.style.marginTop = '0';
@@ -298,7 +306,7 @@ on(exportFileButton, 'click', async () => {
     link.textContent = 'ambient-light-for-youtube-settings.json';
     importExportStatusDetails.parentElement.insertBefore(
       link,
-      importExportStatusDetails
+      importExportStatusDetails,
     );
 
     link.click();
@@ -321,7 +329,7 @@ on(exportAccountButton, 'click', async () => {
 });
 
 const importableAccountStatus = document.querySelector(
-  '#importableAccountStatus'
+  '#importableAccountStatus',
 );
 const updateImportableAccountStatus = async () => {
   const jsonString = await syncStorage.get('settings-date');

@@ -38,8 +38,8 @@ const workerCode = function () {
             xi * storyboard.width,
             yi * storyboard.height,
             storyboard.width,
-            storyboard.height
-          )
+            storyboard.height,
+          ),
         );
       }
     }
@@ -130,7 +130,6 @@ const workerCode = function () {
     const pixelCount = data1.length / 4;
     return diffSum / 255 / pixelCount;
 
-
     // const diffs = [];
     // for (let i = 0; i < image1.data.length; i += 4) {
     //   diffs.push(
@@ -186,7 +185,7 @@ const workerCode = function () {
 
     const secondPageImageDatasPromise = getStoryboardPageImageDatas(
       storyboard,
-      secondPage
+      secondPage,
     );
     const middlePageImageDatasPromise =
       middlePage > secondPage && middlePage < secondlastPage
@@ -208,7 +207,8 @@ const workerCode = function () {
     ];
 
     const differences = getStoryboardPageDifferences(imageDatas);
-    const averageDifference = differences.reduce((diffs, diff) => diffs + diff, 0) / differences.length;
+    const averageDifference =
+      differences.reduce((diffs, diff) => diffs + diff, 0) / differences.length;
     return averageDifference;
   };
 
@@ -223,7 +223,7 @@ const workerCode = function () {
     const baseUrl = e.data.storyboard.baseUrl;
     try {
       const difference = await getAverageVideoFramesDifference(
-        e.data.storyboard
+        e.data.storyboard,
       );
       this.postMessage({
         id,
@@ -300,7 +300,7 @@ export const getAverageVideoFramesDifference = async (format) => {
           err = new Error(
             `static-image-detection-worker.js: ${
               err.message ?? 'Unknown error'
-            }`
+            }`,
           );
           err.details = details;
         }
@@ -315,7 +315,7 @@ export const getAverageVideoFramesDifference = async (format) => {
             if (e.data.error.stack?.replace) {
               e.data.error.stack = e.data.error.stack?.replace(
                 /blob:.+?:\/.+?:/g,
-                'extension://scripts/static-image-detection-worker.js:'
+                'extension://scripts/static-image-detection-worker.js:',
               );
             }
             appendErrorStack(stackHolder.stack, e.data.error);
@@ -331,7 +331,7 @@ export const getAverageVideoFramesDifference = async (format) => {
           reject(ex);
         }
       }.bind(this);
-    }.bind(this)
+    }.bind(this),
   );
   worker.postMessage({
     id,

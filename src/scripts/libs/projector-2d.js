@@ -35,7 +35,7 @@ export default class Projector2d {
     }
 
     this.settings.setWarning(
-      `Failed to restore the renderer from a GPU crash.${canvas2DCrashTips}`
+      `Failed to restore the renderer from a GPU crash.${canvas2DCrashTips}`,
     );
   };
 
@@ -44,7 +44,7 @@ export default class Projector2d {
       console.error('Projector2D context restore failed 3 times');
 
       this.settings.setWarning(
-        `Failed to restore 3 times the renderer from a GPU crash.${canvas2DCrashTips}`
+        `Failed to restore 3 times the renderer from a GPU crash.${canvas2DCrashTips}`,
       );
       return;
     }
@@ -74,16 +74,15 @@ export default class Projector2d {
       this.projectors = [];
     }
 
-    this.projectors = this.projectors.filter(function removeExcessProjector(
-      projector,
-      i
-    ) {
-      if (i >= levels) {
-        projector.elem.remove();
-        return false;
-      }
-      return true;
-    });
+    this.projectors = this.projectors.filter(
+      function removeExcessProjector(projector, i) {
+        if (i >= levels) {
+          projector.elem.remove();
+          return false;
+        }
+        return true;
+      },
+    );
 
     for (let i = this.projectors.length; i < levels; i++) {
       const projectorElem = new Canvas(this.width, this.height);
@@ -114,9 +113,8 @@ export default class Projector2d {
   rescale(scales, lastScale, projectorSize, crop, settings) {
     this.crop = crop;
     for (let i = 0; i < scales.length; i++) {
-      this.projectors[
-        i
-      ].elem.style.transform = `scale(${scales[i].x}, ${scales[i].y})`;
+      this.projectors[i].elem.style.transform =
+        `scale(${scales[i].x}, ${scales[i].y})`;
     }
 
     this.shadow.rescale(lastScale, projectorSize, settings);
@@ -141,7 +139,7 @@ export default class Projector2d {
         0,
         0,
         projector.elem.width,
-        projector.elem.height
+        projector.elem.height,
       );
     }
   }
@@ -152,7 +150,7 @@ export default class Projector2d {
         0,
         0,
         projector.elem.width,
-        projector.elem.height
+        projector.elem.height,
       );
     }
   }

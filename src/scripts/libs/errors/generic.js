@@ -16,7 +16,7 @@ export const appendErrorStack = (stack, ex) => {
   try {
     const stackToAppend = stack?.substring(stack?.indexOf('\n') + 1);
     const stackToSearch = stackToAppend?.substring(
-      stackToAppend?.indexOf('\n') + 1
+      stackToAppend?.indexOf('\n') + 1,
     ); // The first line in the stack trace can contain an extra function name
     const alreadyContainsStack =
       (ex?.stack || ex?.message || ex?.toString())?.indexOf(stackToSearch) !==
@@ -46,7 +46,12 @@ const withErrorHandler = (callback, reportOnce, stackHolder, reported) => {
       try {
         return callback(...args);
       } catch (ex) {
-        wrapErrorHandlerHandleError(stackHolder.stack, ex, reportOnce, reported);
+        wrapErrorHandlerHandleError(
+          stackHolder.stack,
+          ex,
+          reportOnce,
+          reported,
+        );
       }
     },
   };
@@ -60,7 +65,12 @@ const withAsyncErrorHandler = (callback, reportOnce, stackHolder, reported) => {
       try {
         return await callback(...args);
       } catch (ex) {
-        wrapErrorHandlerHandleError(stackHolder.stack, ex, reportOnce, reported);
+        wrapErrorHandlerHandleError(
+          stackHolder.stack,
+          ex,
+          reportOnce,
+          reported,
+        );
       }
     },
   };
@@ -70,10 +80,15 @@ const withAsyncErrorHandler = (callback, reportOnce, stackHolder, reported) => {
 export const wrapErrorHandler = (() => {
   const AsyncFunction = (async () => {}).constructor;
   const container = {
-    '_': (callback, reportOnce = false) =>
-    (callback instanceof AsyncFunction
-      ? withAsyncErrorHandler
-      : withErrorHandler)(callback, reportOnce, new Error(), reportOnce ? [] : undefined)
-    };
-    return container['_']
+    _: (callback, reportOnce = false) =>
+      (callback instanceof AsyncFunction
+        ? withAsyncErrorHandler
+        : withErrorHandler)(
+        callback,
+        reportOnce,
+        new Error(),
+        reportOnce ? [] : undefined,
+      ),
+  };
+  return container['_'];
 })();

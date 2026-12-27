@@ -95,8 +95,10 @@ export default class ProjectorShadow {
 
     const canvasTop = -canvasBlurGapOvershoot;
     const canvasLeft = -canvasBlurGapOvershoot;
-    const canvasBottom = scaleH * (edge.h + video.h + edge.h) + canvasBlurGapOvershoot;
-    const canvasRight = scaleW * (edge.w + video.w + edge.w) + canvasBlurGapOvershoot;
+    const canvasBottom =
+      scaleH * (edge.h + video.h + edge.h) + canvasBlurGapOvershoot;
+    const canvasRight =
+      scaleW * (edge.w + video.w + edge.w) + canvasBlurGapOvershoot;
 
     const videoTop = scaleH * edge.h;
     const videoLeft = scaleW * edge.w;

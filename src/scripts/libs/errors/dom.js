@@ -49,7 +49,7 @@ const nodeEntryToString = (entry) => {
 
 export const getSelectorTreeString = (selector) => {
   const trees = Array.from(document.querySelectorAll(selector)).map((elem) =>
-    getNodeTree(elem)
+    getNodeTree(elem),
   );
 
   const documentTrees = [];
@@ -68,7 +68,7 @@ export const getSelectorTreeString = (selector) => {
       }
 
       const existingEntry = previousEntry.children.find(
-        (entry) => entry.node === node
+        (entry) => entry.node === node,
       );
       if (existingEntry) {
         previousEntry = existingEntry;
@@ -85,7 +85,7 @@ export const getSelectorTreeString = (selector) => {
     .map((documentTree) =>
       documentTree
         ? nodeEntryToString(documentTree)
-        : `No nodes found for selector: '${selector}'`
+        : `No nodes found for selector: '${selector}'`,
     )
     .join('\n');
 };
@@ -100,7 +100,7 @@ export const getOtherUnknownAppElems = () =>
         'YTCP-APP',
         'YTLR-APP',
         'DAILY-COMPANION-APP',
-      ].includes(elem.tagName)
+      ].includes(elem.tagName),
   );
 
 export const getPageElems = () => {
@@ -118,7 +118,7 @@ export const getPageElems = () => {
     otherAppsTree:
       otherAppElems.length > 0
         ? getSelectorTreeString(
-            otherAppElems.map((elem) => elem.tagName).join(',')
+            otherAppElems.map((elem) => elem.tagName).join(','),
           )
         : undefined,
     ΩTree: getSelectorTreeString(allSelector),

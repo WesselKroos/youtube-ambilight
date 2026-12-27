@@ -1,5 +1,5 @@
 import { AmbientlightError } from './errors/ambient-light-error';
-import { catchError, wrapErrorHandler } from './errors/generic';
+import { wrapErrorHandler } from './errors/generic';
 import {
   canvasWebGLCrashTips,
   ctxOptions,

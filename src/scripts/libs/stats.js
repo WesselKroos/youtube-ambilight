@@ -26,7 +26,7 @@ export default class Stats {
 
     this.ambientlightFTLegendElem = document.createElement('div');
     this.ambientlightFTLegendElem.classList.add(
-      'ambientlight__ambientlight-ft-legend'
+      'ambientlight__ambientlight-ft-legend',
     );
     const ambientlightFTLegendElemNode = document.createTextNode('');
     this.ambientlightFTLegendElem.appendChild(ambientlightFTLegendElemNode);
@@ -34,33 +34,33 @@ export default class Stats {
 
     this.ambientlightFTAxisLegendsElem = document.createElement('div');
     this.ambientlightFTAxisLegendsElem.classList.add(
-      'ambientlight__ambientlight-ft-axis-legends'
+      'ambientlight__ambientlight-ft-axis-legends',
     );
 
     this.ambientlightFTAxisLegendTopElem = document.createElement('div');
     this.ambientlightFTAxisLegendTopElem.classList.add(
       'ambientlight__ambientlight-ft-axis-legend',
-      'ambientlight__ambientlight-ft-axis-legend--top'
+      'ambientlight__ambientlight-ft-axis-legend--top',
     );
     const ambientlightFTAxisLegendTopElemNode = document.createTextNode('');
     this.ambientlightFTAxisLegendTopElem.appendChild(
-      ambientlightFTAxisLegendTopElemNode
+      ambientlightFTAxisLegendTopElemNode,
     );
     this.ambientlightFTAxisLegendsElem.append(
-      this.ambientlightFTAxisLegendTopElem
+      this.ambientlightFTAxisLegendTopElem,
     );
 
     this.ambientlightFTAxisLegendBottomElem = document.createElement('div');
     this.ambientlightFTAxisLegendBottomElem.classList.add(
       'ambientlight__ambientlight-ft-axis-legend',
-      'ambientlight__ambientlight-ft-axis-legend--bottom'
+      'ambientlight__ambientlight-ft-axis-legend--bottom',
     );
     const ambientlightFTAxisLegendBottomElemNode = document.createTextNode('');
     this.ambientlightFTAxisLegendBottomElem.appendChild(
-      ambientlightFTAxisLegendBottomElemNode
+      ambientlightFTAxisLegendBottomElemNode,
     );
     this.ambientlightFTAxisLegendsElem.append(
-      this.ambientlightFTAxisLegendBottomElem
+      this.ambientlightFTAxisLegendBottomElem,
     );
 
     this.ambientlightFTElem.append(this.ambientlightFTAxisLegendsElem);
@@ -79,43 +79,43 @@ export default class Stats {
     this.displayFPSElem = appendFPSItem('ambientlight__display-fps');
     this.videoFPSElem = appendFPSItem('ambientlight__video-fps');
     this.videoDroppedFramesElem = appendFPSItem(
-      'ambientlight__video-dropped-frames'
+      'ambientlight__video-dropped-frames',
     );
     this.videoSyncedElem = appendFPSItem('ambientlight__video-synced');
     this.ambientlightFPSElem = appendFPSItem('ambientlight__ambientlight-fps');
     this.ambientlightDroppedFramesElem = appendFPSItem(
-      'ambientlight__ambientlight-dropped-frames'
+      'ambientlight__ambientlight-dropped-frames',
     );
 
     this.videoResolutionElem = appendFPSItem('ambientlight__video-resolution');
     this.videoSyncedResolutionElem = appendFPSItem(
-      'ambientlight__video-synced-resolution'
+      'ambientlight__video-synced-resolution',
     );
     if (!this.ambientlight.shouldDrawDirectlyFromVideoElem())
       this.videoBufferResolutionElem = appendFPSItem(
-        'ambientlight__video-buffer-resolution'
+        'ambientlight__video-buffer-resolution',
       );
     this.projectorBufferResolutionElem = appendFPSItem(
-      'ambientlight__projector-buffer-resolution'
+      'ambientlight__projector-buffer-resolution',
     );
     this.projectorResolutionElem = appendFPSItem(
-      'ambientlight__projector-resolution'
+      'ambientlight__projector-resolution',
     );
 
     this.barDetectionFPSElem = appendFPSItem(
-      'ambientlight__ambientlight-bar-detection-fps'
+      'ambientlight__ambientlight-bar-detection-fps',
     );
     this.barDetectionDurationElem = appendFPSItem(
-      'ambientlight__ambientlight-bar-detection-duration'
+      'ambientlight__ambientlight-bar-detection-duration',
     );
     this.barDetectionHorizontalResultElem = appendFPSItem(
-      'ambientlight__ambientlight-bar-detection-horizontal-result'
+      'ambientlight__ambientlight-bar-detection-horizontal-result',
     );
     this.barDetectionVerticalResultElem = appendFPSItem(
-      'ambientlight__ambientlight-bar-detection-vertical-result'
+      'ambientlight__ambientlight-bar-detection-vertical-result',
     );
     this.barDetectionGraphElem = appendFPSItem(
-      'ambientlight__ambientlight-bar-detection-graph'
+      'ambientlight__ambientlight-bar-detection-graph',
     );
     this.barDetectionGraphElem.style.height = '256px';
     this.barDetectionGraphElem.style.display = 'none';
@@ -171,7 +171,7 @@ export default class Stats {
             0,
             0,
             this.barDetectionCanvas.width,
-            this.barDetectionCanvas.height
+            this.barDetectionCanvas.height,
           );
           this.barDetectionCanvas.width = 1;
           this.barDetectionCanvas.height = 1;
@@ -182,7 +182,7 @@ export default class Stats {
             0,
             0,
             this.barDetectionBufferCanvas.width,
-            this.barDetectionBufferCanvas.height
+            this.barDetectionBufferCanvas.height,
           );
           this.barDetectionBufferCanvas.width = 1;
           this.barDetectionBufferCanvas.height = 1;
@@ -210,7 +210,7 @@ export default class Stats {
             0,
             0,
             this.frameTimesCanvas.width,
-            this.frameTimesCanvas.height
+            this.frameTimesCanvas.height,
           );
         this.ambientlightFTElem.removeChild(this.frameTimesCanvas);
         this.ambientlightFTElem.style.display = 'none';
@@ -259,10 +259,10 @@ export default class Stats {
             } 
           [ draw: ${(projector?.blurDrawTime ?? 0).toFixed(1)}ms]`
           : projector?.projectors?.length
-          ? `${projector?.projectors[0]?.elem?.width ?? '?'}x${
-              projector?.projectors[0]?.elem?.height ?? '?'
-            }`
-          : `?x?`
+            ? `${projector?.projectors[0]?.elem?.width ?? '?'}x${
+                projector?.projectors[0]?.elem?.height ?? '?'
+              }`
+            : `?x?`
       }`;
 
       this.videoResolutionElem.childNodes[0].nodeValue = videoResolution;
@@ -277,14 +277,14 @@ export default class Stats {
         const projectorBuffer = this.ambientlight.projectorBuffer;
         const videoBufferResolution = `
           VIDEO BUFFER: ${projectorBuffer?.elem?.width ?? '?'}x${
-          projectorBuffer?.elem?.height ?? '?'
-        }${
-          projectorBuffer?.ctx?.loadTime === undefined
-            ? ''
-            : `
+            projectorBuffer?.elem?.height ?? '?'
+          }${
+            projectorBuffer?.ctx?.loadTime === undefined
+              ? ''
+              : `
           [ load: ${(projectorBuffer?.ctx?.loadTime ?? 0).toFixed(1)}ms
           | draw: ${(projectorBuffer?.ctx?.drawTime ?? 0).toFixed(1)}ms]`
-        }`;
+          }`;
         this.videoBufferResolutionElem.childNodes[0].nodeValue =
           videoBufferResolution;
       }
@@ -319,7 +319,7 @@ export default class Stats {
       const ambientlightFrameRate = this.ambientlight.ambientlightFrameRate;
       const framerateLimit = this.ambientlight.getRealFramerateLimit();
       const ambientlightFPSText = `AMBIENT: ${ambientlightFrameRate.toFixed(
-        2
+        2,
       )} ${
         ambientlightFrameRate
           ? `(${(1000 / ambientlightFrameRate).toFixed(1)}ms)${
@@ -334,8 +334,8 @@ export default class Stats {
         ambientlightFrameRate < ambientlightFrameRateTarget * 0.9
           ? '#f55'
           : ambientlightFrameRate < ambientlightFrameRateTarget - 0.2
-          ? '#ff3'
-          : '#7f7';
+            ? '#ff3'
+            : '#7f7';
 
       // Ambientlight dropped frames
       const ambientlightDroppedFramesText = `AMBIENT DROPPED: ${this.ambientlight.ambientlightVideoDroppedFrameCount}`;
@@ -375,8 +375,8 @@ export default class Stats {
         displayFrameRate < videoFrameRate - 1
           ? '#f55'
           : displayFrameRate < videoFrameRate - 0.2
-          ? '#ff3'
-          : '#7f7';
+            ? '#ff3'
+            : '#7f7';
 
       this.displayFPSElem.childNodes[0].nodeValue = displayFPSText;
       this.displayFPSElem.style.color = displayFPSColor;
@@ -462,7 +462,7 @@ export default class Stats {
     frameTimes.frameEnd = performance.now();
     const droppedVideoFrameTimes = this.videoFrameTimes.splice(
       0,
-      this.videoFrameTimes.indexOf(frameTimes.video) + 1
+      this.videoFrameTimes.indexOf(frameTimes.video) + 1,
     ); // Remove all historic video frametimes
     droppedVideoFrameTimes.pop(); // Remove the current video frametime
     for (const video of droppedVideoFrameTimes) {
@@ -476,12 +476,12 @@ export default class Stats {
       function addAmbientDisplayFrametime() {
         frameTimes.display = performance.now();
       }.bind(this),
-      { timeout: 1 }
+      { timeout: 1 },
     );
     requestIdleCallback(
       function addAmbientDisplayComplete() {
         frameTimes.complete = performance.now();
-      }.bind(this)
+      }.bind(this),
     );
   };
 
@@ -493,7 +493,7 @@ export default class Stats {
             0,
             0,
             this.frameTimesCanvas.width,
-            this.frameTimesCanvas.height
+            this.frameTimesCanvas.height,
           );
         this.ambientlightFTElem.removeChild(this.frameTimesCanvas);
         this.ambientlightFTLegendElem.childNodes[0].nodeValue = '';
@@ -529,31 +529,31 @@ export default class Stats {
       frameTimes
         .filter((ft) => ft.video?.present && ft.video?.decode)
         .map((ft) => ft.video.present - ft.video.decode)
-        .filter((x) => x != 0)
+        .filter((x) => x != 0),
     );
     const ambientProcessingRange = this.getRange(
       frameTimes
         .filter((ft) => ft.display && ft.video?.receive)
         .map((ft) => ft.display - ft.video.receive)
-        .filter((x) => x != 0)
+        .filter((x) => x != 0),
     );
     const compositorProcessingRange = this.getRange(
       frameTimes
         .filter((ft) => ft.complete && ft.display)
         .map((ft) => ft.complete - ft.display)
-        .filter((x) => x != 0)
+        .filter((x) => x != 0),
     );
     const ambientlightBudgetRange = this.getRange(
       frameTimes
         .filter((ft) => ft.video?.display && ft.video?.receive)
         .map((ft) => ft.video.display - ft.video.receive)
-        .filter((x) => x != 0)
+        .filter((x) => x != 0),
     );
     const delayedFrames = frameTimes.filter(
-      (ft) => ft.drawEnd && ft.video?.display && ft.drawEnd > ft.video.display
+      (ft) => ft.drawEnd && ft.video?.display && ft.drawEnd > ft.video.display,
     ).length;
     const skippedFrames = frameTimes.filter(
-      (ft) => !ft.video?.decode || !ft.drawEnd
+      (ft) => !ft.video?.decode || !ft.drawEnd,
     ).length;
 
     const legend = `               VERTICAL BARS             MIN        MAX
@@ -599,7 +599,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
           e.preventDefault();
           this.ambientlightFTElem.toggleAttribute('legend');
         },
-        { capture: true }
+        { capture: true },
       );
       on(
         this.frameTimesCanvas,
@@ -607,7 +607,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         (e) => {
           e.preventDefault();
         },
-        { capture: true }
+        { capture: true },
       ); // Prevent pause
       this.ambientlightFTElem.appendChild(this.frameTimesCanvas);
       this.ambientlightFTElem.style.display = '';
@@ -698,19 +698,19 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
     let averageMinTimes = offsettedFrameTimes
       .map((ft) =>
         Math.min(
-          ...[ft.video?.decode, ft.video?.compose].filter((t) => isFinite(t))
-        )
+          ...[ft.video?.decode, ft.video?.compose].filter((t) => isFinite(t)),
+        ),
       )
       .filter((t) => isFinite(t))
       .sort((a, b) => a - b);
     const minPercentile90Length = Math.floor(averageMinTimes.length * 0.9);
     const averageMinTimesPercentile90 = averageMinTimes.slice(
       averageMinTimes.length - minPercentile90Length,
-      minPercentile90Length
+      minPercentile90Length,
     );
     const min =
       Math.round(
-        Math.min(...averageMinTimesPercentile90) / displayFrameDuration
+        Math.min(...averageMinTimesPercentile90) / displayFrameDuration,
       ) * displayFrameDuration;
 
     let averageMaxTimes = offsettedFrameTimes
@@ -721,26 +721,26 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
             ft.drawEnd,
             ft.nextCompose,
             ft.nextDisplay,
-          ].filter((t) => isFinite(t))
-        )
+          ].filter((t) => isFinite(t)),
+        ),
       )
       .filter((t) => isFinite(t))
       .sort((a, b) => a - b);
     const maxPercentile90Length = Math.floor(averageMaxTimes.length * 0.9);
     const averageMaxTimesPercentile90 = averageMaxTimes.slice(
       0,
-      maxPercentile90Length
+      maxPercentile90Length,
     );
     const max =
       Math.round(
-        Math.max(...averageMaxTimesPercentile90) / displayFrameDuration
+        Math.max(...averageMaxTimesPercentile90) / displayFrameDuration,
       ) * displayFrameDuration;
 
     this.ambientlightFTAxisLegendTopElem.childNodes[0].nodeValue = `${max.toFixed(
-      1
+      1,
     )}ms`;
     this.ambientlightFTAxisLegendBottomElem.childNodes[0].nodeValue = `${min.toFixed(
-      1
+      1,
     )}ms`;
 
     const range = max - min + displayFrameDuration;
@@ -819,7 +819,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
     const sortedList = list.sort((a, b) => a - b);
     return [sortedList[0], sortedList[sortedList.length - 1]].map((value) =>
-      (value === undefined ? '?' : value.toFixed(1)).padStart(8, ' ')
+      (value === undefined ? '?' : value.toFixed(1)).padStart(8, ' '),
     );
   };
 
@@ -862,7 +862,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
             0,
             0,
             this.barDetectionCanvas.width,
-            this.barDetectionCanvas.height
+            this.barDetectionCanvas.height,
           );
           this.barDetectionCanvas.width = 1;
           this.barDetectionCanvas.height = 1;
@@ -873,7 +873,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
             0,
             0,
             this.barDetectionBufferCanvas.width,
-            this.barDetectionBufferCanvas.height
+            this.barDetectionBufferCanvas.height,
           );
           this.barDetectionBufferCanvas.width = 1;
           this.barDetectionBufferCanvas.height = 1;
@@ -887,14 +887,14 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
     }
 
     const durations = this.barDetectionDurations.slice(
-      -this.barDetectionDurationsMax
+      -this.barDetectionDurationsMax,
     );
     this.barDetectionDurations = durations;
 
     const duration = durations.length
       ? Math.round(
           durations.reduce((total, duration) => total + duration, 0) /
-            durations.length
+            durations.length,
         ).toFixed(1)
       : undefined;
 
@@ -909,7 +909,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
     const barDetectionFPS = throttle
       ? `${Math.round(1000 / throttle).toFixed(2)} (${(throttle / 1000).toFixed(
-          1
+          1,
         )}s)`
       : 'VIDEO FPS';
 
@@ -934,7 +934,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
       this.barDetectionCanvas.setAttribute(
         'title',
-        `LINES \nBlue:        Detected bar\nGreen:     Detected edge \nOrange:  Diverging edge \nGray:       Ignored edge \nRed:        Scanline`
+        `LINES \nBlue:        Detected bar\nGreen:     Detected edge \nOrange:  Diverging edge \nGray:       Ignored edge \nRed:        Scanline`,
       );
       on(
         this.barDetectionCanvas,
@@ -943,7 +943,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
           e.preventDefault();
           this.barDetectionGraphElem.toggleAttribute('legend');
         },
-        { capture: true }
+        { capture: true },
       );
       on(
         this.barDetectionCanvas,
@@ -951,13 +951,14 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         (e) => {
           e.preventDefault();
         },
-        { capture: true }
+        { capture: true },
       ); // Prevent pause
       this.barDetectionGraphElem.appendChild(this.barDetectionCanvas);
       this.barDetectionGraphElem.style.display = '';
 
       this.barDetectionBufferCanvas = new SafeOffscreenCanvas(width, height);
-      this.barDetectionBufferCtx = this.barDetectionBufferCanvas.getContext('2d');
+      this.barDetectionBufferCtx =
+        this.barDetectionBufferCanvas.getContext('2d');
     } else if (
       this.barDetectionCanvas.width !== width ||
       this.barDetectionCanvas.height !== height
@@ -975,18 +976,14 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
     }
 
     if (image instanceof ImageData) {
-      this.barDetectionBufferCtx.putImageData(
-        image,
-        0,
-        0
-      );
+      this.barDetectionBufferCtx.putImageData(image, 0, 0);
     } else {
       this.barDetectionBufferCtx.drawImage(
         image,
         0,
         0,
         this.barDetectionBufferCanvas.width,
-        this.barDetectionBufferCanvas.height
+        this.barDetectionBufferCanvas.height,
       );
     }
   };
@@ -996,7 +993,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
     horizontalBarSizeInfo,
     verticalBarSizeInfo,
     horizontalPercentage,
-    verticalPercentage
+    verticalPercentage,
   ) => {
     if (!this.settings.showBarDetectionStats || !this.barDetectionCtx) return;
 
@@ -1055,7 +1052,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
       0,
       0,
       this.barDetectionCanvas.width,
-      this.barDetectionCanvas.height
+      this.barDetectionCanvas.height,
     );
     this.barDetectionCtx.drawImage(this.barDetectionBufferCanvas, 0, 0);
     this.barDetectionCtx.strokeStyle = '#00000077';
@@ -1065,7 +1062,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
 
     if (horizontalBarSizeInfo.percentage !== undefined) {
       const xIndex = Math.floor(
-        height * (horizontalBarSizeInfo.percentage / 100)
+        height * (horizontalBarSizeInfo.percentage / 100),
       );
       rects.push(['#0af', 0, xIndex, width, 1]);
       rects.push(['#0af', 0, height - xIndex - 1, width, 1]);
@@ -1101,7 +1098,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
       this.dotsPattern = dotsCanvas.transferToImageBitmap();
       this.barDetectionDotsPattern = this.barDetectionCtx.createPattern(
         this.dotsPattern,
-        'repeat'
+        'repeat',
       );
     }
 
@@ -1118,7 +1115,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         rects.push([
           getEdgeColor(
             deviates || deviatesTop,
-            horizontalBarSizeInfo.percentage
+            horizontalBarSizeInfo.percentage,
           ),
           xIndex - radius,
           length,
@@ -1144,7 +1141,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         rects.push([
           getEdgeColor(
             deviates || deviatesBottom,
-            horizontalBarSizeInfo.percentage
+            horizontalBarSizeInfo.percentage,
           ),
           xIndex - radius,
           height - length - thickness,
@@ -1190,7 +1187,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         rects.push([
           getEdgeColor(
             deviates || deviatesBottom,
-            verticalBarSizeInfo.percentage
+            verticalBarSizeInfo.percentage,
           ),
           width - length - thickness,
           xIndex - radius,
@@ -1209,7 +1206,7 @@ Ambient rendering budget: ${ambientlightBudgetRange[0]}ms to ${
         rect[1] - 0.5,
         rect[2] - 0.5,
         rect[3] + 1,
-        rect[4] + 1
+        rect[4] + 1,
       );
     }
     for (const rect of rects) {

@@ -665,7 +665,7 @@ Click on the questionmark for more and updated information about these artifacts
     description: 'To better see what changes: Turn the blur to 0%',
     type: 'list',
     default: 12,
-    min: .3,
+    min: 0.3,
     max: 60,
     step: 0.1,
     advanced: true,
@@ -823,7 +823,7 @@ Click on the questionmark for more and updated information about these artifacts
   {
     name: 'enableWhileDischarging',
     label: 'While on battery',
-    description: 'When your device\'s battery is discharging',
+    description: "When your device's battery is discharging",
     type: 'checkbox',
     default: true,
     advanced: true,
@@ -917,7 +917,7 @@ export const prepareSettingsConfigOnce = () => {
 
   for (const settingName of settingsToRemove) {
     const settingIndex = SettingsConfig.findIndex(
-      (setting) => setting.name === settingName
+      (setting) => setting.name === settingName,
     );
     SettingsConfig.splice(settingIndex, 1);
   }

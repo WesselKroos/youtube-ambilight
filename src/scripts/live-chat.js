@@ -22,7 +22,7 @@ export const waitForDomElement = (check, container) =>
 (async function setup() {
   const ytLiveChatAppElem = await waitForDomElement(
     () => document.querySelector('yt-live-chat-app'),
-    document.documentElement
+    document.documentElement,
   );
 
   const documentObserver = new MutationObserver(() => {
