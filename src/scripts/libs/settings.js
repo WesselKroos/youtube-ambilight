@@ -2311,6 +2311,8 @@ But if this happens frequently, here are some possible causes:
     storage.set('shown-version-updates', version);
   };
 
+  // Note: Some Browsers never run this function because they block visibilitychange listeners
+  // Consequence: HTML warning elements are updated also when the browser tab is invisible
   handleDocumentVisibilityChange = () => {
     const isPageHidden = document.visibilityState === 'hidden';
     if (isPageHidden) return;

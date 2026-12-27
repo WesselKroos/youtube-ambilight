@@ -6,6 +6,7 @@ import {
   setWarning,
   off,
   setResourceWarning,
+  raf,
 } from './libs/generic';
 import {
   appendErrorStack,
@@ -319,21 +320,26 @@ const tryInitAmbientlight = async () => {
   } else {
     // Wait for a visible browsertab. (Prevents initialization on visible browser tab thumbnail)
     if (document.visibilityState === 'hidden') {
-      await new Promise((r) =>
+      await new Promise((resolve) => {
+        const onPotentialVisibilityChange = () => {
+          if (document.visibilityState === 'hidden') {
+            raf(onPotentialVisibilityChange);
+            return;
+          }
+
+          off(document, 'visibilitychange', onPotentialVisibilityChange);
+          resolve();
+        };
         on(
           document,
           'visibilitychange',
-          () => {
-            if (document.visibilityState === 'hidden') return;
-
-            r();
-          },
-          {
-            once: true,
-          },
+          // Note: Some Browsers never run this function because they block visibilitychange listeners
+          onPotentialVisibilityChange,
+          undefined,
           false,
-        ),
-      );
+        );
+        raf(onPotentialVisibilityChange); // Fallback for browsers that block the visibilitychange listener
+      });
     }
     // Wait for a rendered browsertab
     await new Promise((r) => requestAnimationFrame(r));

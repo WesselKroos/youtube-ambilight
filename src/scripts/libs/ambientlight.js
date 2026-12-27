@@ -1077,17 +1077,26 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
     this.delayResizes = averageDuration >= this.resizeDurationThreshold;
   };
 
-  handleDocumentVisibilityChange = async () => {
-    if (this.handlePageVisibilityTimeout) {
-      clearTimeout(this.handlePageVisibilityTimeout);
-      this.handlePageVisibilityTimeout = undefined;
-    }
+  clearHandlePageVisibilityTimeout = () => {
+    if (!this.handlePageVisibilityTimeout) return;
 
-    if (!this.settings.enabled || !this.isOnVideoPage) return;
+    clearTimeout(this.handlePageVisibilityTimeout);
+    this.handlePageVisibilityTimeout = undefined;
+  };
+
+  // Note: Some Browsers never run this function because they block visibilitychange listeners
+  // Consequence: GPU memory is not cleared after 3 seconds when a browser tab becomes invisible. It's up to the browser when to lose the canvas context.
+  handleDocumentVisibilityChange = async () => {
+    if (!this.settings.enabled || !this.isOnVideoPage) {
+      this.clearHandlePageVisibilityTimeout();
+      return;
+    }
 
     const isPageHidden = document.visibilityState === 'hidden';
     if (this.isPageHidden === isPageHidden) return;
     this.isPageHidden = isPageHidden;
+
+    this.clearHandlePageVisibilityTimeout();
 
     if (isPageHidden) {
       this.pageHiddenTime = performance.now();

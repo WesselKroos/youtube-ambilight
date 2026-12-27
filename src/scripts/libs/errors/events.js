@@ -32,6 +32,8 @@ export class ErrorEvents {
     on(
       document,
       'visibilitychange',
+      // Note: Some Browsers never run this function because they block visibilitychange listeners
+      // Consequence: visibilityState information is not included in the error report
       () => {
         if (document.visibilityState !== 'hidden') return;
         if (!this.list.length) return;
