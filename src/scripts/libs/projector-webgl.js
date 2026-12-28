@@ -417,11 +417,11 @@ export default class ProjectorWebGL {
       console.log(
         `ProjectorWebGL blur context restored (${this.blurLostCount})`,
       );
-      if (this.blurLostCount >= 3) {
+      if (this.blurLostCount >= 10) {
         console.error(
           'ProjectorWebGL blur context was lost 3 times. The current restoration has been aborted to prevent an infinite restore loop.',
         );
-        this.setWebGLWarning('3 times restore');
+        this.setWebGLWarning('10 times restore');
         return;
       }
       await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -530,9 +530,9 @@ export default class ProjectorWebGL {
   onCtxRestored = wrapErrorHandler(
     async function projectorCtxRestored() {
       // console.log(`ProjectorWebGL restored (${this.lostCount})`)
-      if (this.lostCount >= 3) {
+      if (this.lostCount >= 10) {
         console.error('ProjectorWebGL context restore failed 3 times');
-        this.setWebGLWarning('3 times restore');
+        this.setWebGLWarning('10 times restore');
         return;
       }
       try {

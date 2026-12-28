@@ -93,11 +93,11 @@ export class WebGLContext {
         wrapErrorHandler(
           async function webGLContextRestored() {
             // console.log(`WebGLContext restored (${this.lostCount})`)
-            if (this.lostCount >= 3) {
+            if (this.lostCount >= 10) {
               console.error(
-                'WebGLContext was lost 3 times. The current restoration has been aborted to prevent an infinite restore loop.',
+                'WebGLContext was lost 10 times. The current restoration has been aborted to prevent an infinite restore loop.',
               );
-              this.setWebGLWarning('3 times restore');
+              this.setWebGLWarning('10 times restore');
               return;
             }
 
