@@ -1208,6 +1208,9 @@ const getImageDataFromImage = (() => {
     gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, 0); // Queue the command to copy pixeldata into the PIXEL_PACK_BUFFER pbo
     const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); // Create a fence that will signal once the gpu has executed all previous commands
     if (!sync) {
+      if (gl.isContextLost()) {
+        throw new Error('WebGL clientWaitSync WAIT_FAILED context lost');
+      }
       throw new Error(`fenceSync returned null, GL error: ${gl.getError()}`);
     }
     gl.flush(); // Send the queued command to the gpu

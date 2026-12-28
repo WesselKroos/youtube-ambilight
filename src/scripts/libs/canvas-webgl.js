@@ -135,7 +135,8 @@ export class WebGLContext {
       );
 
       this.options = options;
-      await this.initCtx();
+      const initialized = await this.initCtx();
+      if (!initialized) this.setWebGLWarning('create');
       this.initializedTime = performance.now();
 
       return this;
@@ -187,9 +188,15 @@ export class WebGLContext {
             if (duplicate) error.message = '"';
           }
 
+          const noGPUAvailable =
+            errors?.some((error) =>
+              error?.message?.includes('BindToCurrentSequence failed'),
+            ) ?? false;
+
           throw new AmbientlightError(
-            `WebGLContext creation failed: ${lastErrorMessage}`,
+            `${noGPUAvailable ? 'Your browser is unable to use your GPU. Have you disabled your GPU, disabled hardware acceleration or has your GPU crashed? ' : ''}WebGLContext creation failed: ${lastErrorMessage}`,
             errors,
+            noGPUAvailable,
           );
         }
       }
