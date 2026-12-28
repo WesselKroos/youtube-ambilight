@@ -7,7 +7,10 @@ import {
   off,
   setResourceWarning,
   raf,
+  getResourceWarningMessages,
+  setResourceWarningMessages,
 } from './libs/generic';
+import { precache, t } from './libs/i18n';
 import {
   appendErrorStack,
   catchError,
@@ -29,6 +32,25 @@ import { mainScript } from './libs/messaging/content-main';
 import { isStorageIOError } from './libs/utils';
 
 setErrorHandler((ex) => BrowserTabErrorHandler.catchError(ex));
+
+// Messages that are displayed after the extension has been updated, reloaded or
+// uninstalled have to be translated now, because chrome.i18n stops working then
+precache([
+  'warning_settings_load_failed',
+  'warning_settings_load_failed_storage_damaged',
+  'warning_settings_load_slow',
+  'warning_save_failed_extension_updated',
+  'warning_save_failed_too_often',
+  'warning_failed_to_load',
+  'warning_error_occurred',
+  'menu_button_load_failed',
+]);
+const resourceWarningMessages = getResourceWarningMessages(t);
+setResourceWarningMessages(resourceWarningMessages);
+// The main world script cannot use chrome.i18n
+const postMessagesToMainScript = () =>
+  mainScript.postMessage('i18n-messages', resourceWarningMessages);
+postMessagesToMainScript();
 
 mainScript.addMessageListener('error', catchError);
 
@@ -93,6 +115,7 @@ const checkResourcesLoaded = async () => {
   }
   await new Promise((resolve) => setTimeout(resolve, 1));
 
+  postMessagesToMainScript();
   const canPost = await mainScript.postMessage('content-loaded');
   const missing = [
     !isContentCssLoaded() && 'styles/content.css',
@@ -498,11 +521,13 @@ const loadAmbientlight = async () => {
     await Settings.getStoredSettingsCached();
   } catch (ex) {
     // Error: IO error: .../MANIFEST-000001: Unable to create sequential file (ChromeMethodBFE: 7::NewSequentialFile::4)
-    const tip = isStorageIOError(ex)
-      ? `Your browser extension storage has been damaged. ${'\n'}Restore your browser storage and then reload the extension.`
-      : `Refresh the webpage to try it again. ${'\n'}This can happen after you have updated the extension.`;
     setWarning(
-      `Your previous settings cannot be loaded. ${tip} ${'\n\n'}${ex?.toString()}`,
+      t(
+        isStorageIOError(ex)
+          ? 'warning_settings_load_failed_storage_damaged'
+          : 'warning_settings_load_failed',
+        [ex?.toString()],
+      ),
     );
 
     if (

@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "zh-CN"
+  },
+  "extension_description": {
+    "message": "让氛围光带您沉浸于 YouTube™ 视频之中！"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "设置"
+  },
+  "setting_advancedSettings_label": {
+    "message": "高级"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "统计信息"
+  },
+  "setting_showFPS_label": {
+    "message": "帧率"
+  },
+  "setting_showFrametimes_label": {
+    "message": "帧时间图表"
+  },
+  "setting_showFrametimes_description": {
+    "message": "占用：CPU 性能"
+  },
+  "setting_showFrametimes_help": {
+    "message": "测得的显示帧率并不反映真实性能，\n因为测量本身会额外占用一部分 CPU。\n不过，这项统计信息有助于排查其他问题。"
+  },
+  "setting_showResolutions_label": {
+    "message": "分辨率和绘制时间"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "黑边检测"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "画质"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL 渲染器（更省电）"
+  },
+  "setting_webGL_description": {
+    "message": "更改此项会重新加载网页"
+  },
+  "setting_resolution_label": {
+    "message": "分辨率"
+  },
+  "setting_framerateLimit_label": {
+    "message": "限制帧率（每秒）"
+  },
+  "setting_frameSync_label": {
+    "message": "同步"
+  },
+  "setting_frameSync_help": {
+    "message": "将氛围光的帧与视频帧同步时耗电多少。\n\n解码帧率：CPU 和 GPU 占用最低。\n可能导致丢帧和帧延迟。\n\n显示帧率：CPU 和 GPU 占用最高。\n在高刷新率显示器（120Hz 及以上）上或播放高于 1080p 的视频时，仍可能出现帧延迟。\n\n视频帧率：CPU 和 GPU 占用最低。\n使用最新的浏览器技术，使帧始终保持同步。"
+  },
+  "setting_frameSync_option_0": {
+    "message": "解码"
+  },
+  "setting_frameSync_option_1": {
+    "message": "显示"
+  },
+  "setting_frameSync_option_2": {
+    "message": "视频"
+  },
+  "setting_energySaver_label": {
+    "message": "静态视频时节能"
+  },
+  "setting_energySaver_help": {
+    "message": "在画面（几乎）静止的视频上限制帧率\n\n静止画面：每 5 秒 1 帧\n轻微运动：每秒 1 帧"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "优先保证页面加载速度"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "页面加载完成后再加载氛围光"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube 响应速度修复"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "提升网页的响应速度"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "/watch 页面上的部分改进包括：\n- 调整网页大小和滚动更快（加载超过 100 条评论后最为明显）\n- 评论和/或相关视频加载更快\n- 拖动进度条更流畅（加载超过 100 条评论后或打开实时聊天窗口时最为明显）\n- 实时聊天滚动更流畅（新消息也会更快地添加到聊天中）\n- 播放列表滚动更流畅（在超过 25 个视频的播放列表中最为明显）\n- 在播放列表中拖动/重新排序视频更流畅（在超过 25 个视频的播放列表中最为明显）"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "去色带优化对象"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "普通混合模式适合修复 LCD 上暗色部分的色带。\n但在 OLED 上，最好使用“叠加”混合模式以保留纯黑色。"
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD（普通）"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED（叠加）"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "页面顶栏"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "阴影大小"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "阴影不透明度"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "图片不透明度"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "背景不透明度"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "仅在向下滚动后生效"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "页面内容"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "阴影大小"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "阴影不透明度"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "仅文字和按钮显示阴影"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "减少滚动和视频卡顿"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "图片不透明度"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "按钮和方框背景不透明度"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "背景灰度"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "影院模式下隐藏所有内容"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "相关视频显示为可滚动列表"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "同时改善评论的滚动体验"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "隐藏滚动条"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "视频"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "大小（小视图）"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "大小（影院模式）"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "大小（全屏）"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "阴影大小"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "阴影不透明度"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "去色带（噪点）"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "点击可详细了解去色带（噪点/抖动）。\n提示：将“画质 > 去色带优化对象”设置改为“OLED”，可在 OLED 显示屏上保留纯黑色。"
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "同步视频与氛围光"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "根据氛围光的帧时间延迟视频帧。\n这样可确保氛围光始终与视频保持同步，\n但可能引起卡顿和/或丢帧。"
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "同步视频停用阈值"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "丢帧达到此百分比时停用"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "视频顿挫临时解决方案"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "占用：CPU 和 GPU 性能"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium 存在一个 bug：当显示器的刷新率\n高于 60Hz 时，视频播放会出现顿挫。此解决方案\n强制浏览器按显示器的刷新率运行，从而避免顿挫。\n点击问号可详细了解 Chromium 浏览器中的这个 bug。"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "视频画面异常临时解决方案"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "使用以下功能时必须停用此解决方案：\nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "当视频位于硬件加速叠加层（MPO）中时，\n此解决方案可修复多种画面异常/bug，\n例如：随机出现的黑/白方块、闪烁或视频被压扁。\n\n点击问号可查看有关这些画面异常/bug 的更多最新信息。"
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "移除黑边和彩色边"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "移除黑边"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "占用：CPU 性能"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "移除左右黑边"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "占用：CPU 性能"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "检测：移除彩色边"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "检测：偏移"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "检测：平均帧数"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "用于计算平均黑边大小的视频帧数。\n帧数越少，检测越快，\n但检测不准确的情况也会增多。"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "检测：确定度阈值"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "设为 10% 时，只移除清晰的黑边。\n百分比更高时，也会移除含有少量元素的黑边。\n百分比再高时，画面可能被裁剪到中央的方形元素。"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "检测：不对称阈值"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "百分比越高，可检测到越不对称的黑边。\n例如：上方黑边比下方黑边小时，黑边就是不对称的。\n但百分比较高时，笔直的物体或线条被当作黑边的风险也会增加。"
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "黑边大小"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "左右黑边大小"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "下个视频时重置黑边"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "视频填满已移除的黑边"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "滤镜"
+  },
+  "setting_brightness_label": {
+    "message": "亮度"
+  },
+  "setting_contrast_label": {
+    "message": "对比度"
+  },
+  "setting_vibrance_label": {
+    "message": "色彩"
+  },
+  "setting_saturation_label": {
+    "message": "饱和度"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR 滤镜"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "亮度"
+  },
+  "setting_hdrContrast_label": {
+    "message": "对比度"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "饱和度"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "方向"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "上"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "右"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "下"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "左"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "氛围光"
+  },
+  "setting_blur2_label": {
+    "message": "模糊"
+  },
+  "setting_blur2_description": {
+    "message": "占用：GPU 内存"
+  },
+  "setting_edge_label": {
+    "message": "边缘大小"
+  },
+  "setting_edge_description": {
+    "message": "想更清楚地看到变化：将模糊调至 0%"
+  },
+  "setting_spread_label": {
+    "message": "扩散"
+  },
+  "setting_spread_description": {
+    "message": "占用：GPU 性能"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "扩散淡出起点"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "扩散淡出曲线"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "想更清楚地看到变化：将模糊调至 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "去色带（噪点）"
+  },
+  "setting_debandingStrength_help": {
+    "message": "点击可详细了解去色带（噪点/抖动）。\n提示：将“画质 > 去色带优化对象”设置改为“OLED”，可在 OLED 显示屏上保留纯黑色。"
+  },
+  "setting_frameFading_label": {
+    "message": "淡入时长"
+  },
+  "setting_frameFading_description": {
+    "message": "占用：GPU 内存"
+  },
+  "setting_frameFading_help": {
+    "message": "氛围光变化时的渐变过渡"
+  },
+  "setting_flickerReduction_label": {
+    "message": "减少闪烁"
+  },
+  "setting_flickerReduction_help": {
+    "message": "通过限制氛围光亮度变化的速度来减少闪烁"
+  },
+  "setting_frameBlending_label": {
+    "message": "平滑运动（帧混合）"
+  },
+  "setting_frameBlending_description": {
+    "message": "占用：GPU 性能。也可与“同步视频”搭配使用"
+  },
+  "setting_frameBlending_help": {
+    "message": "点击可详细了解帧混合"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "平滑运动强度"
+  },
+  "setting_fixedPosition_label": {
+    "message": "固定位置"
+  },
+  "setting_fixedPosition_description": {
+    "message": "忽略页面的滚动位置"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "观看模式"
+  },
+  "setting_enableInViews_label": {
+    "message": "启用的布局"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "全部"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "小"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "小和影院"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "影院"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "影院和全屏"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "全屏"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "画中画"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "嵌入式视频"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360 视频"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "使用电池时"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "设备电池正在放电时"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "常规"
+  },
+  "setting_theme_label": {
+    "message": "外观（主题）"
+  },
+  "setting_theme_option_m1": {
+    "message": "浅色"
+  },
+  "setting_theme_option_0": {
+    "message": "默认"
+  },
+  "setting_theme_option_1": {
+    "message": "深色"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "外观（全屏）"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "浅色"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "默认"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "深色"
+  },
+  "setting_enabled_label": {
+    "message": "启用"
+  },
+  "setting_webGL_disabled": {
+    "message": "您已在浏览器中停用 WebGL。"
+  },
+  "setting_frameSync_value_0": {
+    "message": "解码帧率"
+  },
+  "setting_frameSync_value_1": {
+    "message": "显示帧率"
+  },
+  "setting_frameSync_value_2": {
+    "message": "视频帧率"
+  },
+  "value_off": {
+    "message": "关闭"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ 秒",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 帧"
+  },
+  "value_frames": {
+    "message": "$VALUE$ 帧",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "最大 fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "新"
+  },
+  "badge_experimental": {
+    "message": "实验性"
+  },
+  "menu_aria_label": {
+    "message": "氛围光设置菜单"
+  },
+  "menu_button_tooltip": {
+    "message": "氛围光设置"
+  },
+  "menu_button_loading_paused": {
+    "message": "氛围光菜单的加载已暂停。"
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "氛围光和菜单的加载已暂停。"
+  },
+  "menu_button_loading_waiting": {
+    "message": "正在等待视频和页面先加载完成..."
+  },
+  "menu_button_load_failed": {
+    "message": "氛围光加载失败：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "氛围光已更新，新增了设置\n点击查看新变化"
+  },
+  "menu_updates_title": {
+    "message": "版本 $VERSION$ 的变化：",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "点击关闭"
+  },
+  "menu_warning_close": {
+    "message": "关闭警告"
+  },
+  "menu_troubleshoot_link": {
+    "message": "排查性能问题"
+  },
+  "menu_import_export_tooltip": {
+    "message": "如何导出或导入设置：\n1. 点击扩展程序图标打开选项页。\n2. 向下滚动到“导入 / 导出设置”"
+  },
+  "menu_reset_all": {
+    "message": "重置所有设置"
+  },
+  "menu_reset_confirm": {
+    "message": "确定要重置所有设置并重新加载观看页面吗？"
+  },
+  "menu_feedback_link": {
+    "message": "提供反馈或评分"
+  },
+  "donate_title": {
+    "message": "通过捐赠支持我"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "点击此处并按下一个键以更改快捷键\n（如需停用此快捷键，请按 Backspace、Delete 或 Esc 键）"
+  },
+  "menu_more_info": {
+    "message": "点击了解详情"
+  },
+  "menu_setting_unavailable": {
+    "message": "此设置不可用"
+  },
+  "menu_right_click_reset": {
+    "message": "右键点击可重置"
+  },
+  "menu_option_set_to": {
+    "message": "设为 $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "由“$SETTING$”设置控制。\n手动调整此设置会关闭“$SETTING$”",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "检测到视频为静止画面\n帧率已限制为：0.2 fps\n\n由以下高级设置限制：\n画质 > 静态视频时节能"
+  },
+  "menu_info_small_movements": {
+    "message": "检测到视频中只有轻微运动\n帧率已限制为：1 fps\n\n由以下高级设置限制：\n画质 > 静态视频时节能"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "并且 WebGL 渲染器曾于 $DATE$ $TIME$ 发生故障",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "于 $DATE$ $TIME$ 加载失败",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "请检查浏览器中的硬件加速（图形加速）和 WebGL 设置，或点击此菜单顶部的“排查性能问题”链接来排查此问题。"
+  },
+  "menu_webgl_reenable_note": {
+    "message": "注意：您可以重新启用此设置再试一次。如果 WebGL 渲染器再次发生故障，故障时间将会更新。"
+  },
+  "warning_error_occurred": {
+    "message": "发生错误：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "加载失败。\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "无法加载您之前的设置。请刷新网页重试。\n更新扩展程序后可能出现这种情况。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "无法加载您之前的设置。浏览器的扩展程序存储空间已损坏。\n请恢复浏览器的存储空间，然后重新加载扩展程序。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "加载您之前的设置已超过 5 秒。\n如果这是第一次出现此警告且警告没有消失，则扩展程序可能已更新。\n您可以重新加载网页以完成更新。\n\n但如果经常出现这种情况，可能的原因如下：\n- 其他扩展程序长时间阻止了此网页上的代码执行。\n  请暂时停用其他扩展程序，以找出是哪一个。\n- 如果您的计算机非常慢，或在其他应用中也经常卡死，\n  则可能是硬件有问题，很可能是内存（DDR）。"
+  },
+  "warning_save_failed_too_often": {
+    "message": "设置更改过于频繁，无法保存更改。\n请等待几秒钟..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "扩展程序已更新，无法保存更改。\n请刷新网页以加载更新后的扩展程序。"
+  },
+  "warning_resource_failed": {
+    "message": "加载资源失败。请重新加载网页重试。\n更新扩展程序后可能出现这种情况。\n\n如果经常出现这种情况，请在浏览器 DevTools 的 JavaScript 控制台面板中查看错误。\n提示：查找与以下网址有关的错误：$URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "扩展程序已更新、重新加载或卸载，无法在此网页上加载。\n请重新加载网页以重新加载扩展程序。"
+  },
+  "warning_drm": {
+    "message": "无法显示氛围光，因为 YouTube 对此视频应用了 DRM 保护"
+  },
+  "warning_vr": {
+    "message": "氛围光不支持 VR 视频"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "无法同步视频与氛围光。页面上不存在 html5-video-container 元素。这很可能是 YouTube 更新了设计所致，新版本应该很快会修复此问题。"
+  },
+  "warning_draw_failed_security": {
+    "message": "无法显示氛围光\n\n刷新页面可能有帮助，但最可能的原因是浏览器不允许氛围光读取这个 YouTube 视频的像素。观看其他 YouTube 视频时应该不会出现此问题。"
+  },
+  "warning_draw_failed": {
+    "message": "无法显示氛围光\n\n刷新页面可能有帮助。如果无效，可能是这个 YouTube 视频存在特定问题。也可以尝试搜索下面的错误信息。\n\n错误：$NAME$\n原因：$REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "无法检测电池的充电状态，因此无法在使用电池时停用氛围光。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "浏览器提示这是一台性能较低的设备。如果您有显卡，请务必在浏览器中启用硬件加速（图形加速）。\n（为提升性能，分辨率设置已降至 25%）"
+  },
+  "warning_out_of_memory": {
+    "message": "显卡内存不足，无法显示氛围光或检测黑边。请释放显卡内存并刷新网页重试。\n\n详细错误信息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "磁盘/驱动器没有可用空间，无法将设置保存到浏览器的存储空间。请释放磁盘/驱动器上的空间。\n\n详细错误信息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "磁盘/驱动器没有可用空间，无法将数据保存到文件。请释放磁盘/驱动器上的空间。\n\n详细错误信息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "GPU 崩溃后未能恢复渲染器。"
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "GPU 崩溃后已 3 次未能恢复渲染器。"
+  },
+  "warning_webgl_restore_failed": {
+    "message": "GPU 崩溃后未能恢复 WebGL 渲染器。"
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "GPU 崩溃后已 3 次未能恢复 WebGL 渲染器。"
+  },
+  "warning_webgl_change_failed": {
+    "message": "GPU 崩溃导致未能更改 WebGL 渲染器。"
+  },
+  "warning_webgl_create_failed": {
+    "message": "GPU 崩溃导致未能创建 WebGL 渲染器。"
+  },
+  "warning_no_gpu_available": {
+    "message": "浏览器无法使用您的 GPU。您是否停用了 GPU 或硬件加速，或者 GPU 是否已崩溃？"
+  },
+  "warning_bar_detection_failed": {
+    "message": "未能检测黑边/彩色边。"
+  },
+  "warning_crash_tips": {
+    "message": "请重新加载网页重试，或重启浏览器。\n\n可能的原因：\n- GPU 内存已被其他应用占满。\n- 同时显示的 YouTube 网页过多。GPU 能同时渲染的氛围光数量有限。\n- 您将某项设置改成了与 GPU 不兼容的值。请撤销上一次更改并刷新网页，或使用右上角的重置按钮重置所有设置。"
+  },
+  "warning_crash_tips_webgl": {
+    "message": "另一种可能的解决办法是关闭“画质”>“WebGL 渲染器”设置（这是一项高级设置）。但请注意，这样做后旧版渲染器会更耗电。"
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "上一次切换主题的尝试失败了。为避免页面反复刷新，自动切换到浅色主题的功能已停用 10 秒。"
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "上一次切换主题的尝试失败了。为避免页面反复刷新，自动切换到深色主题的功能已停用 10 秒。"
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "未能将页面主题从深色主题切换为浅色主题。"
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "未能将页面主题从浅色主题切换为深色主题。"
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "未能将页面主题从深色主题切换为深色主题。"
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "未能将页面主题从浅色主题切换为浅色主题。"
+  },
+  "warning_theme_toggle_tip": {
+    "message": "如果一直失败，可将“外观（主题）”设置设为“默认”，以永久停用自动切换外观的功能。\n（也请通过反馈表单告诉我切换失败的情况，以便我在扩展程序的下个版本中修复）"
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ 设置"
+  },
+  "options_settings_location": {
+    "message": "可在视频播放器中打开设置："
+  },
+  "options_no_button_title": {
+    "message": "我看不到设置按钮"
+  },
+  "options_no_button_refresh": {
+    "message": "请在浏览器中刷新网页。"
+  },
+  "options_no_button_report": {
+    "message": "如果刷新后仍未显示设置按钮，可以打开浏览器的控制台（按 F12）查找错误或警告，并通过以下方式报告：\n<issue>创建 issue</issue>或<form>填写反馈表单</form>"
+  },
+  "options_performance_title": {
+    "message": "解决性能问题"
+  },
+  "options_performance_text": {
+    "message": "请按照<guide>问题排查指南</guide>解决性能问题"
+  },
+  "options_support_title": {
+    "message": "支持我"
+  },
+  "options_import_export_title": {
+    "message": "导入 / 导出设置"
+  },
+  "options_file_storage_title": {
+    "message": "文件存储"
+  },
+  "options_export_file": {
+    "message": "导出到文件"
+  },
+  "options_import_file": {
+    "message": "从文件导入"
+  },
+  "options_cloud_storage_title": {
+    "message": "云端存储（您的浏览器账号）"
+  },
+  "options_export_cloud": {
+    "message": "导出到云端"
+  },
+  "options_import_cloud": {
+    "message": "从云端导入"
+  },
+  "options_last_cloud_export": {
+    "message": "上次导出到云端存储的时间：$DATE$ $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "已从文件导入 $COUNT$ 项设置。\n（请刷新所有已打开的 YouTube 标签页以使用新设置。）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "已从云端存储导入 $COUNT$ 项设置。\n（请刷新所有已打开的 YouTube 标签页以使用新设置。）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "有 $COUNT$ 条警告：",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "已将 $COUNT$ 项设置导出到文件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "已将 $COUNT$ 项设置导出到云端存储",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "查看已导入的设置（点击查看）\n注意：blur 设置会在内部转换为 blur2"
+  },
+  "options_export_details_title": {
+    "message": "查看已导出的设置（点击查看）"
+  },
+  "options_import_failed": {
+    "message": "导入设置失败：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "导出设置失败：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "未找到可导入的设置"
+  },
+  "options_export_nothing": {
+    "message": "没有可导出的内容。所有设置仍为默认值。"
+  },
+  "options_import_popup_unsupported": {
+    "message": "此浏览器无法在选项弹出窗口中读取所选文件。请改为在此选项页面中重试。"
+  },
+  "options_import_skipped_unknown": {
+    "message": "已跳过“$NAME$”：$VALUE$。此设置可能已在更新后被移除或改用其他名称。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "已跳过“$NAME$”：$VALUE$ 不是布尔值。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "已跳过“$NAME$”：$VALUE$ 不是数字。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "已向下取整“$NAME$”：$VALUE$ 不符合从 $MIN$ 起以 $STEP$ 为步长的取值。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "已限制“$NAME$”：$VALUE$ 低于最小值 $MIN$。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "已限制“$NAME$”：$VALUE$ 高于最大值 $MAX$。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "如果自动下载被拦截：\n1. 右键点击此链接\n2. 点击“链接另存为...”"
+  },
+  "options_crash_title": {
+    "message": "崩溃报告和隐私"
+  },
+  "options_crash_intro": {
+    "message": "崩溃报告只包含匿名数据，并会在 30 天后删除。不过，匿名数据仍然是您的数据。因此，您可以通过下面的设置控制报告包含的内容。"
+  },
+  "options_crash_allowed_title": {
+    "message": "允许崩溃报告包含："
+  },
+  "options_crash_video": {
+    "message": "崩溃时正在观看的网址和视频 ID"
+  },
+  "options_crash_technical": {
+    "message": "匿名技术数据"
+  },
+  "options_crash_technical_toggle": {
+    "message": "显示技术信息列表"
+  },
+  "options_crash_technical_browser": {
+    "message": "浏览器版本"
+  },
+  "options_crash_technical_os": {
+    "message": "操作系统版本"
+  },
+  "options_crash_technical_display": {
+    "message": "显示器性能参数"
+  },
+  "options_crash_technical_player": {
+    "message": "视频播放器状态 <note>（不包含视频 ID 或标题）</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube 布局状态 <note>（不包含您的 YouTube 账号数据）</note>"
+  },
+  "options_crash_state": {
+    "message": "氛围光状态和错误信息"
+  },
+  "options_crash_none": {
+    "message": "取消选中所有复选框后，将不会发送任何崩溃报告。"
+  },
+  "options_privacy_policy": {
+    "message": "隐私权政策"
+  },
+  "options_crash_changed_too_often": {
+    "message": "崩溃报告选项更改过于频繁。请等待几秒钟。"
+  },
+  "options_sync_warning": {
+    "message": "无法将崩溃报告选项的更改同步到已打开的 YouTube 页面。更改选项后，请务必刷新所有已打开的 YouTube 页面。"
+  }
+}

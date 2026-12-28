@@ -1,0 +1,85 @@
+Cette extension entoure les vidéos YouTube d'une lumière ambiante, directement dans votre navigateur. Pas besoin de matériel supplémentaire comme des rubans LED ou des éclairages connectés de type ambilight : tout se passe dans votre navigateur !
+
+
+Configuration requise :
+
+Une carte graphique obtenant un score d'au moins 5000 points au benchmark PassMark G3D Mark est recommandée.
+Vérifiez le score de votre carte graphique ici : https://www.videocardbenchmark.net/gpu_list.php
+Avec un score inférieur à 5000, l'extension fonctionnera quand même, mais la page de lecture de YouTube risque d'être lente et/ou saccadée.
+
+
+Fonctionnalités :
+
+1. Lumière ambiante
+- Flou
+- Étendue
+
+2. Bandes noires
+- Supprimer les bandes noires
+- Supprimer les bandes noires latérales
+- Supprimer aussi les bandes colorées
+- Étendre la vidéo à tout l'écran
+
+3. Vidéo
+- Taille (échelle/zoom)
+- Ombre
+
+4. Contenu de la page de lecture
+- Ombre
+- Masquer en haut de la page
+- Masquer en mode cinéma
+- Masquer la barre de défilement
+
+5. Qualité
+- Synchronisation (Économie, Équilibrée, Élevée, Parfaite)
+
+6. Général
+- Passer au thème clair lorsque l'extension est désactivée
+- Activé/Désactivé
+
+
+Fonctionnalités avancées :
+1. Lumière ambiante
+- Taille du bord
+- Étendue : début du fondu
+- Étendue : courbe du fondu
+- Debanding (bruit/dithering)
+
+2. Directions
+- Haut, droite, bas, gauche
+
+3. Filtres
+- Luminosité
+- Contraste
+- Saturation
+
+4. Bandes noires
+- Décalage de la détection des bandes noires
+- Taille des bandes noires (réglage manuel)
+- Réinitialiser les bandes noires par vidéo
+
+5. Contenu de la page de lecture
+- Ombres sur les textes et boutons uniquement
+- Transparence des images
+
+6. Qualité
+- Afficher la fréquence d'images
+- Limiter les images (par seconde)
+- Synchroniser vidéo et lumière ambiante
+- Mouvement fluide (fusion d'images)
+
+7. Général
+- Activer en plein écran
+
+
+Contribuer
+
+Vous pouvez consulter le code source et contribuer à ce projet open source sur https://github.com/WesselKroos/youtube-ambilight
+
+
+Confidentialité et sécurité
+
+Cette extension ne s'exécute que dans les onglets dont l'URL commence par https://www.youtube.com. Elle n'active l'effet de lumière ambiante que sur la page /watch de YouTube
+
+Les seules requêtes envoyées sont des rapports d'erreur à destination de Sentry.io. Aucune autre requête n'est envoyée à un serveur Web, un site Web ou une API.
+L'extension tient alors compte de votre préférence Do Not Track. Pour en savoir plus sur Do Not Track, consultez https://allaboutdnt.com

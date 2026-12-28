@@ -1,0 +1,1306 @@
+{
+  "locale": {
+    "message": "en",
+    "description": "BCP 47 language tag of this translation (e.g. en, nl, pt-BR, zh-TW). Not shown to users; used for the lang attribute of the options page."
+  },
+  "extension_description": {
+    "message": "Immerse yourself in YouTube™ videos with ambient light!",
+    "description": "Short description of the extension in the browser and in the extension stores. Maximum 132 characters."
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Settings",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_advancedSettings_label": {
+    "message": "Advanced",
+    "description": "Settings menu, section \"Settings\": label of a checkbox setting. Keep it short."
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Stats",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_showFPS_label": {
+    "message": "Framerates",
+    "description": "Settings menu, section \"Stats\": label of a checkbox setting. Keep it short."
+  },
+  "setting_showFrametimes_label": {
+    "message": "Frametimes graph",
+    "description": "Settings menu, section \"Stats\": label of a checkbox setting. Keep it short."
+  },
+  "setting_showFrametimes_description": {
+    "message": "Uses: CPU power",
+    "description": "Settings menu, section \"Stats\": small secondary line below the label \"Frametimes graph\"."
+  },
+  "setting_showFrametimes_help": {
+    "message": "The measured display framerate is not a reflection of the real performance.\nBecause the measurement uses an extra percentage of CPU usage.\nHowever, this statistic could be helpful to debug other issues.",
+    "description": "Settings menu, section \"Stats\": help tooltip of the question mark next to the label \"Frametimes graph\". Keep the line breaks."
+  },
+  "setting_showResolutions_label": {
+    "message": "Resolutions & drawtimes",
+    "description": "Settings menu, section \"Stats\": label of a checkbox setting. Keep it short."
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Bar detection",
+    "description": "Settings menu, section \"Stats\": label of a checkbox setting. Keep it short."
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Quality",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_webGL_label": {
+    "message": "WebGL renderer (uses less power)",
+    "description": "Settings menu, section \"Quality\": label of a checkbox setting. Keep it short."
+  },
+  "setting_webGL_description": {
+    "message": "Changing this reloads the webpage",
+    "description": "Settings menu, section \"Quality\": small secondary line below the label \"WebGL renderer (uses less power)\"."
+  },
+  "setting_resolution_label": {
+    "message": "Resolution",
+    "description": "Settings menu, section \"Quality\": label of a slider setting. Keep it short."
+  },
+  "setting_framerateLimit_label": {
+    "message": "Limit framerate (per second)",
+    "description": "Settings menu, section \"Quality\": label of a slider setting. Keep it short."
+  },
+  "setting_frameSync_label": {
+    "message": "Synchronization",
+    "description": "Settings menu, section \"Quality\": label of a slider setting. Keep it short."
+  },
+  "setting_frameSync_help": {
+    "message": "How much energy will be spent on synchronising ambient light frames with video frames.\n\nDecoded framerate: Lowest CPU & GPU usage.\nMight result in dropped and delayed frames.\n\nDisplay framerate: Highest CPU & GPU usage.\nMight still result in delayed frames on high refreshrate monitors (120hz and higher) and higher than 1080p videos.\n\nVideo framerate: Lowest CPU & GPU usage.\nUses the newest browser technology to always keep the frames in sync.",
+    "description": "Settings menu, section \"Quality\": help tooltip of the question mark next to the label \"Synchronization\". Keep the line breaks."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Decoded",
+    "description": "Settings menu, section \"Quality\": name of an option of the slider \"Synchronization\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_frameSync_option_1": {
+    "message": "Display",
+    "description": "Settings menu, section \"Quality\": name of an option of the slider \"Synchronization\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_frameSync_option_2": {
+    "message": "Video",
+    "description": "Settings menu, section \"Quality\": name of an option of the slider \"Synchronization\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_energySaver_label": {
+    "message": "Save energy on static videos",
+    "description": "Settings menu, section \"Quality\": label of a checkbox setting. Keep it short."
+  },
+  "setting_energySaver_help": {
+    "message": "Limits the framerate on videos with an (almost) static image\n\nStill image: 1 frame per 5 seconds\nSmall movements: 1 frame per second",
+    "description": "Settings menu, section \"Quality\": help tooltip of the question mark next to the label \"Save energy on static videos\". Keep the line breaks."
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Prioritize page load speed",
+    "description": "Settings menu, section \"Quality\": label of a checkbox setting. Keep it short."
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Loads the ambient light after the page has loaded",
+    "description": "Settings menu, section \"Quality\": small secondary line below the label \"Prioritize page load speed\"."
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube responsiveness fixes",
+    "description": "Settings menu, section \"Quality\": label of a checkbox setting. Keep it short."
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Improves the responsiveness of the webpage",
+    "description": "Settings menu, section \"Quality\": small secondary line below the label \"YouTube responsiveness fixes\"."
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Some of the improvements on the /watch page include:\n- Faster webpage resizing and scrolling (Most noticeable after you've loaded in more than 100 comments)\n- Faster loadingtimes for comments and/or related videos\n- Smoother timeline scrubbing (Most noticeable after you've loaded in more than 100 comments or with a livestream chat window open)\n- Smoother livestream chat scrolling (and new messages will be appended quicker to the chat)\n- Smoother playlist scrolling (Most noticeable in a playlist with more than 25 videos)\n- Smoother dragging/re-ordering videos in a playlist (Most noticeable in a playlist with more than 25 videos)",
+    "description": "Settings menu, section \"Quality\": help tooltip of the question mark next to the label \"YouTube responsiveness fixes\". Keep the line breaks."
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Optimize debanding for",
+    "description": "Settings menu, section \"Quality\": label of a slider setting. Keep it short."
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "The normal blend mode is useful to fix banding in dark colors on LCD's.\nBut on OLED's it's better to use the \"overlay\" blend mode to retain pure blacks.",
+    "description": "Settings menu, section \"Quality\": help tooltip of the question mark next to the label \"Optimize debanding for\". Keep the line breaks."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (normal)",
+    "description": "Settings menu, section \"Quality\": name of an option of the slider \"Optimize debanding for\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)",
+    "description": "Settings menu, section \"Quality\": name of an option of the slider \"Optimize debanding for\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Page header",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Shadows size",
+    "description": "Settings menu, section \"Page header\": label of a slider setting. Keep it short."
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Shadows opacity",
+    "description": "Settings menu, section \"Page header\": label of a slider setting. Keep it short."
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Images opacity",
+    "description": "Settings menu, section \"Page header\": label of a slider setting. Keep it short."
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Background opacity",
+    "description": "Settings menu, section \"Page header\": label of a slider setting. Keep it short."
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Only applies when scrolled down",
+    "description": "Settings menu, section \"Page header\": small secondary line below the label \"Background opacity\"."
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Page content",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Shadows size",
+    "description": "Settings menu, section \"Page content\": label of a slider setting. Keep it short."
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Shadows opacity",
+    "description": "Settings menu, section \"Page content\": label of a slider setting. Keep it short."
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Shadows on texts and buttons only",
+    "description": "Settings menu, section \"Page content\": label of a checkbox setting. Keep it short."
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Decreases scrolling & video stutter",
+    "description": "Settings menu, section \"Page content\": small secondary line below the label \"Shadows on texts and buttons only\"."
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Images opacity",
+    "description": "Settings menu, section \"Page content\": label of a slider setting. Keep it short."
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Buttons & boxes background opacity",
+    "description": "Settings menu, section \"Page content\": label of a slider setting. Keep it short."
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Background greyness",
+    "description": "Settings menu, section \"Page content\": label of a slider setting. Keep it short."
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Hide everything in theater mode",
+    "description": "Settings menu, section \"Page content\": label of a checkbox setting. Keep it short."
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Related videos as scrollable list",
+    "description": "Settings menu, section \"Page content\": label of a checkbox setting. Keep it short."
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Also improves scrolling through comments",
+    "description": "Settings menu, section \"Page content\": small secondary line below the label \"Related videos as scrollable list\"."
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Hide scrollbar",
+    "description": "Settings menu, section \"Page content\": label of a checkbox setting. Keep it short."
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Video",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Size (in small view)",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Size (in theater view)",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Size (in fullscreen)",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Shadow size",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Shadow opacity",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (noise)",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Click for more information about debanding (noise /dithering).\nTip: Change the \"Quality > Optimize debanding for\" setting to \"OLED\" to retain pure blacks on OLED displays.",
+    "description": "Settings menu, section \"Video\": help tooltip of the question mark next to the label \"Debanding (noise)\". Keep the line breaks."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Sync video with ambient light",
+    "description": "Settings menu, section \"Video\": label of a checkbox setting. Keep it short."
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Delays the video frames according to the ambient light frametimes.\nThis makes sure that the ambient light is never out of sync with the video,\nbut it can introduce stuttering and/or dropped frames.",
+    "description": "Settings menu, section \"Video\": help tooltip of the question mark next to the label \"Sync video with ambient light\". Keep the line breaks."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Sync video disable threshold",
+    "description": "Settings menu, section \"Video\": label of a slider setting. Keep it short."
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Disable when dropping % of frames",
+    "description": "Settings menu, section \"Video\": small secondary line below the label \"Sync video disable threshold\"."
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Video jitter workaround",
+    "description": "Settings menu, section \"Video\": label of a checkbox setting. Keep it short."
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Uses: CPU & GPU power",
+    "description": "Settings menu, section \"Video\": small secondary line below the label \"Video jitter workaround\"."
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium has a bug that jitters the video playback when your display \nhas a higher framerate than 60Hz. This workaround prevents the jittering \nby forcing the browser to run at the framerate of your display instead. \nClick the questionmark for more information about this bug in Chromium browsers.",
+    "description": "Settings menu, section \"Video\": help tooltip of the question mark next to the label \"Video jitter workaround\". Keep the line breaks."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Video artifacts workaround",
+    "description": "Settings menu, section \"Video\": label of a checkbox setting. Keep it short."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "This workaround must be disabled for \nNVidia RTX Virtual Super Resolution (VSR)",
+    "description": "Settings menu, section \"Video\": small secondary line below the label \"Video artifacts workaround\"."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "This workaround can fix several artifacts/bugs,\nwhen videos are in hardware accelerated overlays (MPO).\nExamples are: random black/white squares, flickering or a squeezed video.\n\nClick on the questionmark for more and updated information about these artifacts/bugs.",
+    "description": "Settings menu, section \"Video\": help tooltip of the question mark next to the label \"Video artifacts workaround\". Keep the line breaks."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Remove black & colored bars",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Remove black bars",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a checkbox setting. Keep it short."
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Uses: CPU power",
+    "description": "Settings menu, section \"Remove black & colored bars\": small secondary line below the label \"Remove black bars\"."
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Remove black sidebars",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a checkbox setting. Keep it short."
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Uses: CPU power",
+    "description": "Settings menu, section \"Remove black & colored bars\": small secondary line below the label \"Remove black sidebars\"."
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Detection: Remove colored bars",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a checkbox setting. Keep it short."
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Detection: Offset",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Detection: Frames average",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "The amount of video frames to detect an average bar size from. \nA lower amount of frames results in a faster detection, \nbut does also increase the amount of inaccurate detections.",
+    "description": "Settings menu, section \"Remove black & colored bars\": help tooltip of the question mark next to the label \"Detection: Frames average\". Keep the line breaks."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Detection: Certainty threshold",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "At 10% only clear bars are removed.\nA higher percentage can also remove bars with some elements.\nAnd an even higher percentage can crop to a squared element in the center.",
+    "description": "Settings menu, section \"Remove black & colored bars\": help tooltip of the question mark next to the label \"Detection: Certainty threshold\". Keep the line breaks."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Detection: Uneven threshold",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Higher percentages detect a more uneven bar.\nFor example: A bar is uneven when the top bar is smaller than the bottom bar.\nBut with a high percentage you also increase the risk that straight objects or lines are seen as bars.",
+    "description": "Settings menu, section \"Remove black & colored bars\": help tooltip of the question mark next to the label \"Detection: Uneven threshold\". Keep the line breaks."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Bar size",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Sidebars size",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a slider setting. Keep it short."
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Reset bars next video",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a checkbox setting. Keep it short."
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Fill video to removed bars",
+    "description": "Settings menu, section \"Remove black & colored bars\": label of a checkbox setting. Keep it short."
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Filters",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_brightness_label": {
+    "message": "Brightness",
+    "description": "Settings menu, section \"Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_contrast_label": {
+    "message": "Contrast",
+    "description": "Settings menu, section \"Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_vibrance_label": {
+    "message": "Colors",
+    "description": "Settings menu, section \"Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_saturation_label": {
+    "message": "Saturation",
+    "description": "Settings menu, section \"Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR Filters",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Brightness",
+    "description": "Settings menu, section \"HDR Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_hdrContrast_label": {
+    "message": "Contrast",
+    "description": "Settings menu, section \"HDR Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Saturation",
+    "description": "Settings menu, section \"HDR Filters\": label of a slider setting. Keep it short."
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Directions",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Top",
+    "description": "Settings menu, section \"Directions\": label of a checkbox setting. Keep it short."
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Right",
+    "description": "Settings menu, section \"Directions\": label of a checkbox setting. Keep it short."
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Bottom",
+    "description": "Settings menu, section \"Directions\": label of a checkbox setting. Keep it short."
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Left",
+    "description": "Settings menu, section \"Directions\": label of a checkbox setting. Keep it short."
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Ambient light",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_blur2_label": {
+    "message": "Blur",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_blur2_description": {
+    "message": "Uses: GPU memory",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Blur\"."
+  },
+  "setting_edge_label": {
+    "message": "Edge size",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_edge_description": {
+    "message": "To better see what changes: Turn the blur to 0%",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Edge size\"."
+  },
+  "setting_spread_label": {
+    "message": "Spread",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_spread_description": {
+    "message": "Uses: GPU power",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Spread\"."
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Spread fade start",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Spread fade curve",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "To better see what changes: Turn the blur to 0%",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Spread fade curve\"."
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (noise)",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_debandingStrength_help": {
+    "message": "Click for more information about (noise /dithering).\nTip: Change the \"Quality > Optimize debanding for\" setting to \"OLED\" to retain pure blacks on OLED displays.",
+    "description": "Settings menu, section \"Ambient light\": help tooltip of the question mark next to the label \"Debanding (noise)\". Keep the line breaks."
+  },
+  "setting_frameFading_label": {
+    "message": "Fade in duration",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_frameFading_description": {
+    "message": "Uses: GPU memory",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Fade in duration\"."
+  },
+  "setting_frameFading_help": {
+    "message": "Fading between changes in the ambient light",
+    "description": "Settings menu, section \"Ambient light\": help tooltip of the question mark next to the label \"Fade in duration\". Keep the line breaks."
+  },
+  "setting_flickerReduction_label": {
+    "message": "Flicker reduction",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_flickerReduction_help": {
+    "message": "Reduces flickering by limiting the speed at which brightness changes in the ambient light",
+    "description": "Settings menu, section \"Ambient light\": help tooltip of the question mark next to the label \"Flicker reduction\". Keep the line breaks."
+  },
+  "setting_frameBlending_label": {
+    "message": "Smooth motion (frame blending)",
+    "description": "Settings menu, section \"Ambient light\": label of a checkbox setting. Keep it short."
+  },
+  "setting_frameBlending_description": {
+    "message": "Uses: GPU power. Also works with \"Sync video\"",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Smooth motion (frame blending)\"."
+  },
+  "setting_frameBlending_help": {
+    "message": "Click for more information about Frame blending",
+    "description": "Settings menu, section \"Ambient light\": help tooltip of the question mark next to the label \"Smooth motion (frame blending)\". Keep the line breaks."
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Smooth motion strength",
+    "description": "Settings menu, section \"Ambient light\": label of a slider setting. Keep it short."
+  },
+  "setting_fixedPosition_label": {
+    "message": "Fixed position",
+    "description": "Settings menu, section \"Ambient light\": label of a checkbox setting. Keep it short."
+  },
+  "setting_fixedPosition_description": {
+    "message": "Ignores the scroll position of the page",
+    "description": "Settings menu, section \"Ambient light\": small secondary line below the label \"Fixed position\"."
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "View modes",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_enableInViews_label": {
+    "message": "Enable in layouts",
+    "description": "Settings menu, section \"View modes\": label of a slider setting. Keep it short."
+  },
+  "setting_enableInViews_option_0": {
+    "message": "All",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Small",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Small & Theater",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Theater",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Theater & Fullscreen",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Fullscreen",
+    "description": "Settings menu, section \"View modes\": name of an option of the slider \"Enable in layouts\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Picture in picture",
+    "description": "Settings menu, section \"View modes\": label of a checkbox setting. Keep it short."
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Embedded videos",
+    "description": "Settings menu, section \"View modes\": label of a checkbox setting. Keep it short."
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360 videos",
+    "description": "Settings menu, section \"View modes\": label of a checkbox setting. Keep it short."
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "While on battery",
+    "description": "Settings menu, section \"View modes\": label of a checkbox setting. Keep it short."
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "When your device's battery is discharging",
+    "description": "Settings menu, section \"View modes\": small secondary line below the label \"While on battery\"."
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "General",
+    "description": "Settings menu: title of a collapsible section of settings."
+  },
+  "setting_theme_label": {
+    "message": "Appearance (theme)",
+    "description": "Settings menu, section \"General\": label of a slider setting. Keep it short."
+  },
+  "setting_theme_option_m1": {
+    "message": "Light",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (theme)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_theme_option_0": {
+    "message": "Default",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (theme)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_theme_option_1": {
+    "message": "Dark",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (theme)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Appearance (in fullscreen)",
+    "description": "Settings menu, section \"General\": label of a slider setting. Keep it short."
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Light",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (in fullscreen)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Default",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (in fullscreen)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Dark",
+    "description": "Settings menu, section \"General\": name of an option of the slider \"Appearance (in fullscreen)\". Shown below the slider and as its current value. Keep it very short."
+  },
+  "setting_enabled_label": {
+    "message": "Enabled",
+    "description": "Settings menu, section \"General\": label of a checkbox setting. Keep it short."
+  },
+  "setting_webGL_disabled": {
+    "message": "You have disabled WebGL in your browser.",
+    "description": "Settings menu: shown below the \"WebGL renderer\" setting when it is unavailable."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Decoded framerate",
+    "description": "Settings menu: current value of the \"Synchronization\" slider."
+  },
+  "setting_frameSync_value_1": {
+    "message": "Display framerate",
+    "description": "Settings menu: current value of the \"Synchronization\" slider."
+  },
+  "setting_frameSync_value_2": {
+    "message": "Video framerate",
+    "description": "Settings menu: current value of the \"Synchronization\" slider."
+  },
+  "value_off": {
+    "message": "Off",
+    "description": "Settings menu: value of a slider that is turned off."
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "description": "Settings menu: slider value, a duration in milliseconds.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ seconds",
+    "description": "Settings menu: slider value, a duration in seconds (e.g. 1.5 seconds).",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 frame",
+    "description": "Settings menu: slider value, exactly one video frame."
+  },
+  "value_frames": {
+    "message": "$VALUE$ frames",
+    "description": "Settings menu: slider value, a number of video frames (2 or more).",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "max fps",
+    "description": "Settings menu: value of the \"Limit framerate\" slider when there is no limit. fps = frames per second."
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "description": "Settings menu: value of the \"Limit framerate\" slider. fps = frames per second.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "New",
+    "description": "Settings menu: small badge next to a new setting. One short word. Must not contain quotes or backslashes."
+  },
+  "badge_experimental": {
+    "message": "Experimental",
+    "description": "Settings menu: small badge next to an experimental setting. One short word. Must not contain quotes or backslashes."
+  },
+  "menu_aria_label": {
+    "message": "Ambient light settings menu",
+    "description": "Accessible name of the settings menu in the video player."
+  },
+  "menu_button_tooltip": {
+    "message": "Ambient light settings",
+    "description": "Tooltip of the settings button in the video player."
+  },
+  "menu_button_loading_paused": {
+    "message": "Ambient light menu loading is paused.",
+    "description": "Tooltip of the settings button while the page is still loading and the ambient light is disabled."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Ambient light & menu loading is paused.",
+    "description": "Tooltip of the settings button while the page is still loading and the ambient light is enabled."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Waiting for the video and page to be loaded first...",
+    "description": "Second line of the tooltip of the settings button while the page is still loading."
+  },
+  "menu_button_load_failed": {
+    "message": "Ambient light failed to load:\n$ERROR$",
+    "description": "Tooltip of the settings button when loading failed. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Ambient light has been updated with new settings\nClick to see what's new",
+    "description": "Tooltip of the settings button after the extension has been updated."
+  },
+  "menu_updates_title": {
+    "message": "Changes in version $VERSION$:",
+    "description": "Settings menu: title above the list of changes of the installed version. VERSION is a version number like 2.38.18.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Click to dismiss",
+    "description": "Settings menu: tooltip of the list of changes."
+  },
+  "menu_warning_close": {
+    "message": "Close warning",
+    "description": "Settings menu: tooltip of the button that closes a warning."
+  },
+  "menu_troubleshoot_link": {
+    "message": "Troubleshoot performance problems",
+    "description": "Settings menu: link at the top to the troubleshooting guide."
+  },
+  "menu_import_export_tooltip": {
+    "message": "How to export or import settings:\n1. Click on the extension icon to open the option.\n2. Scroll down to \"Import / Export settings\"",
+    "description": "Settings menu: tooltip of the import/export button. The quoted title must match the message options_import_export_title."
+  },
+  "menu_reset_all": {
+    "message": "Reset all settings",
+    "description": "Settings menu: tooltip of the reset button."
+  },
+  "menu_reset_confirm": {
+    "message": "Are you sure you want to reset ALL the settings and reload the watch page?",
+    "description": "Confirmation dialog of the reset button in the settings menu."
+  },
+  "menu_feedback_link": {
+    "message": "Give feedback or a rating",
+    "description": "Settings menu: link at the top to the feedback form."
+  },
+  "donate_title": {
+    "message": "Support me via a donation",
+    "description": "Tooltip of the donation button in the settings menu and on the options page."
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Click here and press a key to change the hotkey\n(Or to disable this hotkey press the backspace, delete or escape key)",
+    "description": "Settings menu: tooltip of the hotkey letter next to a setting."
+  },
+  "menu_more_info": {
+    "message": "Click for more information",
+    "description": "Settings menu: tooltip of a question mark that links to a webpage."
+  },
+  "menu_setting_unavailable": {
+    "message": "This setting is unavailable",
+    "description": "Settings menu: tooltip of a disabled setting."
+  },
+  "menu_right_click_reset": {
+    "message": "Right click to reset",
+    "description": "Settings menu: tooltip of a setting."
+  },
+  "menu_option_set_to": {
+    "message": "Set to $OPTION$",
+    "description": "Settings menu: tooltip of an option below a slider. OPTION is the name of the option, e.g. \"Theater\".",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Controlled by the \"$SETTING$\" setting.\nManually adjusting this setting will turn off \"$SETTING$\"",
+    "description": "Settings menu: tooltip of a slider value that is automatically controlled by another setting. SETTING is the label of that other setting.",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Detected a still image as video\nThe framerate has been limited to: 0.2 fps\n\nLimited by the advanced setting:\nQuality > Save energy on static videos",
+    "description": "Settings menu: info box. \"Quality\" and \"Save energy on static videos\" must match the messages setting_sectionQualityPerformanceCollapsed_label and setting_energySaver_label."
+  },
+  "menu_info_small_movements": {
+    "message": "Detected only small movements in the video\nThe framerate has been limited to: 1 fps\n\nLimited by the advanced setting:\nQuality > Save energy on static videos",
+    "description": "Settings menu: info box. \"Quality\" and \"Save energy on static videos\" must match the messages setting_sectionQualityPerformanceCollapsed_label and setting_energySaver_label."
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "And the WebGL renderer previously failed at $TIME$ $DATE$",
+    "description": "Settings menu: shown below the disabled \"WebGL renderer\" setting, after the sentence of setting_webGL_disabled.",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Failed to load at $TIME$ $DATE$",
+    "description": "Settings menu: shown below the \"WebGL renderer\" setting after the renderer failed to load.",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Check the Hardware acceleration (Graphics acceleration) and WebGL settings in your browser or click on the link \"troubleshoot performance problems\" at the top of this menu to troubleshoot this problem.",
+    "description": "Settings menu: shown below the \"WebGL renderer\" setting after the renderer failed. The quoted link text must match the message menu_troubleshoot_link."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Note: You can re-enable this setting to try it again. In case the WebGL renderer fails again the time at which it failed will be updated.",
+    "description": "Settings menu: shown below the \"WebGL renderer\" setting after the renderer failed."
+  },
+  "warning_error_occurred": {
+    "message": "An error occurred:\n$ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Failed to load.\n$ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Your previous settings cannot be loaded. Refresh the webpage to try it again.\nThis can happen after you have updated the extension.\n\n$ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Your previous settings cannot be loaded. Your browser extension storage has been damaged.\nRestore your browser storage and then reload the extension.\n\n$ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page when the browser reports a disk (IO) error for the extension storage. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "It is taking more than 5 seconds to load your previous settings.\nIf this is your first warning and it does not disappear, then the extension might have updated.\nYou can reload the webpage to complete the update.\n\nBut if this happens frequently, here are some possible causes:\n- Another extension is blocking code execution on this webpage for a long duration.\n  Disable other extensions temporarily to find out which one it is.\n- If your computer is very slow or frequently freezing in other applications as well,\n  there could be a problem with your hardware, likely the memory (DDR).",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Keep the line breaks and the list layout."
+  },
+  "warning_save_failed_too_often": {
+    "message": "The changes could not be saved because the settings have changed too often.\nWait a few seconds...",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "The changes could not be saved because the extension has been updated.\nRefresh the webpage to load the updated extension.",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_resource_failed": {
+    "message": "Failed to load a resource. Reload the webpage to try it again.\nThis can happen after you have updated the extension.\n\nOr if this happens often, view the error in your browser's DevTools javascript console panel.\nTip: Look for errors about these urls: $URLS$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. URLS is a list of web addresses.",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled.\nReload the webpage to reload the extension.",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_drm": {
+    "message": "Unable to display an ambient light because YouTube has applied DRM protection to this video",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_vr": {
+    "message": "Ambient light does not support VR videos",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Unable to sync the video with the ambient light. The html5-video-container element does not exist on the page. This is likely due to an update of the YouTube design. This will probably soon be fixed in a new version.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. \"html5-video-container\" is a technical name, do not translate it."
+  },
+  "warning_draw_failed_security": {
+    "message": "Failed to display the ambient light\n\nA refresh could help, but it is most likely that your browser does not allow the ambient light to read the video pixels of this specific YouTube video. You can probably watch other YouTube videos without this problem.",
+    "description": "Warning shown in the settings menu or at the bottom of the page."
+  },
+  "warning_draw_failed": {
+    "message": "Failed to display the ambient light\n\nA refresh of the page might help. If not, there could be a specific problem with this YouTube video. Or searching the error message below might help.\n\nError: $NAME$\nReason: $REASON$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. NAME and REASON are technical error details in English.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Failed to detect your battery charging status to disable the ambient light while on battery.\n\n$ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "The browser warned that this is a slow device. If you have a graphics card, make sure to enable hardware acceleration (graphics acceleration) in the browser.\n(The resolution setting has been turned down to 25% for better performance)",
+    "description": "Warning shown in the settings menu or at the bottom of the page. \"resolution\" refers to the setting of the message setting_resolution_label."
+  },
+  "warning_out_of_memory": {
+    "message": "Failed to display the ambient light or detect black bars because your graphics card is out of memory. Free your card's memory and refresh the webpage to try it again.\n\nDetailed error message: $ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Failed to save the setting(s) to your browser's storage, because there is no space available on your disk/drive. Free up space on your disk/drive.\n\nDetailed error message: $ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Failed to save data to a file, because there is no space available on your disk/drive. Free up space on your disk/drive.\n\nDetailed error message: $ERROR$",
+    "description": "Warning shown in the settings menu or at the bottom of the page. ERROR is a technical error message in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Failed to restore the renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "Failed to restore 3 times the renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "Failed to restore the WebGL renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "Failed to 3 times restore the WebGL renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_webgl_change_failed": {
+    "message": "Failed to change the WebGL renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_webgl_create_failed": {
+    "message": "Failed to create the WebGL renderer from a GPU crash.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_no_gpu_available": {
+    "message": "Your browser is unable to use your GPU. Have you disabled your GPU, disabled hardware acceleration or has your GPU crashed?",
+    "description": "Shown in front of a technical English error message (inside the \"Failed to load\" warning) when the browser cannot create a WebGL context because no GPU is available."
+  },
+  "warning_bar_detection_failed": {
+    "message": "Failed to detect black/colored bars.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraphs of warning_crash_tips (and warning_crash_tips_webgl)."
+  },
+  "warning_crash_tips": {
+    "message": "Reload the webpage to try it again, or restart your browser.\n\nPossible causes:\n- The memory of your GPU is fully used by another application.\n- You have too many YouTube webpages visible at the same time. Your GPU can only render a limited amount of ambient lights at the same time.\n- You have changed a setting to a value that is incompatible with your GPU. Undo your last change and refresh the webpage. Or reset all settings with the reset button at the top right.",
+    "description": "Paragraphs shown below a warning about a crashed renderer. Keep the line breaks and the list layout."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Another possible workaround could be to turn off the \"Quality\" > \"WebGL renderer\" setting (This is an advanced setting). But if you do so, know that the legacy renderer requires more power.",
+    "description": "Paragraph shown below warning_crash_tips. \"Quality\" must match setting_sectionQualityPerformanceCollapsed_label and \"WebGL renderer\" must match the first words of setting_webGL_label."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Because the previous theme toggle attempt failed to prevent repeated page refreshes, the automatic toggle to the light appearance has been disabled for 10 seconds.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Because the previous theme toggle attempt failed to prevent repeated page refreshes, the automatic toggle to the dark appearance has been disabled for 10 seconds.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Failed to toggle the page theme from dark to light mode.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Failed to toggle the page theme from light to dark mode.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Failed to toggle the page theme from dark to dark mode.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Failed to toggle the page theme from light to light mode.",
+    "description": "Warning shown in the settings menu or at the bottom of the page. Followed by the paragraph of warning_theme_toggle_tip."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Set the \"Appearance (theme)\" setting to \"Default\" to disable the automatic appearance toggle permanently if it keeps on failing.\n(And let me know via the feedback form that it failed so that I can fix it in the next version of the extension)",
+    "description": "Paragraph shown below a warning about the theme toggle. \"Appearance (theme)\" must match setting_theme_label and \"Default\" must match setting_theme_option_0."
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ settings",
+    "description": "Options page (popup of the extension icon): title of the page. Do not translate the name \"Ambient light for YouTube™\"."
+  },
+  "options_settings_location": {
+    "message": "The settings are accessible from video player:",
+    "description": "Options page (popup of the extension icon): text above a screenshot of the settings button in the video player."
+  },
+  "options_no_button_title": {
+    "message": "I see no settings button",
+    "description": "Options page (popup of the extension icon): heading."
+  },
+  "options_no_button_refresh": {
+    "message": "Please refresh the webpage in the browser.",
+    "description": "Options page (popup of the extension icon): paragraph."
+  },
+  "options_no_button_report": {
+    "message": "If after the refresh the settings button is still not shown you can open your browser's console (Press F12) to search for any errors or warnings and report those by:\n<issue>creating an issue</issue> or <form>filling out the feedback form</form>",
+    "description": "Options page (popup of the extension icon): paragraph. <issue>…</issue> and <form>…</form> mark the texts of two links; keep both markers and translate only the text inside them."
+  },
+  "options_performance_title": {
+    "message": "Fix performance issues",
+    "description": "Options page (popup of the extension icon): heading."
+  },
+  "options_performance_text": {
+    "message": "Follow the <guide>troubleshoot guide</guide> to resolve performance issue",
+    "description": "Options page (popup of the extension icon): paragraph. <guide>…</guide> marks the text of a link; keep the marker and translate only the text inside it."
+  },
+  "options_support_title": {
+    "message": "Support me",
+    "description": "Options page (popup of the extension icon): heading above the donation button."
+  },
+  "options_import_export_title": {
+    "message": "Import / Export settings",
+    "description": "Options page (popup of the extension icon): heading."
+  },
+  "options_file_storage_title": {
+    "message": "File storage",
+    "description": "Options page (popup of the extension icon): sub heading."
+  },
+  "options_export_file": {
+    "message": "Export to file",
+    "description": "Options page (popup of the extension icon): button."
+  },
+  "options_import_file": {
+    "message": "Import from file",
+    "description": "Options page (popup of the extension icon): button."
+  },
+  "options_cloud_storage_title": {
+    "message": "Cloud storage (Your browser account)",
+    "description": "Options page (popup of the extension icon): sub heading."
+  },
+  "options_export_cloud": {
+    "message": "Export to cloud",
+    "description": "Options page (popup of the extension icon): button."
+  },
+  "options_import_cloud": {
+    "message": "Import from cloud",
+    "description": "Options page (popup of the extension icon): button."
+  },
+  "options_last_cloud_export": {
+    "message": "Last cloud storage export was on: $DATE$ at $TIME$",
+    "description": "Options page (popup of the extension icon): status line.",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "Imported $COUNT$ settings from a file.\n(Refresh any open YouTube browser tabs to use the new settings.)",
+    "description": "Options page (popup of the extension icon): status after an import. COUNT is a number; use the wording that fits larger numbers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "Imported $COUNT$ settings from cloud storage.\n(Refresh any open YouTube browser tabs to use the new settings.)",
+    "description": "Options page (popup of the extension icon): status after an import. COUNT is a number; use the wording that fits larger numbers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "With $COUNT$ warnings:",
+    "description": "Options page (popup of the extension icon): line above a list of import warnings. COUNT is a number; use the wording that fits larger numbers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "Exported $COUNT$ settings to a file",
+    "description": "Options page (popup of the extension icon): status after an export. COUNT is a number; use the wording that fits larger numbers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "Exported $COUNT$ settings to cloud storage",
+    "description": "Options page (popup of the extension icon): status after an export. COUNT is a number; use the wording that fits larger numbers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "View imported settings (Click to view)\nNote: The blur setting is internally converted to blur2",
+    "description": "Options page (popup of the extension icon): first lines of an expandable list of imported settings. \"blur\" and \"blur2\" are technical setting names, do not translate them."
+  },
+  "options_export_details_title": {
+    "message": "View exported settings (Click to view)",
+    "description": "Options page (popup of the extension icon): first line of an expandable list of exported settings."
+  },
+  "options_import_failed": {
+    "message": "Failed to import settings:\n$ERROR$",
+    "description": "Options page (popup of the extension icon): status. ERROR is the reason, e.g. the message options_import_nothing_found or a technical error in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Failed to export settings:\n$ERROR$",
+    "description": "Options page (popup of the extension icon): status. ERROR is the reason, e.g. the message options_export_nothing or a technical error in English.",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "No settings found to import",
+    "description": "Options page (popup of the extension icon): reason why an import failed."
+  },
+  "options_export_nothing": {
+    "message": "Nothing to export. All settings still have their default values.",
+    "description": "Options page (popup of the extension icon): reason why an export failed."
+  },
+  "options_import_popup_unsupported": {
+    "message": "Unable to read the selected file in the options popup in this browser. Please try it again in this options page instead.",
+    "description": "Options page (popup of the extension icon): reason why an import failed. Shown on the options page that is opened automatically after the popup was closed by the file picker of the browser."
+  },
+  "options_import_skipped_unknown": {
+    "message": "Skipped \"$NAME$\": $VALUE$. This setting might have been removed or migrated to another name after an update.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "Skipped \"$NAME$\": $VALUE$ is not a boolean.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "Skipped \"$NAME$\": $VALUE$ is not a number.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "Rounded down \"$NAME$\": $VALUE$ is not in steps of $STEP$ from $MIN$.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value. STEP and MIN are numbers.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "Clipped \"$NAME$\": $VALUE$ is lower than the minimum of $MIN$.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value. MIN is a number.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "Clipped \"$NAME$\": $VALUE$ is higher than the maximum of $MAX$.",
+    "description": "Options page (popup of the extension icon): import warning. NAME is the technical name of a setting and VALUE its imported value. MAX is a number.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "If the automatic download was blocked:\n1. Right click on this link\n2. Click on \"Save link as...\"",
+    "description": "Options page (popup of the extension icon): tooltip of the link to the exported file. \"Save link as...\" is the name of the item in the context menu of the browser."
+  },
+  "options_crash_title": {
+    "message": "Crash reports & Privacy",
+    "description": "Options page (popup of the extension icon): heading."
+  },
+  "options_crash_intro": {
+    "message": "A crash report contains only anonymous data and will be deleted after 30 days. However, anonymous data is still your data. That's why you can control what it contains via the settings below.",
+    "description": "Options page (popup of the extension icon): paragraph."
+  },
+  "options_crash_allowed_title": {
+    "message": "A crash report is allowed to contain:",
+    "description": "Options page (popup of the extension icon): sub heading above three checkboxes."
+  },
+  "options_crash_video": {
+    "message": "The url and video ID being watched at the time of the crash",
+    "description": "Options page (popup of the extension icon): checkbox label."
+  },
+  "options_crash_technical": {
+    "message": "Anonymous technical data",
+    "description": "Options page (popup of the extension icon): checkbox label."
+  },
+  "options_crash_technical_toggle": {
+    "message": "Display the list of technical info",
+    "description": "Options page (popup of the extension icon): tooltip of the button that expands the list below \"Anonymous technical data\"."
+  },
+  "options_crash_technical_browser": {
+    "message": "Browser version",
+    "description": "Options page (popup of the extension icon): item in the list of technical data."
+  },
+  "options_crash_technical_os": {
+    "message": "Operating system version",
+    "description": "Options page (popup of the extension icon): item in the list of technical data."
+  },
+  "options_crash_technical_display": {
+    "message": "Display capabilities",
+    "description": "Options page (popup of the extension icon): item in the list of technical data."
+  },
+  "options_crash_technical_player": {
+    "message": "Videoplayer state <note>(Does not contain the video id or title)</note>",
+    "description": "Options page (popup of the extension icon): item in the list of technical data. <note>…</note> marks text shown in italics; keep the marker."
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube layout state <note>(Does not contain your YouTube account data)</note>",
+    "description": "Options page (popup of the extension icon): item in the list of technical data. <note>…</note> marks text shown in italics; keep the marker."
+  },
+  "options_crash_state": {
+    "message": "Ambient light state and error information",
+    "description": "Options page (popup of the extension icon): checkbox label."
+  },
+  "options_crash_none": {
+    "message": "No crash reports will be sent when all checkboxes are unchecked.",
+    "description": "Options page (popup of the extension icon): paragraph."
+  },
+  "options_privacy_policy": {
+    "message": "Privacy policy",
+    "description": "Options page (popup of the extension icon): link."
+  },
+  "options_crash_changed_too_often": {
+    "message": "Crash reports options changed too many times. Please wait a few seconds.",
+    "description": "Options page (popup of the extension icon): alert dialog."
+  },
+  "options_sync_warning": {
+    "message": "Unable to synchronize any crash option changes to youtube pages that are already open. Make sure to refresh any open youtube pages after you've changed an option.",
+    "description": "Options page (popup of the extension icon): warning."
+  }
+}

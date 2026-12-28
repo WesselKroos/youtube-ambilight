@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "ru"
+  },
+  "extension_description": {
+    "message": "Погрузитесь в видео на YouTube™ с фоновой подсветкой!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Настройки"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Расширенные"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Статистика"
+  },
+  "setting_showFPS_label": {
+    "message": "Частота кадров"
+  },
+  "setting_showFrametimes_label": {
+    "message": "График времени кадров"
+  },
+  "setting_showFrametimes_description": {
+    "message": "Нагружает CPU"
+  },
+  "setting_showFrametimes_help": {
+    "message": "Измеренная частота кадров дисплея не отражает реальную производительность,\nпотому что само измерение дополнительно нагружает CPU.\nОднако эта статистика может помочь при поиске других проблем."
+  },
+  "setting_showResolutions_label": {
+    "message": "Разрешения и время отрисовки"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Обнаружение полос"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Качество"
+  },
+  "setting_webGL_label": {
+    "message": "Рендерер WebGL (экономит энергию)"
+  },
+  "setting_webGL_description": {
+    "message": "Изменение перезагрузит страницу"
+  },
+  "setting_resolution_label": {
+    "message": "Разрешение"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Лимит частоты кадров (в сек.)"
+  },
+  "setting_frameSync_label": {
+    "message": "Синхронизация"
+  },
+  "setting_frameSync_help": {
+    "message": "Сколько энергии тратится на синхронизацию кадров фоновой подсветки с кадрами видео.\n\nЧастота декодированных кадров: наименьшая нагрузка на CPU и GPU.\nВозможны пропуски и задержки кадров.\n\nЧастота кадров дисплея: наибольшая нагрузка на CPU и GPU.\nЗадержки кадров всё же возможны на мониторах с высокой частотой обновления (120 Hz и выше) и на видео с разрешением выше 1080p.\n\nЧастота кадров видео: наименьшая нагрузка на CPU и GPU.\nИспользует новейшую технологию браузера, чтобы кадры всегда были синхронизированы."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Декодер"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Дисплей"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Видео"
+  },
+  "setting_energySaver_label": {
+    "message": "Экономить энергию на статичных видео"
+  },
+  "setting_energySaver_help": {
+    "message": "Ограничивает частоту кадров на видео с (почти) неподвижным изображением\n\nНеподвижное изображение: 1 кадр в 5 секунд\nНебольшие движения: 1 кадр в секунду"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Приоритет скорости загрузки страницы"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Фоновая подсветка загружается после страницы"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "Ускорение отклика YouTube"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Улучшает отклик страницы"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Некоторые из улучшений на странице /watch:\n- Более быстрое изменение размера и прокрутка страницы (заметнее всего, когда загружено более 100 комментариев)\n- Более быстрая загрузка комментариев и/или похожих видео\n- Более плавная перемотка по шкале времени (заметнее всего, когда загружено более 100 комментариев или открыт чат трансляции)\n- Более плавная прокрутка чата трансляции (и новые сообщения быстрее добавляются в чат)\n- Более плавная прокрутка плейлиста (заметнее всего в плейлисте, где более 25 видео)\n- Более плавное перетаскивание и изменение порядка видео в плейлисте (заметнее всего в плейлисте, где более 25 видео)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Оптимизация дебандинга для"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "Обычный режим смешивания помогает убрать бандинг в тёмных цветах на LCD-дисплеях.\nНа OLED-дисплеях лучше использовать режим смешивания «наложение», чтобы сохранить чистый чёрный цвет."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (обычный)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (наложение)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Шапка страницы"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Тени: размер"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Тени: непрозрачность"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Изображения: непрозрачность"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Фон: непрозрачность"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Только при прокрутке вниз"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Содержимое страницы"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Тени: размер"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Тени: непрозрачность"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Тени только на тексте и кнопках"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Меньше рывков при прокрутке и в видео"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Изображения: непрозрачность"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Фон кнопок и блоков: непрозрачность"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Фон: серость"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Скрывать всё в широком экране"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Похожие видео прокручиваемым списком"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Улучшает и прокрутку комментариев"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Скрывать полосу прокрутки"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Видео"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Размер (обычный режим)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Размер (широкий экран)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Размер (во весь экран)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Тень: размер"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Тень: непрозрачность"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Дебандинг (шум)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Нажмите, чтобы узнать больше о дебандинге (шум/дизеринг).\nСовет: чтобы сохранить чистый чёрный цвет на OLED-дисплеях, выберите «OLED» в настройке «Качество > Оптимизация дебандинга для»."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Синхр. видео с фоновой подсветкой"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Задерживает кадры видео в соответствии с временем кадров фоновой подсветки.\nБлагодаря этому фоновая подсветка никогда не расходится с видео,\nно возможны рывки и/или пропуски кадров."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Синхр. видео: порог отключения"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Отключать при пропуске % кадров"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Обход дёргания видео"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Нагружает CPU и GPU"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "В Chromium есть ошибка, из-за которой видео дёргается, если частота обновления \nдисплея выше 60 Hz. Этот обход устраняет дёргание, \nзаставляя браузер работать на частоте вашего дисплея. \nНажмите на знак вопроса, чтобы узнать больше об этой ошибке в браузерах на базе Chromium."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Обход артефактов видео"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Обход нужно отключить для \nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Этот обход может устранить ряд артефактов и ошибок,\nкогда видео выводится в оверлеях с аппаратным ускорением (MPO).\nНапример: случайные чёрные/белые квадраты, мерцание или сплющенное видео.\n\nНажмите на знак вопроса, чтобы получить более подробную и актуальную информацию об этих артефактах и ошибках."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Удаление чёрных и цветных полос"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Удалять чёрные полосы"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Нагружает CPU"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Удалять чёрные боковые полосы"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Нагружает CPU"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Обнаружение: удалять цветные полосы"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Обнаружение: смещение"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Обнаружение: усреднение по кадрам"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "Количество кадров видео, по которым определяется средний размер полос. \nЧем меньше кадров, тем быстрее обнаружение, \nно тем больше и неточных срабатываний."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Обнаружение: порог уверенности"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "При 10% удаляются только чистые полосы.\nПри более высоком значении могут удаляться и полосы, на которых есть отдельные элементы.\nА при ещё более высоком видео может обрезаться до квадратного элемента в центре."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Обнаружение: порог асимметрии"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Чем выше значение, тем более несимметричные полосы обнаруживаются.\nНапример, полосы несимметричны, когда верхняя полоса меньше нижней.\nНо при высоком значении растёт и риск того, что прямые объекты или линии будут приняты за полосы."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Полосы: размер"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Боковые полосы: размер"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Сброс полос на следующем видео"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Увеличивать видео на место полос"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Фильтры"
+  },
+  "setting_brightness_label": {
+    "message": "Яркость"
+  },
+  "setting_contrast_label": {
+    "message": "Контрастность"
+  },
+  "setting_vibrance_label": {
+    "message": "Цвета"
+  },
+  "setting_saturation_label": {
+    "message": "Насыщенность"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "Фильтры HDR"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Яркость"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Контрастность"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Насыщенность"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Направления"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Сверху"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Справа"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Снизу"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Слева"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Фоновая подсветка"
+  },
+  "setting_blur2_label": {
+    "message": "Размытие"
+  },
+  "setting_blur2_description": {
+    "message": "Занимает память GPU"
+  },
+  "setting_edge_label": {
+    "message": "Размер края"
+  },
+  "setting_edge_description": {
+    "message": "Изменения виднее при размытии 0%"
+  },
+  "setting_spread_label": {
+    "message": "Распространение"
+  },
+  "setting_spread_description": {
+    "message": "Нагружает GPU"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Распространение: начало затухания"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Распространение: кривая затухания"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Изменения виднее при размытии 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Дебандинг (шум)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Нажмите, чтобы узнать больше о дебандинге (шум/дизеринг).\nСовет: чтобы сохранить чистый чёрный цвет на OLED-дисплеях, выберите «OLED» в настройке «Качество > Оптимизация дебандинга для»."
+  },
+  "setting_frameFading_label": {
+    "message": "Длительность плавного перехода"
+  },
+  "setting_frameFading_description": {
+    "message": "Занимает память GPU"
+  },
+  "setting_frameFading_help": {
+    "message": "Плавный переход между изменениями фоновой подсветки"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Уменьшение мерцания"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Уменьшает мерцание, ограничивая скорость изменения яркости фоновой подсветки"
+  },
+  "setting_frameBlending_label": {
+    "message": "Плавность движения (смешивание кадров)"
+  },
+  "setting_frameBlending_description": {
+    "message": "Нагружает GPU. Работает и с «Синхр. видео»"
+  },
+  "setting_frameBlending_help": {
+    "message": "Нажмите, чтобы узнать больше о смешивании кадров"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Плавность движения: сила"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Фиксированное положение"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Не зависит от прокрутки страницы"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Режимы просмотра"
+  },
+  "setting_enableInViews_label": {
+    "message": "Включить в режимах"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Все"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Обычный"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Обычный и широкий"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Широкий"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Широкий и полный"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Полный"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Картинка в картинке"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Встроенные видео"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "Панорамные и VR-видео"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "При работе от батареи"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "При разрядке батареи"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Общие"
+  },
+  "setting_theme_label": {
+    "message": "Тема"
+  },
+  "setting_theme_option_m1": {
+    "message": "Светлая"
+  },
+  "setting_theme_option_0": {
+    "message": "По умолчанию"
+  },
+  "setting_theme_option_1": {
+    "message": "Тёмная"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Тема (во весь экран)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Светлая"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "По умолчанию"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Тёмная"
+  },
+  "setting_enabled_label": {
+    "message": "Включено"
+  },
+  "setting_webGL_disabled": {
+    "message": "WebGL отключён в браузере."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Частота декодированных кадров"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Частота кадров дисплея"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Частота кадров видео"
+  },
+  "value_off": {
+    "message": "Выкл."
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ с",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 кадр"
+  },
+  "value_frames": {
+    "message": "$VALUE$ кадр.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "макс. fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Новое"
+  },
+  "badge_experimental": {
+    "message": "Эксперимент"
+  },
+  "menu_aria_label": {
+    "message": "Меню настроек фоновой подсветки"
+  },
+  "menu_button_tooltip": {
+    "message": "Настройки фоновой подсветки"
+  },
+  "menu_button_loading_paused": {
+    "message": "Загрузка меню фоновой подсветки приостановлена."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Загрузка фоновой подсветки и меню приостановлена."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Сначала должны загрузиться видео и страница..."
+  },
+  "menu_button_load_failed": {
+    "message": "Не удалось загрузить фоновую подсветку:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Фоновая подсветка обновлена, появились новые настройки\nНажмите, чтобы узнать, что нового"
+  },
+  "menu_updates_title": {
+    "message": "Изменения в версии $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Клик — скрыть"
+  },
+  "menu_warning_close": {
+    "message": "Закрыть предупреждение"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Решение проблем с производительностью"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Как экспортировать или импортировать настройки:\n1. Нажмите на значок расширения, чтобы открыть параметры.\n2. Прокрутите вниз до раздела «Импорт / экспорт настроек»"
+  },
+  "menu_reset_all": {
+    "message": "Сбросить все настройки"
+  },
+  "menu_reset_confirm": {
+    "message": "Вы действительно хотите сбросить ВСЕ настройки и перезагрузить страницу просмотра?"
+  },
+  "menu_feedback_link": {
+    "message": "Оставить отзыв или оценку"
+  },
+  "donate_title": {
+    "message": "Поддержать меня пожертвованием"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Нажмите здесь, а затем клавишу, чтобы изменить горячую клавишу\n(Чтобы отключить горячую клавишу, нажмите Backspace, Delete или Escape)"
+  },
+  "menu_more_info": {
+    "message": "Клик — подробнее"
+  },
+  "menu_setting_unavailable": {
+    "message": "Настройка недоступна"
+  },
+  "menu_right_click_reset": {
+    "message": "Правый клик — сброс"
+  },
+  "menu_option_set_to": {
+    "message": "Выбрать: $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Управляется настройкой «$SETTING$».\nИзменение этой настройки вручную отключит настройку «$SETTING$»",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Обнаружено неподвижное изображение вместо видео\nЧастота кадров ограничена до 0.2 fps\n\nОграничено расширенной настройкой:\nКачество > Экономить энергию на статичных видео"
+  },
+  "menu_info_small_movements": {
+    "message": "В видео обнаружены только небольшие движения\nЧастота кадров ограничена до 1 fps\n\nОграничено расширенной настройкой:\nКачество > Экономить энергию на статичных видео"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "Кроме того, ранее в работе рендерера WebGL произошёл сбой: $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Не удалось загрузить: $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Проверьте настройки аппаратного ускорения (графического ускорения) и WebGL в браузере или нажмите на ссылку «Решение проблем с производительностью» вверху этого меню, чтобы устранить проблему."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Примечание: вы можете снова включить эту настройку и попробовать ещё раз. Если в работе рендерера WebGL снова произойдёт сбой, время сбоя обновится."
+  },
+  "warning_error_occurred": {
+    "message": "Произошла ошибка:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Не удалось загрузить.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Не удалось загрузить ваши прежние настройки. Обновите страницу, чтобы попробовать ещё раз.\nТакое может случиться после обновления расширения.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Не удалось загрузить ваши прежние настройки. Хранилище расширений вашего браузера повреждено.\nВосстановите хранилище браузера, а затем перезагрузите расширение.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "Загрузка ваших прежних настроек занимает более 5 секунд.\nЕсли вы видите это предупреждение впервые и оно не исчезает, возможно, расширение обновилось.\nПерезагрузите страницу, чтобы завершить обновление.\n\nЕсли же это происходит часто, вот возможные причины:\n- Другое расширение надолго блокирует выполнение кода на этой странице.\n  Временно отключите другие расширения, чтобы выяснить, какое именно.\n- Если компьютер работает очень медленно или часто зависает и в других приложениях,\n  возможна неисправность оборудования, скорее всего оперативной памяти (DDR)."
+  },
+  "warning_save_failed_too_often": {
+    "message": "Не удалось сохранить изменения, потому что настройки менялись слишком часто.\nПодождите несколько секунд..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "Не удалось сохранить изменения, потому что расширение было обновлено.\nОбновите страницу, чтобы загрузить обновлённое расширение."
+  },
+  "warning_resource_failed": {
+    "message": "Не удалось загрузить ресурс. Перезагрузите страницу, чтобы попробовать ещё раз.\nТакое может случиться после обновления расширения.\n\nЕсли же это происходит часто, посмотрите ошибку в консоли JavaScript в DevTools браузера.\nСовет: ищите ошибки, связанные с этими адресами: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Не удалось загрузить расширение на этой странице, потому что оно было обновлено, перезагружено или удалено.\nПерезагрузите страницу, чтобы перезагрузить расширение."
+  },
+  "warning_drm": {
+    "message": "Невозможно показать фоновую подсветку, потому что YouTube применил к этому видео защиту DRM"
+  },
+  "warning_vr": {
+    "message": "Фоновая подсветка не поддерживает VR-видео"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Не удалось синхронизировать видео с фоновой подсветкой. На странице нет элемента html5-video-container. Скорее всего, причина в обновлении дизайна YouTube. Вероятно, это скоро будет исправлено в новой версии."
+  },
+  "warning_draw_failed_security": {
+    "message": "Не удалось показать фоновую подсветку\n\nОбновление страницы может помочь, но, скорее всего, браузер не разрешает фоновой подсветке читать пиксели именно этого видео YouTube. Другие видео YouTube, вероятно, будут воспроизводиться без этой проблемы."
+  },
+  "warning_draw_failed": {
+    "message": "Не удалось показать фоновую подсветку\n\nОбновление страницы может помочь. Если нет, возможно, проблема связана именно с этим видео YouTube. Также может помочь поиск по сообщению об ошибке ниже.\n\nОшибка: $NAME$\nПричина: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Не удалось определить состояние зарядки батареи, чтобы отключать фоновую подсветку при работе от батареи.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "Браузер сообщил, что это медленное устройство. Если у вас есть видеокарта, включите аппаратное ускорение (графическое ускорение) в браузере.\n(Настройка «Разрешение» снижена до 25% для повышения производительности)"
+  },
+  "warning_out_of_memory": {
+    "message": "Не удалось показать фоновую подсветку или обнаружить чёрные полосы, потому что у видеокарты закончилась память. Освободите память видеокарты и обновите страницу, чтобы попробовать ещё раз.\n\nПодробное сообщение об ошибке: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Не удалось сохранить настройки в хранилище браузера, потому что на диске нет свободного места. Освободите место на диске.\n\nПодробное сообщение об ошибке: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Не удалось сохранить данные в файл, потому что на диске нет свободного места. Освободите место на диске.\n\nПодробное сообщение об ошибке: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Не удалось восстановить рендерер после сбоя GPU."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "Не удалось восстановить рендерер после сбоя GPU (3 попытки)."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "Не удалось восстановить рендерер WebGL после сбоя GPU."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "Не удалось восстановить рендерер WebGL после сбоя GPU (3 попытки)."
+  },
+  "warning_webgl_change_failed": {
+    "message": "Не удалось изменить рендерер WebGL из-за сбоя GPU."
+  },
+  "warning_webgl_create_failed": {
+    "message": "Не удалось создать рендерер WebGL из-за сбоя GPU."
+  },
+  "warning_no_gpu_available": {
+    "message": "Браузер не может использовать ваш GPU. Возможно, вы отключили GPU или аппаратное ускорение, либо произошёл сбой GPU?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Не удалось обнаружить чёрные/цветные полосы."
+  },
+  "warning_crash_tips": {
+    "message": "Перезагрузите страницу, чтобы попробовать ещё раз, или перезапустите браузер.\n\nВозможные причины:\n- Память GPU полностью занята другим приложением.\n- Одновременно видно слишком много страниц YouTube. GPU может одновременно отрисовывать лишь ограниченное число фоновых подсветок.\n- Вы установили для настройки значение, несовместимое с вашим GPU. Отмените последнее изменение и обновите страницу. Или сбросьте все настройки кнопкой сброса вверху справа."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Ещё один возможный обход — отключить настройку «Качество» > «Рендерер WebGL» (это расширенная настройка). Но учтите, что устаревший рендерер потребляет больше энергии."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Предыдущая попытка переключить тему не удалась. Чтобы избежать повторных перезагрузок страницы, автоматическое переключение на светлую тему отключено на 10 секунд."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Предыдущая попытка переключить тему не удалась. Чтобы избежать повторных перезагрузок страницы, автоматическое переключение на тёмную тему отключено на 10 секунд."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Не удалось переключить тему страницы с тёмной на светлую."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Не удалось переключить тему страницы со светлой на тёмную."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Не удалось переключить тему страницы с тёмной на тёмную."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Не удалось переключить тему страницы со светлой на светлую."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Если сбой повторяется, выберите «По умолчанию» в настройке «Тема», чтобы навсегда отключить автоматическое переключение темы.\n(И сообщите мне о сбое через форму обратной связи, чтобы я смог исправить это в следующей версии расширения)"
+  },
+  "options_title": {
+    "message": "Настройки Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "Настройки доступны в видеопроигрывателе:"
+  },
+  "options_no_button_title": {
+    "message": "Я не вижу кнопку настроек"
+  },
+  "options_no_button_refresh": {
+    "message": "Обновите страницу в браузере."
+  },
+  "options_no_button_report": {
+    "message": "Если после обновления кнопка настроек так и не появилась, откройте консоль браузера (нажмите F12), найдите ошибки или предупреждения и сообщите о них одним из способов:\n<issue>создайте issue</issue> или <form>заполните форму обратной связи</form>"
+  },
+  "options_performance_title": {
+    "message": "Устранение проблем с производительностью"
+  },
+  "options_performance_text": {
+    "message": "Чтобы устранить проблемы с производительностью, следуйте <guide>руководству по устранению неполадок</guide>"
+  },
+  "options_support_title": {
+    "message": "Поддержать меня"
+  },
+  "options_import_export_title": {
+    "message": "Импорт / экспорт настроек"
+  },
+  "options_file_storage_title": {
+    "message": "Хранение в файле"
+  },
+  "options_export_file": {
+    "message": "Экспорт в файл"
+  },
+  "options_import_file": {
+    "message": "Импорт из файла"
+  },
+  "options_cloud_storage_title": {
+    "message": "Облачное хранилище (аккаунт вашего браузера)"
+  },
+  "options_export_cloud": {
+    "message": "Экспорт в облако"
+  },
+  "options_import_cloud": {
+    "message": "Импорт из облака"
+  },
+  "options_last_cloud_export": {
+    "message": "Последний экспорт в облачное хранилище: $DATE$ в $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "Импортировано настроек из файла: $COUNT$.\n(Обновите открытые вкладки YouTube, чтобы применить новые настройки.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "Импортировано настроек из облачного хранилища: $COUNT$.\n(Обновите открытые вкладки YouTube, чтобы применить новые настройки.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "Предупреждения ($COUNT$):",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "Экспортировано настроек в файл: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "Экспортировано настроек в облачное хранилище: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "Импортированные настройки (нажмите, чтобы посмотреть)\nПримечание: настройка blur автоматически преобразуется в blur2"
+  },
+  "options_export_details_title": {
+    "message": "Экспортированные настройки (нажмите, чтобы посмотреть)"
+  },
+  "options_import_failed": {
+    "message": "Не удалось импортировать настройки:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Не удалось экспортировать настройки:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "Настройки для импорта не найдены"
+  },
+  "options_export_nothing": {
+    "message": "Нечего экспортировать. Все настройки имеют значения по умолчанию."
+  },
+  "options_import_popup_unsupported": {
+    "message": "В этом браузере не удаётся прочитать выбранный файл во всплывающем окне параметров. Попробуйте ещё раз на этой странице параметров."
+  },
+  "options_import_skipped_unknown": {
+    "message": "Пропущено «$NAME$»: $VALUE$. Возможно, эта настройка была удалена или переименована после обновления.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "Пропущено «$NAME$»: $VALUE$ не является логическим значением.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "Пропущено «$NAME$»: $VALUE$ не является числом.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "Округлено в меньшую сторону «$NAME$»: $VALUE$ не соответствует шагу $STEP$ от $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "Ограничено «$NAME$»: $VALUE$ меньше минимума ($MIN$).",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "Ограничено «$NAME$»: $VALUE$ больше максимума ($MAX$).",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Если автоматическое скачивание было заблокировано:\n1. Нажмите на эту ссылку правой кнопкой мыши\n2. Выберите «Сохранить ссылку как...»"
+  },
+  "options_crash_title": {
+    "message": "Отчёты о сбоях и конфиденциальность"
+  },
+  "options_crash_intro": {
+    "message": "Отчёт о сбое содержит только анонимные данные и удаляется через 30 дней. Но и анонимные данные — это ваши данные. Поэтому с помощью настроек ниже вы можете выбрать, что в него входит."
+  },
+  "options_crash_allowed_title": {
+    "message": "Отчёт о сбое может содержать:"
+  },
+  "options_crash_video": {
+    "message": "URL и идентификатор видео, которое воспроизводилось в момент сбоя"
+  },
+  "options_crash_technical": {
+    "message": "Анонимные технические данные"
+  },
+  "options_crash_technical_toggle": {
+    "message": "Показать список технических данных"
+  },
+  "options_crash_technical_browser": {
+    "message": "Версия браузера"
+  },
+  "options_crash_technical_os": {
+    "message": "Версия операционной системы"
+  },
+  "options_crash_technical_display": {
+    "message": "Возможности дисплея"
+  },
+  "options_crash_technical_player": {
+    "message": "Состояние видеопроигрывателя <note>(не содержит идентификатор или название видео)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "Состояние интерфейса YouTube <note>(не содержит данные вашего аккаунта YouTube)</note>"
+  },
+  "options_crash_state": {
+    "message": "Состояние фоновой подсветки и сведения об ошибке"
+  },
+  "options_crash_none": {
+    "message": "Если сняты все флажки, отчёты о сбоях не отправляются."
+  },
+  "options_privacy_policy": {
+    "message": "Политика конфиденциальности"
+  },
+  "options_crash_changed_too_often": {
+    "message": "Параметры отчётов о сбоях менялись слишком часто. Подождите несколько секунд."
+  },
+  "options_sync_warning": {
+    "message": "Не удалось применить изменения параметров отчётов о сбоях к уже открытым страницам YouTube. После изменения параметра обновите все открытые страницы YouTube."
+  }
+}

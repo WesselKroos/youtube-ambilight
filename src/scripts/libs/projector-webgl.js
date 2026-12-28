@@ -1,7 +1,8 @@
+import { t } from './i18n';
+import { getWebGLWarning } from './warnings';
 import { AmbientlightError } from './errors/ambient-light-error';
 import { wrapErrorHandler } from './errors/generic';
 import {
-  canvasWebGLCrashTips,
   ctxOptions,
   networkStateToString,
   readyStateToString,
@@ -387,9 +388,7 @@ export default class ProjectorWebGL {
   };
 
   setWebGLWarning(action = 'restore') {
-    this.setWarning(
-      `Failed to ${action} the WebGL renderer from a GPU crash.${canvasWebGLCrashTips}`,
-    );
+    this.setWarning(getWebGLWarning(action));
   }
 
   onBlurCtxLost = wrapErrorHandler(
@@ -495,8 +494,7 @@ export default class ProjectorWebGL {
     const detected = await this.getMajorPerformanceCaveatDetected();
     if (detected) return;
 
-    const message =
-      'The browser warned that this is a slow device. If you have a graphics card, make sure to enable hardware acceleration in the browser.\n(The resolution setting has been turned down to 25% for better performance)';
+    const message = t('warning_slow_device');
     // console.warn(`ProjectorWebGL: ${message}`)
     this.setWarning(message, true);
     this.settings.set('resolution', 25, true);
@@ -663,7 +661,7 @@ export default class ProjectorWebGL {
                 ) ?? false;
 
               throw new AmbientlightError(
-                `${noGPUAvailable ? 'Your browser is unable to use your GPU. Have you disabled your GPU, disabled hardware acceleration or has your GPU crashed? ' : ''}ProjectorWebGL context creation failed: ${lastErrorMessage}`,
+                `${noGPUAvailable ? `${t('warning_no_gpu_available')} ` : ''}ProjectorWebGL context creation failed: ${lastErrorMessage}`,
                 errors,
                 noGPUAvailable,
               );

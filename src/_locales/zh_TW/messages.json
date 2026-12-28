@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "zh-TW"
+  },
+  "extension_description": {
+    "message": "讓環境光圍繞 YouTube™ 影片，享受沉浸式的觀影體驗！"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "設定"
+  },
+  "setting_advancedSettings_label": {
+    "message": "進階"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "統計資料"
+  },
+  "setting_showFPS_label": {
+    "message": "影格率"
+  },
+  "setting_showFrametimes_label": {
+    "message": "影格時間圖表"
+  },
+  "setting_showFrametimes_description": {
+    "message": "耗用：CPU 效能"
+  },
+  "setting_showFrametimes_help": {
+    "message": "測得的螢幕影格率並不代表實際效能，\n因為測量本身會額外佔用一部分 CPU。\n不過，這項統計資料有助於排查其他問題。"
+  },
+  "setting_showResolutions_label": {
+    "message": "解析度與繪製時間"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "邊條偵測"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "品質"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL 渲染器（較省電）"
+  },
+  "setting_webGL_description": {
+    "message": "變更後會重新載入網頁"
+  },
+  "setting_resolution_label": {
+    "message": "解析度"
+  },
+  "setting_framerateLimit_label": {
+    "message": "限制影格率（每秒）"
+  },
+  "setting_frameSync_label": {
+    "message": "同步"
+  },
+  "setting_frameSync_help": {
+    "message": "要花多少效能讓環境光的影格與影片的影格保持同步。\n\n解碼影格率：CPU 與 GPU 用量最低。\n可能會出現掉格和影格延遲。\n\n螢幕影格率：CPU 與 GPU 用量最高。\n在高更新率螢幕（120 Hz 以上）和高於 1080p 的影片上，仍可能出現影格延遲。\n\n影片影格率：CPU 與 GPU 用量最低。\n使用最新的瀏覽器技術，讓影格隨時保持同步。"
+  },
+  "setting_frameSync_option_0": {
+    "message": "解碼"
+  },
+  "setting_frameSync_option_1": {
+    "message": "螢幕"
+  },
+  "setting_frameSync_option_2": {
+    "message": "影片"
+  },
+  "setting_energySaver_label": {
+    "message": "靜態影片省電"
+  },
+  "setting_energySaver_help": {
+    "message": "限制畫面（幾乎）靜止的影片的影格率\n\n靜止畫面：每 5 秒 1 個影格\n輕微移動：每秒 1 個影格"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "優先加快頁面載入"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "頁面載入完成後才載入環境光"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube 回應速度修正"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "提升網頁的回應速度"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "/watch 頁面上的改善項目包括：\n- 網頁調整大小與捲動更快（載入超過 100 則留言後最明顯）\n- 留言和相關影片載入更快\n- 拖曳進度列更流暢（載入超過 100 則留言後，或開著直播聊天室視窗時最明顯）\n- 直播聊天室捲動更流暢（新訊息也會更快加入聊天室）\n- 播放清單捲動更流暢（在超過 25 部影片的播放清單中最明顯）\n- 在播放清單中拖曳／重新排序影片更流暢（在超過 25 部影片的播放清單中最明顯）"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "消除色帶最佳化對象"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "「一般」混合模式適合用來修正 LCD 螢幕上深色部分的色帶。\n但在 OLED 螢幕上，建議改用「覆蓋」混合模式來保留純黑。"
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD（一般）"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED（覆蓋）"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "頁首"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "陰影大小"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "陰影不透明度"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "圖片不透明度"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "背景不透明度"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "僅在向下捲動後套用"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "頁面內容"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "陰影大小"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "陰影不透明度"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "僅文字與按鈕顯示陰影"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "減少捲動與影片的卡頓"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "圖片不透明度"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "按鈕與區塊背景不透明度"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "背景灰階"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "劇院模式下隱藏所有內容"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "相關影片改為可捲動清單"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "也能讓留言捲動更順暢"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "隱藏捲軸"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "影片"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "大小（小型模式）"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "大小（劇院模式）"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "大小（全螢幕）"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "陰影大小"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "陰影不透明度"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "消除色帶（雜訊）"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "按一下即可進一步瞭解消除色帶（雜訊／dithering）。\n提示：將「品質 > 消除色帶最佳化對象」設定改為「OLED」，即可在 OLED 螢幕上保留純黑。"
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "同步影片與環境光"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "依照環境光的影格時間延後顯示影片的影格。\n這能確保環境光絕不會與影片不同步，\n但可能造成卡頓和／或掉格。"
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "同步影片停用門檻"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "掉格比例達到此 % 時停用"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "影片抖動因應措施"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "耗用：CPU 與 GPU 效能"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium 有一個錯誤：當螢幕的更新率高於 60 Hz 時，\n影片播放會出現抖動。這項因應措施會強制瀏覽器\n改以螢幕的更新率運作，藉此避免抖動。\n按一下問號即可進一步瞭解 Chromium 瀏覽器的這個錯誤。"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "影片瑕疵因應措施"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "使用 NVidia RTX Virtual Super Resolution (VSR) 時，\n必須停用這項因應措施"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "當影片位於硬體加速疊加層 (MPO) 時，\n這項因應措施可以修正多種畫面瑕疵／錯誤。\n例如：隨機出現的黑色／白色方塊、閃爍，或影片被壓扁。\n\n按一下問號即可查看這些瑕疵／錯誤的詳細說明與最新資訊。"
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "移除黑邊與彩色邊條"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "移除黑邊"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "耗用：CPU 效能"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "移除左右黑邊"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "耗用：CPU 效能"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "偵測：移除彩色邊條"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "偵測：偏移"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "偵測：平均影格數"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "用來計算平均邊條大小的影片影格數量。\n影格數量越少，偵測越快，\n但偵測不準確的情況也會變多。"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "偵測：確定度門檻"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "設為 10% 時，只會移除明確的邊條。\n百分比較高時，也會移除含有部分元素的邊條。\n百分比更高時，畫面可能會被裁切成中央的方形元素。"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "偵測：不對稱門檻"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "百分比越高，越能偵測到不對稱的邊條。\n例如：上方邊條比下方邊條小時，邊條就是不對稱的。\n但百分比較高時，筆直的物體或線條被誤判為邊條的風險也會提高。"
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "邊條大小"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "左右邊條大小"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "下一部影片重設邊條"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "影片填滿移除的邊條"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "濾鏡"
+  },
+  "setting_brightness_label": {
+    "message": "亮度"
+  },
+  "setting_contrast_label": {
+    "message": "對比"
+  },
+  "setting_vibrance_label": {
+    "message": "色彩"
+  },
+  "setting_saturation_label": {
+    "message": "飽和度"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR 濾鏡"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "亮度"
+  },
+  "setting_hdrContrast_label": {
+    "message": "對比"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "飽和度"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "方向"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "上"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "右"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "下"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "左"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "環境光"
+  },
+  "setting_blur2_label": {
+    "message": "模糊"
+  },
+  "setting_blur2_description": {
+    "message": "耗用：GPU 記憶體"
+  },
+  "setting_edge_label": {
+    "message": "邊緣大小"
+  },
+  "setting_edge_description": {
+    "message": "想看清楚變化：請將模糊調為 0%"
+  },
+  "setting_spread_label": {
+    "message": "擴散"
+  },
+  "setting_spread_description": {
+    "message": "耗用：GPU 效能"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "擴散淡出起點"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "擴散淡出曲線"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "想看清楚變化：請將模糊調為 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "消除色帶（雜訊）"
+  },
+  "setting_debandingStrength_help": {
+    "message": "按一下即可進一步瞭解（雜訊／dithering）。\n提示：將「品質 > 消除色帶最佳化對象」設定改為「OLED」，即可在 OLED 螢幕上保留純黑。"
+  },
+  "setting_frameFading_label": {
+    "message": "淡入時間"
+  },
+  "setting_frameFading_description": {
+    "message": "耗用：GPU 記憶體"
+  },
+  "setting_frameFading_help": {
+    "message": "環境光變化時的淡入淡出效果"
+  },
+  "setting_flickerReduction_label": {
+    "message": "減少閃爍"
+  },
+  "setting_flickerReduction_help": {
+    "message": "限制環境光亮度變化的速度，藉此減少閃爍"
+  },
+  "setting_frameBlending_label": {
+    "message": "流暢動態（影格混合）"
+  },
+  "setting_frameBlending_description": {
+    "message": "耗用：GPU 效能。也可搭配「同步影片」使用"
+  },
+  "setting_frameBlending_help": {
+    "message": "按一下即可進一步瞭解影格混合"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "流暢動態強度"
+  },
+  "setting_fixedPosition_label": {
+    "message": "固定位置"
+  },
+  "setting_fixedPosition_description": {
+    "message": "忽略頁面的捲動位置"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "檢視模式"
+  },
+  "setting_enableInViews_label": {
+    "message": "啟用的版面配置"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "全部"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "小型"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "小型與劇院"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "劇院"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "劇院與全螢幕"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "全螢幕"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "子母畫面"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "嵌入的影片"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360 度影片"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "使用電池時"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "裝置的電池正在放電時"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "一般"
+  },
+  "setting_theme_label": {
+    "message": "外觀（主題）"
+  },
+  "setting_theme_option_m1": {
+    "message": "淺色"
+  },
+  "setting_theme_option_0": {
+    "message": "預設"
+  },
+  "setting_theme_option_1": {
+    "message": "深色"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "外觀（全螢幕）"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "淺色"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "預設"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "深色"
+  },
+  "setting_enabled_label": {
+    "message": "啟用"
+  },
+  "setting_webGL_disabled": {
+    "message": "你已在瀏覽器中停用 WebGL。"
+  },
+  "setting_frameSync_value_0": {
+    "message": "解碼影格率"
+  },
+  "setting_frameSync_value_1": {
+    "message": "螢幕影格率"
+  },
+  "setting_frameSync_value_2": {
+    "message": "影片影格率"
+  },
+  "value_off": {
+    "message": "關閉"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ 秒",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 個影格"
+  },
+  "value_frames": {
+    "message": "$VALUE$ 個影格",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "最高 fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "新"
+  },
+  "badge_experimental": {
+    "message": "實驗性"
+  },
+  "menu_aria_label": {
+    "message": "環境光設定選單"
+  },
+  "menu_button_tooltip": {
+    "message": "環境光設定"
+  },
+  "menu_button_loading_paused": {
+    "message": "環境光選單已暫停載入。"
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "環境光與選單已暫停載入。"
+  },
+  "menu_button_loading_waiting": {
+    "message": "正在等待影片和頁面先載入完成…"
+  },
+  "menu_button_load_failed": {
+    "message": "環境光載入失敗：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "環境光已更新，並加入新的設定\n按一下即可查看新功能"
+  },
+  "menu_updates_title": {
+    "message": "$VERSION$ 版的變更：",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "按一下即可關閉"
+  },
+  "menu_warning_close": {
+    "message": "關閉警告"
+  },
+  "menu_troubleshoot_link": {
+    "message": "排解效能問題"
+  },
+  "menu_import_export_tooltip": {
+    "message": "如何匯出或匯入設定：\n1. 按一下擴充功能圖示，開啟選項頁面。\n2. 向下捲動到「匯入／匯出設定」"
+  },
+  "menu_reset_all": {
+    "message": "重設所有設定"
+  },
+  "menu_reset_confirm": {
+    "message": "確定要重設「所有」設定並重新載入觀賞頁面嗎？"
+  },
+  "menu_feedback_link": {
+    "message": "提供意見回饋或評分"
+  },
+  "donate_title": {
+    "message": "贊助我"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "按一下這裡，再按下按鍵即可變更快速鍵\n（若要停用這個快速鍵，請按 Backspace、Delete 或 Esc 鍵）"
+  },
+  "menu_more_info": {
+    "message": "按一下即可查看詳細資訊"
+  },
+  "menu_setting_unavailable": {
+    "message": "無法使用這項設定"
+  },
+  "menu_right_click_reset": {
+    "message": "按一下滑鼠右鍵即可重設"
+  },
+  "menu_option_set_to": {
+    "message": "設為「$OPTION$」",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "由「$SETTING$」設定控制。\n手動調整這項設定會關閉「$SETTING$」",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "偵測到影片為靜止畫面\n影格率已限制為：0.2 fps\n\n由下列進階設定限制：\n品質 > 靜態影片省電"
+  },
+  "menu_info_small_movements": {
+    "message": "偵測到影片中只有輕微移動\n影格率已限制為：1 fps\n\n由下列進階設定限制：\n品質 > 靜態影片省電"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "而且 WebGL 渲染器先前曾在 $DATE$ $TIME$ 失敗",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "已於 $DATE$ $TIME$ 載入失敗",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "請檢查瀏覽器中的硬體加速（圖形加速）和 WebGL 設定，或按一下這個選單頂端的「排解效能問題」連結來排解這個問題。"
+  },
+  "menu_webgl_reenable_note": {
+    "message": "注意：你可以重新啟用這項設定再試一次。如果 WebGL 渲染器再次失敗，失敗時間會隨之更新。"
+  },
+  "warning_error_occurred": {
+    "message": "發生錯誤：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "載入失敗。\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "無法載入你先前的設定。請重新整理網頁再試一次。\n更新擴充功能後可能會發生這種情況。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "無法載入你先前的設定。瀏覽器的擴充功能儲存空間已損毀。\n請還原瀏覽器的儲存空間，然後重新載入擴充功能。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "載入你先前的設定已超過 5 秒。\n如果這是第一次出現這則警告，而且警告沒有消失，擴充功能可能已經更新。\n你可以重新載入網頁來完成更新。\n\n但如果經常發生，可能的原因如下：\n- 有其他擴充功能長時間阻擋這個網頁執行程式碼。\n  請暫時停用其他擴充功能，找出是哪一個造成的。\n- 如果電腦非常慢，或在其他應用程式中也經常沒有回應，\n  可能是硬體有問題，很可能是記憶體 (DDR)。"
+  },
+  "warning_save_failed_too_often": {
+    "message": "設定變更太過頻繁，因此無法儲存變更。\n請稍候幾秒鐘…"
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "擴充功能已經更新，因此無法儲存變更。\n請重新整理網頁來載入更新後的擴充功能。"
+  },
+  "warning_resource_failed": {
+    "message": "無法載入資源。請重新載入網頁再試一次。\n更新擴充功能後可能會發生這種情況。\n\n如果經常發生，請在瀏覽器 DevTools 的 JavaScript 主控台面板中查看錯誤。\n提示：請尋找與下列網址有關的錯誤：$URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "擴充功能已經更新、重新載入或解除安裝，因此無法在這個網頁上載入。\n請重新載入網頁來重新載入擴充功能。"
+  },
+  "warning_drm": {
+    "message": "YouTube 已對這部影片套用 DRM 保護，因此無法顯示環境光"
+  },
+  "warning_vr": {
+    "message": "環境光不支援 VR 影片"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "無法同步影片與環境光。頁面上找不到 html5-video-container 元素，這很可能是因為 YouTube 更新了版面設計。新版本應該很快就會修正這個問題。"
+  },
+  "warning_draw_failed_security": {
+    "message": "無法顯示環境光\n\n重新整理也許有用，但最有可能的原因是瀏覽器不允許環境光讀取這部 YouTube 影片的像素。其他 YouTube 影片應該可以正常觀看，不會有這個問題。"
+  },
+  "warning_draw_failed": {
+    "message": "無法顯示環境光\n\n重新整理頁面也許有用。如果沒有用，可能是這部 YouTube 影片有特定問題。你也可以試著搜尋下方的錯誤訊息。\n\n錯誤：$NAME$\n原因：$REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "無法偵測電池的充電狀態，因此無法在使用電池時停用環境光。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "瀏覽器警告這是一部效能較低的裝置。如果你有顯示卡，請務必在瀏覽器中啟用硬體加速（圖形加速）。\n（為了提升效能，解析度設定已調降為 25%）"
+  },
+  "warning_out_of_memory": {
+    "message": "顯示卡的記憶體不足，因此無法顯示環境光或偵測黑邊。請釋出顯示卡的記憶體，然後重新整理網頁再試一次。\n\n詳細錯誤訊息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "磁碟沒有可用空間，因此無法將設定儲存到瀏覽器的儲存空間。請釋出磁碟空間。\n\n詳細錯誤訊息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "磁碟沒有可用空間，因此無法將資料儲存到檔案。請釋出磁碟空間。\n\n詳細錯誤訊息：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "GPU 當機後無法還原渲染器。"
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "GPU 當機後還原渲染器已失敗 3 次。"
+  },
+  "warning_webgl_restore_failed": {
+    "message": "GPU 當機後無法還原 WebGL 渲染器。"
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "GPU 當機後還原 WebGL 渲染器已失敗 3 次。"
+  },
+  "warning_webgl_change_failed": {
+    "message": "GPU 當機，因此無法變更 WebGL 渲染器。"
+  },
+  "warning_webgl_create_failed": {
+    "message": "GPU 當機，因此無法建立 WebGL 渲染器。"
+  },
+  "warning_no_gpu_available": {
+    "message": "瀏覽器無法使用你的 GPU。你是否停用了 GPU 或硬體加速，或者 GPU 是否已當機？"
+  },
+  "warning_bar_detection_failed": {
+    "message": "無法偵測黑邊／彩色邊條。"
+  },
+  "warning_crash_tips": {
+    "message": "請重新載入網頁再試一次，或重新啟動瀏覽器。\n\n可能的原因：\n- GPU 的記憶體已被其他應用程式用完。\n- 同時顯示的 YouTube 網頁太多。GPU 能同時繪製的環境光數量有限。\n- 你將某項設定改成了與 GPU 不相容的值。請復原上一次的變更並重新整理網頁，或使用右上角的重設按鈕重設所有設定。"
+  },
+  "warning_crash_tips_webgl": {
+    "message": "另一個可行的因應方式是關閉「品質」>「WebGL 渲染器」設定（這是進階設定）。但請注意，關閉後使用的舊版渲染器比較耗電。"
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "上一次切換主題失敗。為了避免頁面反覆重新整理，自動切換為淺色主題的功能已停用 10 秒。"
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "上一次切換主題失敗。為了避免頁面反覆重新整理，自動切換為深色主題的功能已停用 10 秒。"
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "無法將頁面從深色主題切換為淺色主題。"
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "無法將頁面從淺色主題切換為深色主題。"
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "無法將頁面從深色主題切換為深色主題。"
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "無法將頁面從淺色主題切換為淺色主題。"
+  },
+  "warning_theme_toggle_tip": {
+    "message": "如果持續失敗，請將「外觀（主題）」設定設為「預設」，即可永久停用自動切換外觀的功能。\n（也請透過意見回饋表單告訴我切換失敗，讓我能在擴充功能的下一個版本中修正）"
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ 設定"
+  },
+  "options_settings_location": {
+    "message": "你可以從影片播放器開啟設定："
+  },
+  "options_no_button_title": {
+    "message": "我沒有看到設定按鈕"
+  },
+  "options_no_button_refresh": {
+    "message": "請在瀏覽器中重新整理網頁。"
+  },
+  "options_no_button_report": {
+    "message": "如果重新整理後仍未顯示設定按鈕，你可以開啟瀏覽器的主控台（按 F12）尋找錯誤或警告，並透過下列方式回報：\n<issue>建立 issue</issue>或<form>填寫意見回饋表單</form>"
+  },
+  "options_performance_title": {
+    "message": "修正效能問題"
+  },
+  "options_performance_text": {
+    "message": "請按照<guide>疑難排解指南</guide>解決效能問題"
+  },
+  "options_support_title": {
+    "message": "支持我"
+  },
+  "options_import_export_title": {
+    "message": "匯入／匯出設定"
+  },
+  "options_file_storage_title": {
+    "message": "檔案儲存"
+  },
+  "options_export_file": {
+    "message": "匯出至檔案"
+  },
+  "options_import_file": {
+    "message": "從檔案匯入"
+  },
+  "options_cloud_storage_title": {
+    "message": "雲端儲存空間（你的瀏覽器帳戶）"
+  },
+  "options_export_cloud": {
+    "message": "匯出至雲端"
+  },
+  "options_import_cloud": {
+    "message": "從雲端匯入"
+  },
+  "options_last_cloud_export": {
+    "message": "上次匯出至雲端儲存空間的時間：$DATE$ $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "已從檔案匯入 $COUNT$ 項設定。\n（請重新整理所有已開啟的 YouTube 分頁，才能使用新設定。）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "已從雲端儲存空間匯入 $COUNT$ 項設定。\n（請重新整理所有已開啟的 YouTube 分頁，才能使用新設定。）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "有 $COUNT$ 則警告：",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "已將 $COUNT$ 項設定匯出至檔案",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "已將 $COUNT$ 項設定匯出至雲端儲存空間",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "查看匯入的設定（按一下即可查看）\n注意：blur 設定會在內部轉換為 blur2"
+  },
+  "options_export_details_title": {
+    "message": "查看匯出的設定（按一下即可查看）"
+  },
+  "options_import_failed": {
+    "message": "無法匯入設定：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "無法匯出設定：\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "找不到可匯入的設定"
+  },
+  "options_export_nothing": {
+    "message": "沒有可匯出的內容。所有設定都還是預設值。"
+  },
+  "options_import_popup_unsupported": {
+    "message": "這個瀏覽器無法在選項彈出式視窗中讀取所選檔案。請改在這個選項頁面再試一次。"
+  },
+  "options_import_skipped_unknown": {
+    "message": "已略過「$NAME$」：$VALUE$。這項設定可能已在更新後移除或改用其他名稱。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "已略過「$NAME$」：$VALUE$ 不是布林值。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "已略過「$NAME$」：$VALUE$ 不是數字。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "已將「$NAME$」無條件捨去：$VALUE$ 不符合從 $MIN$ 起每 $STEP$ 一級的間隔。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "已調整「$NAME$」：$VALUE$ 低於最小值 $MIN$。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "已調整「$NAME$」：$VALUE$ 高於最大值 $MAX$。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "如果自動下載遭到封鎖：\n1. 在這個連結上按一下滑鼠右鍵\n2. 按一下「另存連結為...」"
+  },
+  "options_crash_title": {
+    "message": "當機報告與隱私權"
+  },
+  "options_crash_intro": {
+    "message": "當機報告只包含匿名資料，並會在 30 天後刪除。不過，匿名資料仍然是你的資料，因此你可以透過下方的設定決定報告的內容。"
+  },
+  "options_crash_allowed_title": {
+    "message": "當機報告可以包含："
+  },
+  "options_crash_video": {
+    "message": "當機時正在觀看的網址和影片 ID"
+  },
+  "options_crash_technical": {
+    "message": "匿名技術資料"
+  },
+  "options_crash_technical_toggle": {
+    "message": "顯示技術資訊清單"
+  },
+  "options_crash_technical_browser": {
+    "message": "瀏覽器版本"
+  },
+  "options_crash_technical_os": {
+    "message": "作業系統版本"
+  },
+  "options_crash_technical_display": {
+    "message": "螢幕功能"
+  },
+  "options_crash_technical_player": {
+    "message": "影片播放器狀態<note>（不包含影片 ID 或標題）</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube 版面配置狀態<note>（不包含你的 YouTube 帳戶資料）</note>"
+  },
+  "options_crash_state": {
+    "message": "環境光狀態與錯誤資訊"
+  },
+  "options_crash_none": {
+    "message": "取消勾選所有核取方塊後，就不會傳送任何當機報告。"
+  },
+  "options_privacy_policy": {
+    "message": "隱私權政策"
+  },
+  "options_crash_changed_too_often": {
+    "message": "當機報告選項變更太過頻繁。請稍候幾秒鐘。"
+  },
+  "options_sync_warning": {
+    "message": "無法將當機報告選項的變更同步到已開啟的 YouTube 頁面。變更選項後，請務必重新整理所有已開啟的 YouTube 頁面。"
+  }
+}

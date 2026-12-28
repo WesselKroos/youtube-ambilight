@@ -3,11 +3,9 @@ import {
   catchError,
   wrapErrorHandler,
 } from './errors/generic';
-import {
-  canvasWebGLCrashTips,
-  requestIdleCallback,
-  SafeOffscreenCanvas,
-} from './generic';
+import { requestIdleCallback, SafeOffscreenCanvas } from './generic';
+import { t } from './i18n';
+import { getCanvasWebGLCrashTips } from './warnings';
 import { getBrowser } from './utils';
 import { workerFromCode } from './worker';
 
@@ -1910,7 +1908,7 @@ export default class BarDetection {
       }
 
       setWarning(
-        `Failed to detect black/colored bars.${canvasWebGLCrashTips} \n\n${ex.name}: ${ex.message}`,
+        `${t('warning_bar_detection_failed')}${getCanvasWebGLCrashTips()}\n\n${ex.name}: ${ex.message}`,
         false,
         true,
         'bar-detection',

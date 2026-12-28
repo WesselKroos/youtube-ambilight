@@ -1,4 +1,5 @@
 import fs from 'fs';
+import path from 'path';
 import resolve from '@rollup/plugin-node-resolve';
 import babel from '@rollup/plugin-babel';
 import eslint from '@rollup/plugin-eslint';
@@ -54,12 +55,85 @@ const injectNoiseVars = () => {
 };
 injectNoiseVars();
 
+// Bundles a _locales/*/messages.json file as { key: 'text with $1 placeholders' }.
+// The descriptions for translators are left out and the named placeholders
+// are replaced by their positional content.
+// - import messages from '.../messages.json'
+//   The default export contains all messages
+// - import { key } from '.../messages.json?named'
+//   One named export per message, so that the unused messages are tree-shaken
+const LOCALE_MESSAGES_REGEX =
+  /[\\/]_locales[\\/][^\\/]+[\\/]messages\.json(\?named)?$/;
+const LOCALE_MESSAGES_NAMED_SUFFIX = '?named';
+const localeMessages = () => ({
+  name: 'locale-messages',
+  resolveId(source, importer) {
+    if (
+      !importer ||
+      !source.endsWith(`messages.json${LOCALE_MESSAGES_NAMED_SUFFIX}`)
+    )
+      return null;
+
+    const file = source.slice(0, -LOCALE_MESSAGES_NAMED_SUFFIX.length);
+    return `${path.resolve(path.dirname(importer), file)}${LOCALE_MESSAGES_NAMED_SUFFIX}`;
+  },
+  load(id) {
+    if (
+      !LOCALE_MESSAGES_REGEX.test(id) ||
+      !id.endsWith(LOCALE_MESSAGES_NAMED_SUFFIX)
+    )
+      return null;
+
+    return fs.readFileSync(
+      id.slice(0, -LOCALE_MESSAGES_NAMED_SUFFIX.length),
+      'utf8',
+    );
+  },
+  transform(code, id) {
+    if (!LOCALE_MESSAGES_REGEX.test(id)) return null;
+
+    const texts = Object.fromEntries(
+      Object.entries(JSON.parse(code)).map(
+        ([key, { message, placeholders = {} }]) => {
+          const contents = Object.fromEntries(
+            Object.entries(placeholders).map(([name, { content }]) => [
+              name.toLowerCase(),
+              content,
+            ]),
+          );
+          const text = message
+            .replace(
+              /\$([A-Za-z0-9_@]+)\$/g,
+              (match, name) => contents[name.toLowerCase()] ?? match,
+            )
+            .replaceAll('$$', '$');
+          return [key, text];
+        },
+      ),
+    );
+
+    const named = id.endsWith(LOCALE_MESSAGES_NAMED_SUFFIX);
+    return {
+      code: named
+        ? Object.entries(texts)
+            .map(
+              ([key, text]) => `export const ${key} = ${JSON.stringify(text)};`,
+            )
+            .join('\n')
+        : `export default ${JSON.stringify(texts, null, 2)};`,
+      map: { mappings: '' },
+    };
+  },
+});
+
 const common = {
   context: 'window',
   plugins: [
     resolve(),
+    localeMessages(),
     eslint({
       overrideConfigFile: './eslint.config.js',
+      include: ['src/**/*.js'],
     }),
     babel({
       babelHelpers: 'bundled',

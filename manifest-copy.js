@@ -18,9 +18,20 @@ const validateMatches = (manifest) => {
   fail(`background.scripts must be exactly ["${serviceWorker}"] to match background.service_worker`);
 };
 
+const validateDefaultLocale = (manifest) => {
+  const path = `src/_locales/${manifest.default_locale}/messages.json`;
+  if (!existsSync(path)) fail(`default_locale is "${manifest.default_locale}" but ${path} does not exist`);
+
+  const messages = JSON.parse(readFileSync(path, 'utf8'));
+  const usedKeys = [...JSON.stringify(manifest).matchAll(/__MSG_([A-Za-z0-9_@]+)__/g)].map((match) => match[1]);
+  const missing = usedKeys.filter((key) => !messages[key]?.message);
+  if (missing.length > 0) fail(`${path} is missing the messages used in src/manifest.json: ${missing.join(', ')}`);
+};
+
 const validate = (manifest) => {
   const gecko = manifest.browser_specific_settings?.gecko;
   const checks = [
+    ['default_locale', manifest.default_locale],
     ['minimum_chrome_version', manifest.minimum_chrome_version],
     ['background.service_worker', manifest.background?.service_worker],
     ['background.scripts', manifest.background?.scripts],
@@ -34,6 +45,7 @@ const validate = (manifest) => {
   if (missing.length > 0) fail(`src/manifest.json is missing: ${missing.join(', ')}`);
 
   validateMatches(manifest);
+  validateDefaultLocale(manifest);
 };
 
 const transformManifest = (manifest) => {

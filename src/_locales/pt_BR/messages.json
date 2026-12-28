@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "pt-BR"
+  },
+  "extension_description": {
+    "message": "Mergulhe nos vídeos do YouTube™ com luz ambiente!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Configurações"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Avançadas"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Estatísticas"
+  },
+  "setting_showFPS_label": {
+    "message": "Taxas de quadros"
+  },
+  "setting_showFrametimes_label": {
+    "message": "Gráfico de tempos de quadro"
+  },
+  "setting_showFrametimes_description": {
+    "message": "Usa: processamento da CPU"
+  },
+  "setting_showFrametimes_help": {
+    "message": "A taxa de quadros do monitor medida não reflete o desempenho real,\nporque a própria medição aumenta o uso da CPU.\nMesmo assim, esta estatística pode ajudar a diagnosticar outros problemas."
+  },
+  "setting_showResolutions_label": {
+    "message": "Resoluções e tempos de renderização"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Detecção de barras"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Qualidade"
+  },
+  "setting_webGL_label": {
+    "message": "Renderizador WebGL (menos energia)"
+  },
+  "setting_webGL_description": {
+    "message": "Recarrega a página ao alterar"
+  },
+  "setting_resolution_label": {
+    "message": "Resolução"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Limite de quadros (por segundo)"
+  },
+  "setting_frameSync_label": {
+    "message": "Sincronização"
+  },
+  "setting_frameSync_help": {
+    "message": "Quanta energia será gasta para sincronizar os quadros da luz ambiente com os quadros do vídeo.\n\nTaxa de quadros decodificada: menor uso de CPU e GPU.\nPode causar quadros perdidos e atrasados.\n\nTaxa de quadros do monitor: maior uso de CPU e GPU.\nAinda pode causar quadros atrasados em monitores com alta taxa de atualização (120 Hz ou mais) e em vídeos acima de 1080p.\n\nTaxa de quadros do vídeo: menor uso de CPU e GPU.\nUsa a tecnologia mais recente do navegador para manter os quadros sempre sincronizados."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Decodificada"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Monitor"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Vídeo"
+  },
+  "setting_energySaver_label": {
+    "message": "Economizar energia em vídeos estáticos"
+  },
+  "setting_energySaver_help": {
+    "message": "Limita a taxa de quadros em vídeos com imagem (quase) estática\n\nImagem parada: 1 quadro a cada 5 segundos\nPequenos movimentos: 1 quadro por segundo"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Priorizar carregamento da página"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Carrega a luz ambiente depois da página"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "Correções de fluidez do YouTube"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Melhora a fluidez da página"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Algumas das melhorias na página /watch:\n- Redimensionamento e rolagem da página mais rápidos (mais perceptível depois de carregar mais de 100 comentários)\n- Carregamento mais rápido dos comentários e/ou dos vídeos relacionados\n- Navegação mais suave pela barra de progresso (mais perceptível depois de carregar mais de 100 comentários ou com a janela do chat ao vivo aberta)\n- Rolagem mais suave do chat ao vivo (e as novas mensagens aparecem mais rápido no chat)\n- Rolagem mais suave da playlist (mais perceptível em playlists com mais de 25 vídeos)\n- Arrastar/reordenar vídeos de uma playlist com mais suavidade (mais perceptível em playlists com mais de 25 vídeos)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Otimizar debanding para"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "O modo de mesclagem normal é útil para corrigir o banding em cores escuras em telas LCD.\nJá em telas OLED é melhor usar o modo de mesclagem \"overlay\" para preservar o preto puro."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (normal)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Cabeçalho da página"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Sombras: tamanho"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Sombras: opacidade"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Imagens: opacidade"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Fundo: opacidade"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Só após rolar para baixo"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Conteúdo da página"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Sombras: tamanho"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Sombras: opacidade"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Sombras só em textos e botões"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Reduz engasgos na rolagem e no vídeo"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Imagens: opacidade"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Fundo de botões e caixas: opacidade"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Fundo: tom de cinza"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Ocultar tudo no modo teatro"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Vídeos relacionados em lista rolável"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Também melhora a rolagem dos comentários"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Ocultar barra de rolagem"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Vídeo"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Tamanho (modo pequeno)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Tamanho (modo teatro)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Tamanho (tela cheia)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Sombra: tamanho"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Sombra: opacidade"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (ruído)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Clique para mais informações sobre debanding (ruído/dithering).\nDica: altere a configuração \"Qualidade > Otimizar debanding para\" para \"OLED\" para preservar o preto puro em telas OLED."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Sincronizar vídeo com luz ambiente"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Atrasa os quadros do vídeo de acordo com os tempos de quadro da luz ambiente.\nAssim, a luz ambiente nunca fica fora de sincronia com o vídeo,\nmas isso pode causar engasgos e/ou quadros perdidos."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Sinc. de vídeo: limite para desativar"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Desativar ao perder esta % de quadros"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Contornar trepidação do vídeo"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Usa: processamento da CPU e da GPU"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "O Chromium tem um bug que causa trepidação na reprodução do vídeo quando o monitor\ntem uma taxa de atualização superior a 60 Hz. Esta solução alternativa evita a trepidação\nforçando o navegador a funcionar na taxa de atualização do monitor.\nClique no ponto de interrogação para mais informações sobre este bug nos navegadores Chromium."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Contornar artefatos de vídeo"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Desative para usar\nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Esta solução alternativa pode corrigir vários artefatos/bugs\nque ocorrem quando os vídeos estão em sobreposições com aceleração de hardware (MPO).\nExemplos: quadrados pretos/brancos aleatórios, cintilação ou vídeo achatado.\n\nClique no ponto de interrogação para informações mais completas e atualizadas sobre estes artefatos/bugs."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Remover barras pretas e coloridas"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Remover barras pretas"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Usa: processamento da CPU"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Remover barras laterais pretas"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Usa: processamento da CPU"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Detecção: remover barras coloridas"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Detecção: deslocamento"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Detecção: média de quadros"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "O número de quadros do vídeo usados para calcular o tamanho médio das barras.\nUm número menor de quadros torna a detecção mais rápida,\nmas também aumenta o número de detecções imprecisas."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Detecção: limite de certeza"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "Com 10%, só as barras bem definidas são removidas.\nUma porcentagem maior também pode remover barras que contêm alguns elementos.\nE uma porcentagem ainda maior pode recortar o vídeo até um elemento quadrado no centro."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Detecção: limite de desigualdade"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Porcentagens maiores detectam barras mais desiguais.\nPor exemplo: as barras são desiguais quando a barra superior é menor do que a inferior.\nMas uma porcentagem alta também aumenta o risco de objetos ou linhas retas serem vistos como barras."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Barras: tamanho"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Barras laterais: tamanho"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Redefinir barras no próximo vídeo"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Ampliar vídeo até as barras removidas"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Filtros"
+  },
+  "setting_brightness_label": {
+    "message": "Brilho"
+  },
+  "setting_contrast_label": {
+    "message": "Contraste"
+  },
+  "setting_vibrance_label": {
+    "message": "Cores"
+  },
+  "setting_saturation_label": {
+    "message": "Saturação"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "Filtros HDR"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Brilho"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Contraste"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Saturação"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Direções"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Acima"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Direita"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Abaixo"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Esquerda"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Luz ambiente"
+  },
+  "setting_blur2_label": {
+    "message": "Desfoque"
+  },
+  "setting_blur2_description": {
+    "message": "Usa: memória da GPU"
+  },
+  "setting_edge_label": {
+    "message": "Tamanho da borda"
+  },
+  "setting_edge_description": {
+    "message": "Para ver melhor a mudança: desfoque em 0%"
+  },
+  "setting_spread_label": {
+    "message": "Alcance"
+  },
+  "setting_spread_description": {
+    "message": "Usa: processamento da GPU"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Alcance: início da atenuação"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Alcance: curva da atenuação"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Para ver melhor a mudança: desfoque em 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (ruído)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Clique para mais informações sobre debanding (ruído/dithering).\nDica: altere a configuração \"Qualidade > Otimizar debanding para\" para \"OLED\" para preservar o preto puro em telas OLED."
+  },
+  "setting_frameFading_label": {
+    "message": "Duração da transição"
+  },
+  "setting_frameFading_description": {
+    "message": "Usa: memória da GPU"
+  },
+  "setting_frameFading_help": {
+    "message": "Transição gradual entre as mudanças da luz ambiente"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Redução de cintilação"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Reduz a cintilação limitando a velocidade com que o brilho da luz ambiente muda"
+  },
+  "setting_frameBlending_label": {
+    "message": "Movimento suave (frame blending)"
+  },
+  "setting_frameBlending_description": {
+    "message": "Usa: processamento da GPU. Também funciona com \"Sincronizar vídeo\""
+  },
+  "setting_frameBlending_help": {
+    "message": "Clique para mais informações sobre frame blending"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Movimento suave: intensidade"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Posição fixa"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Ignora a rolagem da página"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Modos de exibição"
+  },
+  "setting_enableInViews_label": {
+    "message": "Ativar nos modos"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Todos"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Pequeno"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Pequeno e teatro"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Teatro"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Teatro e tela cheia"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Tela cheia"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Picture-in-picture"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Vídeos incorporados"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "Vídeos em VR/360°"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "Na bateria"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "Com o dispositivo só na bateria"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Geral"
+  },
+  "setting_theme_label": {
+    "message": "Aparência (tema)"
+  },
+  "setting_theme_option_m1": {
+    "message": "Claro"
+  },
+  "setting_theme_option_0": {
+    "message": "Padrão"
+  },
+  "setting_theme_option_1": {
+    "message": "Escuro"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Aparência (tela cheia)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Claro"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Padrão"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Escuro"
+  },
+  "setting_enabled_label": {
+    "message": "Ativado"
+  },
+  "setting_webGL_disabled": {
+    "message": "Você desativou o WebGL no navegador."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Taxa de quadros decodificada"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Taxa de quadros do monitor"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Taxa de quadros do vídeo"
+  },
+  "value_off": {
+    "message": "Desativado"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ segundos",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 quadro"
+  },
+  "value_frames": {
+    "message": "$VALUE$ quadros",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "fps máx."
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Novo"
+  },
+  "badge_experimental": {
+    "message": "Experimental"
+  },
+  "menu_aria_label": {
+    "message": "Menu de configurações da luz ambiente"
+  },
+  "menu_button_tooltip": {
+    "message": "Configurações da luz ambiente"
+  },
+  "menu_button_loading_paused": {
+    "message": "O carregamento do menu da luz ambiente está em pausa."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "O carregamento da luz ambiente e do menu está em pausa."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Aguardando o carregamento do vídeo e da página..."
+  },
+  "menu_button_load_failed": {
+    "message": "Falha ao carregar a luz ambiente:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "A luz ambiente foi atualizada com novas configurações\nClique para ver as novidades"
+  },
+  "menu_updates_title": {
+    "message": "Mudanças na versão $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Clique para dispensar"
+  },
+  "menu_warning_close": {
+    "message": "Fechar aviso"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Solucionar problemas de desempenho"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Como exportar ou importar configurações:\n1. Clique no ícone da extensão para abrir as opções.\n2. Role para baixo até \"Importar / Exportar configurações\""
+  },
+  "menu_reset_all": {
+    "message": "Redefinir todas as configurações"
+  },
+  "menu_reset_confirm": {
+    "message": "Tem certeza de que quer redefinir TODAS as configurações e recarregar a página de exibição?"
+  },
+  "menu_feedback_link": {
+    "message": "Enviar feedback ou avaliação"
+  },
+  "donate_title": {
+    "message": "Apoie-me com uma doação"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Clique aqui e pressione uma tecla para alterar a tecla de atalho\n(Ou, para desativar esta tecla de atalho, pressione Backspace, Delete ou Esc)"
+  },
+  "menu_more_info": {
+    "message": "Clique para saber mais"
+  },
+  "menu_setting_unavailable": {
+    "message": "Configuração indisponível"
+  },
+  "menu_right_click_reset": {
+    "message": "Botão direito para redefinir"
+  },
+  "menu_option_set_to": {
+    "message": "Definir como $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Controlado pela configuração \"$SETTING$\".\nAjustar esta configuração manualmente desativa \"$SETTING$\"",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Imagem parada detectada como vídeo\nA taxa de quadros foi limitada a: 0,2 fps\n\nLimitada pela configuração avançada:\nQualidade > Economizar energia em vídeos estáticos"
+  },
+  "menu_info_small_movements": {
+    "message": "Apenas pequenos movimentos detectados no vídeo\nA taxa de quadros foi limitada a: 1 fps\n\nLimitada pela configuração avançada:\nQualidade > Economizar energia em vídeos estáticos"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "E o renderizador WebGL falhou anteriormente às $TIME$ de $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Falha ao carregar às $TIME$ de $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Verifique as configurações de aceleração de hardware (aceleração gráfica) e de WebGL do navegador ou clique no link \"Solucionar problemas de desempenho\" na parte superior deste menu para resolver este problema."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Observação: você pode reativar esta configuração para tentar novamente. Se o renderizador WebGL falhar de novo, o horário da falha será atualizado."
+  },
+  "warning_error_occurred": {
+    "message": "Ocorreu um erro:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Falha ao carregar.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Não foi possível carregar as configurações anteriores. Recarregue a página para tentar novamente.\nIsso pode acontecer depois de uma atualização da extensão.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Não foi possível carregar as configurações anteriores. O armazenamento de extensões do navegador está danificado.\nRestaure o armazenamento do navegador e depois recarregue a extensão.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "O carregamento das configurações anteriores está demorando mais de 5 segundos.\nSe este é o primeiro aviso e ele não desaparece, talvez a extensão tenha sido atualizada.\nVocê pode recarregar a página para concluir a atualização.\n\nMas, se isso acontece com frequência, estas são algumas causas possíveis:\n- Outra extensão está bloqueando a execução de código nesta página por muito tempo.\n  Desative temporariamente as outras extensões para descobrir qual delas é.\n- Se o computador está muito lento ou também trava com frequência em outros aplicativos,\n  pode haver um problema de hardware, provavelmente na memória (DDR)."
+  },
+  "warning_save_failed_too_often": {
+    "message": "Não foi possível salvar as alterações porque as configurações foram alteradas muitas vezes.\nAguarde alguns segundos..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "Não foi possível salvar as alterações porque a extensão foi atualizada.\nRecarregue a página para carregar a extensão atualizada."
+  },
+  "warning_resource_failed": {
+    "message": "Falha ao carregar um recurso. Recarregue a página para tentar novamente.\nIsso pode acontecer depois de uma atualização da extensão.\n\nSe isso acontece com frequência, veja o erro no painel do console JavaScript do DevTools do navegador.\nDica: procure erros relacionados a estes URLs: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Falha ao carregar a extensão nesta página porque ela foi atualizada, recarregada ou desinstalada.\nRecarregue a página para recarregar a extensão."
+  },
+  "warning_drm": {
+    "message": "Não é possível exibir a luz ambiente porque o YouTube aplicou proteção DRM a este vídeo"
+  },
+  "warning_vr": {
+    "message": "A luz ambiente não é compatível com vídeos em VR"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Não é possível sincronizar o vídeo com a luz ambiente. O elemento html5-video-container não existe na página. A causa provável é uma atualização do design do YouTube. Isso deve ser corrigido em breve em uma nova versão."
+  },
+  "warning_draw_failed_security": {
+    "message": "Falha ao exibir a luz ambiente\n\nRecarregar a página pode ajudar, mas o mais provável é que o navegador não permita que a luz ambiente leia os pixels deste vídeo específico do YouTube. Você provavelmente consegue assistir a outros vídeos do YouTube sem este problema."
+  },
+  "warning_draw_failed": {
+    "message": "Falha ao exibir a luz ambiente\n\nRecarregar a página pode ajudar. Caso contrário, pode haver um problema específico com este vídeo do YouTube. Pesquisar a mensagem de erro abaixo também pode ajudar.\n\nErro: $NAME$\nMotivo: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Falha ao detectar o estado de carga da bateria para desativar a luz ambiente ao usar a bateria.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "O navegador avisou que este dispositivo é lento. Se você tem uma placa de vídeo, ative a aceleração de hardware (aceleração gráfica) no navegador.\n(A configuração de resolução foi reduzida para 25% para melhorar o desempenho)"
+  },
+  "warning_out_of_memory": {
+    "message": "Falha ao exibir a luz ambiente ou detectar as barras pretas porque a placa de vídeo está sem memória. Libere memória da placa de vídeo e recarregue a página para tentar novamente.\n\nMensagem de erro detalhada: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Falha ao salvar as configurações no armazenamento do navegador porque não há espaço disponível no disco. Libere espaço no disco.\n\nMensagem de erro detalhada: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Falha ao salvar os dados em um arquivo porque não há espaço disponível no disco. Libere espaço no disco.\n\nMensagem de erro detalhada: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Não foi possível restaurar o renderizador após uma falha da GPU."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "Não foi possível restaurar o renderizador após uma falha da GPU (3 tentativas)."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "Não foi possível restaurar o renderizador WebGL após uma falha da GPU."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "Não foi possível restaurar o renderizador WebGL após uma falha da GPU (3 tentativas)."
+  },
+  "warning_webgl_change_failed": {
+    "message": "Não foi possível trocar o renderizador WebGL após uma falha da GPU."
+  },
+  "warning_webgl_create_failed": {
+    "message": "Não foi possível criar o renderizador WebGL após uma falha da GPU."
+  },
+  "warning_no_gpu_available": {
+    "message": "O navegador não consegue usar a GPU. Você desativou a GPU, desativou a aceleração de hardware ou a GPU falhou?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Falha ao detectar as barras pretas/coloridas."
+  },
+  "warning_crash_tips": {
+    "message": "Recarregue a página para tentar novamente ou reinicie o navegador.\n\nCausas possíveis:\n- A memória da GPU está totalmente ocupada por outro aplicativo.\n- Há páginas do YouTube demais visíveis ao mesmo tempo. A GPU só consegue renderizar um número limitado de luzes ambiente ao mesmo tempo.\n- Você alterou uma configuração para um valor incompatível com a GPU. Desfaça a última alteração e recarregue a página. Ou redefina todas as configurações com o botão de redefinição no canto superior direito."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Outra solução alternativa possível é desativar a configuração \"Qualidade\" > \"Renderizador WebGL\" (é uma configuração avançada). Mas saiba que, nesse caso, o renderizador antigo consome mais energia."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Como a tentativa anterior de alternar o tema falhou, a alternância automática para o tema claro foi desativada por 10 segundos para evitar recarregamentos repetidos da página."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Como a tentativa anterior de alternar o tema falhou, a alternância automática para o tema escuro foi desativada por 10 segundos para evitar recarregamentos repetidos da página."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Falha ao alternar a página do tema escuro para o tema claro."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Falha ao alternar a página do tema claro para o tema escuro."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Falha ao alternar a página do tema escuro para o tema escuro."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Falha ao alternar a página do tema claro para o tema claro."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Defina a configuração \"Aparência (tema)\" como \"Padrão\" para desativar permanentemente a alternância automática da aparência se ela continuar falhando.\n(E avise-me pelo formulário de feedback que ela falhou, para que eu possa corrigir isso na próxima versão da extensão)"
+  },
+  "options_title": {
+    "message": "Configurações de Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "As configurações ficam no player de vídeo:"
+  },
+  "options_no_button_title": {
+    "message": "Não vejo o botão de configurações"
+  },
+  "options_no_button_refresh": {
+    "message": "Recarregue a página no navegador."
+  },
+  "options_no_button_report": {
+    "message": "Se o botão de configurações continuar sem aparecer depois de recarregar a página, abra o console do navegador (pressione F12), procure erros ou avisos e relate-os. Para isso, você pode:\n<issue>criar uma issue</issue> ou <form>preencher o formulário de feedback</form>"
+  },
+  "options_performance_title": {
+    "message": "Corrigir problemas de desempenho"
+  },
+  "options_performance_text": {
+    "message": "Siga o <guide>guia de solução de problemas</guide> para resolver problemas de desempenho"
+  },
+  "options_support_title": {
+    "message": "Apoie-me"
+  },
+  "options_import_export_title": {
+    "message": "Importar / Exportar configurações"
+  },
+  "options_file_storage_title": {
+    "message": "Armazenamento em arquivo"
+  },
+  "options_export_file": {
+    "message": "Exportar para arquivo"
+  },
+  "options_import_file": {
+    "message": "Importar de arquivo"
+  },
+  "options_cloud_storage_title": {
+    "message": "Armazenamento na nuvem (sua conta do navegador)"
+  },
+  "options_export_cloud": {
+    "message": "Exportar para a nuvem"
+  },
+  "options_import_cloud": {
+    "message": "Importar da nuvem"
+  },
+  "options_last_cloud_export": {
+    "message": "Última exportação para a nuvem: $DATE$ às $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "$COUNT$ configurações importadas de um arquivo.\n(Recarregue as abas do YouTube abertas no navegador para usar as novas configurações.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "$COUNT$ configurações importadas da nuvem.\n(Recarregue as abas do YouTube abertas no navegador para usar as novas configurações.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "Com $COUNT$ avisos:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "$COUNT$ configurações exportadas para um arquivo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "$COUNT$ configurações exportadas para a nuvem",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "Ver configurações importadas (clique para ver)\nObservação: a configuração blur é convertida internamente em blur2"
+  },
+  "options_export_details_title": {
+    "message": "Ver configurações exportadas (clique para ver)"
+  },
+  "options_import_failed": {
+    "message": "Falha ao importar as configurações:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Falha ao exportar as configurações:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "Nenhuma configuração encontrada para importar"
+  },
+  "options_export_nothing": {
+    "message": "Nada para exportar. Todas as configurações ainda estão com os valores padrão."
+  },
+  "options_import_popup_unsupported": {
+    "message": "Não foi possível ler o arquivo selecionado no pop-up de opções deste navegador. Tente novamente nesta página de opções."
+  },
+  "options_import_skipped_unknown": {
+    "message": "\"$NAME$\" ignorada: $VALUE$. Esta configuração pode ter sido removida ou renomeada após uma atualização.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "\"$NAME$\" ignorada: $VALUE$ não é um valor booleano.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "\"$NAME$\" ignorada: $VALUE$ não é um número.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "\"$NAME$\" arredondada para baixo: $VALUE$ não segue incrementos de $STEP$ a partir de $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "\"$NAME$\" ajustada: $VALUE$ é menor do que o mínimo de $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "\"$NAME$\" ajustada: $VALUE$ é maior do que o máximo de $MAX$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Se o download automático foi bloqueado:\n1. Clique neste link com o botão direito\n2. Clique em \"Salvar link como...\""
+  },
+  "options_crash_title": {
+    "message": "Relatórios de falhas e privacidade"
+  },
+  "options_crash_intro": {
+    "message": "Um relatório de falha contém apenas dados anônimos e é excluído após 30 dias. Ainda assim, dados anônimos continuam sendo seus dados. Por isso, você pode controlar o conteúdo do relatório com as configurações abaixo."
+  },
+  "options_crash_allowed_title": {
+    "message": "Um relatório de falha pode conter:"
+  },
+  "options_crash_video": {
+    "message": "O URL e o ID do vídeo assistido no momento da falha"
+  },
+  "options_crash_technical": {
+    "message": "Dados técnicos anônimos"
+  },
+  "options_crash_technical_toggle": {
+    "message": "Exibir a lista de informações técnicas"
+  },
+  "options_crash_technical_browser": {
+    "message": "Versão do navegador"
+  },
+  "options_crash_technical_os": {
+    "message": "Versão do sistema operacional"
+  },
+  "options_crash_technical_display": {
+    "message": "Recursos da tela"
+  },
+  "options_crash_technical_player": {
+    "message": "Estado do player de vídeo <note>(não contém o ID nem o título do vídeo)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "Estado do layout do YouTube <note>(não contém dados da sua conta do YouTube)</note>"
+  },
+  "options_crash_state": {
+    "message": "Estado da luz ambiente e informações de erro"
+  },
+  "options_crash_none": {
+    "message": "Nenhum relatório de falha é enviado quando todas as caixas estão desmarcadas."
+  },
+  "options_privacy_policy": {
+    "message": "Política de privacidade"
+  },
+  "options_crash_changed_too_often": {
+    "message": "As opções de relatórios de falhas foram alteradas vezes demais. Aguarde alguns segundos."
+  },
+  "options_sync_warning": {
+    "message": "Não é possível sincronizar as alterações das opções de relatórios de falhas com as páginas do YouTube que já estão abertas. Recarregue as páginas do YouTube abertas depois de alterar uma opção."
+  }
+}

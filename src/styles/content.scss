@@ -2360,7 +2360,7 @@ html[data-ambientlight-enabled] {
         }
       }
       &::after {
-        content: 'New';
+        content: var(--ytal-text-new, 'New');
         position: absolute;
         pointer-events: none;
         user-select: none;
@@ -2423,7 +2423,7 @@ html[data-ambientlight-enabled] {
         background: #fa0;
       }
       &::after {
-        content: 'Experimental';
+        content: var(--ytal-text-experimental, 'Experimental');
         background: #fa0;
       }
     }

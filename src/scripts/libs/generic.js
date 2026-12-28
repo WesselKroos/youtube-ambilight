@@ -1,4 +1,8 @@
 import {
+  warning_extension_reloaded as englishExtensionReloadedMessage,
+  warning_resource_failed as englishResourceFailedMessage,
+} from '../../_locales/en/messages.json?named';
+import {
   appendErrorStack,
   catchError,
   wrapErrorHandler,
@@ -470,16 +474,41 @@ export const setWarning = (text) => {
   }
 };
 
+// This file is also used in the main world script, which cannot use chrome.i18n.
+// The English messages are the fallback until setResourceWarningMessages()
+// has been called with the translated messages
+const RESOURCE_WARNING_URLS_TOKEN = '{urls}';
+const resourceWarningMessages = {
+  warning_resource_failed: englishResourceFailedMessage.replace(
+    '$1',
+    RESOURCE_WARNING_URLS_TOKEN,
+  ),
+  warning_extension_reloaded: englishExtensionReloadedMessage,
+};
+
+export const getResourceWarningMessages = (translate) => ({
+  warning_resource_failed: translate('warning_resource_failed', [
+    RESOURCE_WARNING_URLS_TOKEN,
+  ]),
+  warning_extension_reloaded: translate('warning_extension_reloaded'),
+});
+
+export const setResourceWarningMessages = (messages) => {
+  for (const key in resourceWarningMessages) {
+    const message = messages?.[key];
+    if (typeof message === 'string' && message.length)
+      resourceWarningMessages[key] = message;
+  }
+};
+
 export const setResourceWarning = (url) => {
   setWarning(
     url
-      ? `Failed to load a resource. Reload the webpage to try it again. 
-This can happen after you have updated the extension. 
-
-Or if this happens often, view the error in your browser's DevTools javascript console panel. 
-Tip: Look for errors about these urls: ${url}`
-      : `Failed to load the extension on this webpage because it has been updated, reloaded or uninstalled. 
-Reload the webpage to reload the extension.`,
+      ? resourceWarningMessages.warning_resource_failed.replace(
+          RESOURCE_WARNING_URLS_TOKEN,
+          () => url,
+        )
+      : resourceWarningMessages.warning_extension_reloaded,
   );
 };
 
@@ -496,16 +525,3 @@ export const setStyleProperty = (elem, name, value, priority = '') => {
 
   elem.style.setProperty(name, value, priority);
 };
-
-export const canvas2DCrashTips = `
-
-Reload the webpage to try it again, or restart your browser.
-
-Possible causes:
-- The memory of your GPU is fully used by another application.
-- You have to many YouTube webpages visible at the same time. You GPU can only render a limit amount of ambient lights at the same time.
-- You have changed a setting to a value that is incompatible with your GPU. Undo your last change and refresh the webpage. Or reset all settings with the reset button at the top right.`;
-
-export const canvasWebGLCrashTips = `${canvas2DCrashTips}
-
-Another possible workaround could be to turn off the "Quality" > "WebGL renderer" setting (This is an advanced setting). But if you do so, know that the legacy renderer requires more power.`;

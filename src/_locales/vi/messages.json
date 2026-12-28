@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "vi"
+  },
+  "extension_description": {
+    "message": "Đắm chìm trong video YouTube™ với ánh sáng xung quanh!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Cài đặt"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Nâng cao"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Thống kê"
+  },
+  "setting_showFPS_label": {
+    "message": "Tốc độ khung hình"
+  },
+  "setting_showFrametimes_label": {
+    "message": "Biểu đồ frametime"
+  },
+  "setting_showFrametimes_description": {
+    "message": "Dùng: tài nguyên CPU"
+  },
+  "setting_showFrametimes_help": {
+    "message": "Tốc độ khung hình màn hình đo được không phản ánh hiệu năng thực tế,\nvì việc đo đạc dùng thêm một phần CPU.\nTuy vậy, số liệu này có thể hữu ích khi tìm nguyên nhân của các vấn đề khác."
+  },
+  "setting_showResolutions_label": {
+    "message": "Độ phân giải & thời gian vẽ"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Phát hiện thanh đen"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Chất lượng"
+  },
+  "setting_webGL_label": {
+    "message": "Trình kết xuất WebGL (ít tốn điện)"
+  },
+  "setting_webGL_description": {
+    "message": "Thay đổi sẽ tải lại trang web"
+  },
+  "setting_resolution_label": {
+    "message": "Độ phân giải"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Giới hạn khung hình (mỗi giây)"
+  },
+  "setting_frameSync_label": {
+    "message": "Đồng bộ hoá"
+  },
+  "setting_frameSync_help": {
+    "message": "Mức năng lượng dùng để đồng bộ khung hình ánh sáng xung quanh với khung hình video.\n\nTốc độ khung hình đã giải mã: Mức dùng CPU & GPU thấp nhất.\nCó thể gây rớt khung hình và trễ khung hình.\n\nTốc độ khung hình màn hình: Mức dùng CPU & GPU cao nhất.\nVẫn có thể gây trễ khung hình trên màn hình tần số quét cao (120 Hz trở lên) và với video trên 1080p.\n\nTốc độ khung hình video: Mức dùng CPU & GPU thấp nhất.\nDùng công nghệ trình duyệt mới nhất để luôn giữ các khung hình đồng bộ."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Đã giải mã"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Màn hình"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Video"
+  },
+  "setting_energySaver_label": {
+    "message": "Tiết kiệm điện với video tĩnh"
+  },
+  "setting_energySaver_help": {
+    "message": "Giới hạn tốc độ khung hình với video có hình ảnh (gần như) đứng yên\n\nẢnh tĩnh: 1 khung hình mỗi 5 giây\nChuyển động nhỏ: 1 khung hình mỗi giây"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Ưu tiên tốc độ tải trang"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Tải ánh sáng xung quanh sau khi trang tải xong"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "Cải thiện độ phản hồi YouTube"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Trang web phản hồi nhanh hơn"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Một số cải thiện trên trang /watch gồm:\n- Đổi kích thước và cuộn trang web nhanh hơn (Rõ nhất sau khi bạn đã tải hơn 100 bình luận)\n- Bình luận và/hoặc video có liên quan tải nhanh hơn\n- Kéo thanh tua mượt hơn (Rõ nhất sau khi bạn đã tải hơn 100 bình luận hoặc khi đang mở cửa sổ trò chuyện trực tiếp)\n- Cuộn cuộc trò chuyện trực tiếp mượt hơn (và tin nhắn mới được thêm vào cuộc trò chuyện nhanh hơn)\n- Cuộn danh sách phát mượt hơn (Rõ nhất với danh sách phát có hơn 25 video)\n- Kéo/sắp xếp lại video trong danh sách phát mượt hơn (Rõ nhất với danh sách phát có hơn 25 video)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Tối ưu debanding cho"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "Chế độ hoà trộn bình thường giúp khắc phục banding (sọc màu) ở các màu tối trên màn hình LCD.\nNhưng trên màn hình OLED, nên dùng chế độ hoà trộn \"overlay\" để giữ được màu đen tuyệt đối."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (thường)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Đầu trang"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Bóng đổ: kích thước"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Bóng đổ: độ mờ đục"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Hình ảnh: độ mờ đục"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Nền: độ mờ đục"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Chỉ áp dụng khi đã cuộn xuống"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Nội dung trang"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Bóng đổ: kích thước"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Bóng đổ: độ mờ đục"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Bóng đổ chỉ trên chữ và nút"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Giảm khựng hình khi cuộn & phát video"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Hình ảnh: độ mờ đục"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Nền nút & hộp: độ mờ đục"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Nền: độ xám"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Ẩn mọi thứ ở chế độ rạp chiếu phim"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Video có liên quan dạng danh sách cuộn"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Cuộn qua bình luận cũng mượt hơn"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Ẩn thanh cuộn"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Video"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Kích thước (xem nhỏ)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Kích thước (rạp chiếu phim)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Kích thước (toàn màn hình)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Bóng đổ: kích thước"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Bóng đổ: độ mờ đục"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (nhiễu)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Nhấp để xem thêm thông tin về debanding (nhiễu/dithering).\nMẹo: Đổi cài đặt \"Chất lượng > Tối ưu debanding cho\" thành \"OLED\" để giữ màu đen tuyệt đối trên màn hình OLED."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Đồng bộ video với ánh sáng xung quanh"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Làm trễ khung hình video theo frametime của ánh sáng xung quanh.\nNhờ đó ánh sáng xung quanh không bao giờ lệch nhịp với video,\nnhưng có thể gây khựng hình và/hoặc rớt khung hình."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Đồng bộ video: ngưỡng tắt"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Tắt khi rớt % khung hình"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Khắc phục tạm: video giật hình"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Dùng: tài nguyên CPU & GPU"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium có một lỗi khiến video phát bị giật hình khi màn hình của bạn\ncó tần số quét cao hơn 60Hz. Giải pháp tạm thời này ngăn giật hình\nbằng cách buộc trình duyệt chạy ở tốc độ khung hình của màn hình.\nNhấp vào dấu chấm hỏi để xem thêm thông tin về lỗi này trong các trình duyệt Chromium."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Khắc phục tạm: video lỗi hình"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Phải tắt giải pháp tạm thời này để dùng\nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Giải pháp tạm thời này có thể sửa một số lỗi hình/lỗi hiển thị\nkhi video nằm trong lớp phủ được tăng tốc phần cứng (MPO).\nVí dụ: ô vuông đen/trắng xuất hiện ngẫu nhiên, nhấp nháy hoặc video bị bóp méo.\n\nNhấp vào dấu chấm hỏi để xem thông tin đầy đủ và mới nhất về các lỗi này."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Xoá thanh đen & thanh màu"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Xoá thanh đen"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Dùng: tài nguyên CPU"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Xoá thanh đen hai bên"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Dùng: tài nguyên CPU"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Phát hiện: xoá thanh màu"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Phát hiện: độ lệch"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Phát hiện: trung bình khung hình"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "Số khung hình video dùng để tính kích thước thanh trung bình.\nÍt khung hình hơn thì phát hiện nhanh hơn,\nnhưng cũng làm tăng số lần phát hiện sai."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Phát hiện: ngưỡng chắc chắn"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "Ở 10%, chỉ những thanh rõ ràng mới bị xoá.\nTỷ lệ phần trăm cao hơn có thể xoá cả những thanh có chứa một vài chi tiết.\nVà tỷ lệ cao hơn nữa có thể cắt hình về một vùng hình vuông ở giữa."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Phát hiện: ngưỡng không đều"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Tỷ lệ phần trăm cao hơn sẽ phát hiện cả những thanh không đều hơn.\nVí dụ: Thanh không đều khi thanh trên nhỏ hơn thanh dưới.\nNhưng tỷ lệ cao cũng làm tăng nguy cơ các vật thể hoặc đường thẳng bị coi là thanh."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Thanh đen: kích thước"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Thanh hai bên: kích thước"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Đặt lại thanh đen ở video sau"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Phóng video lấp thanh đã xoá"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Bộ lọc"
+  },
+  "setting_brightness_label": {
+    "message": "Độ sáng"
+  },
+  "setting_contrast_label": {
+    "message": "Độ tương phản"
+  },
+  "setting_vibrance_label": {
+    "message": "Màu sắc"
+  },
+  "setting_saturation_label": {
+    "message": "Độ bão hoà"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "Bộ lọc HDR"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Độ sáng"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Độ tương phản"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Độ bão hoà"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Hướng"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Trên"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Phải"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Dưới"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Trái"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Ánh sáng xung quanh"
+  },
+  "setting_blur2_label": {
+    "message": "Làm mờ"
+  },
+  "setting_blur2_description": {
+    "message": "Dùng: bộ nhớ GPU"
+  },
+  "setting_edge_label": {
+    "message": "Viền: kích thước"
+  },
+  "setting_edge_description": {
+    "message": "Để thấy rõ thay đổi: đặt Làm mờ về 0%"
+  },
+  "setting_spread_label": {
+    "message": "Lan toả"
+  },
+  "setting_spread_description": {
+    "message": "Dùng: tài nguyên GPU"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Lan toả: bắt đầu mờ dần"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Lan toả: đường cong mờ dần"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Để thấy rõ thay đổi: đặt Làm mờ về 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (nhiễu)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Nhấp để xem thêm thông tin về debanding (nhiễu/dithering).\nMẹo: Đổi cài đặt \"Chất lượng > Tối ưu debanding cho\" thành \"OLED\" để giữ màu đen tuyệt đối trên màn hình OLED."
+  },
+  "setting_frameFading_label": {
+    "message": "Thời gian chuyển dần"
+  },
+  "setting_frameFading_description": {
+    "message": "Dùng: bộ nhớ GPU"
+  },
+  "setting_frameFading_help": {
+    "message": "Chuyển dần giữa các thay đổi của ánh sáng xung quanh"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Giảm nhấp nháy"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Giảm nhấp nháy bằng cách giới hạn tốc độ thay đổi độ sáng của ánh sáng xung quanh"
+  },
+  "setting_frameBlending_label": {
+    "message": "Chuyển động mượt (trộn khung hình)"
+  },
+  "setting_frameBlending_description": {
+    "message": "Dùng: tài nguyên GPU. Dùng được cùng \"Đồng bộ video\""
+  },
+  "setting_frameBlending_help": {
+    "message": "Nhấp để xem thêm thông tin về trộn khung hình (frame blending)"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Chuyển động mượt: cường độ"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Vị trí cố định"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Bỏ qua vị trí cuộn của trang"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Chế độ xem"
+  },
+  "setting_enableInViews_label": {
+    "message": "Bật trong bố cục"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Tất cả"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Nhỏ"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Nhỏ & Rạp phim"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Rạp phim"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Rạp phim & Toàn màn hình"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Toàn màn hình"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Hình trong hình"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Video nhúng"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "Video VR/360"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "Khi dùng pin"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "Khi thiết bị đang chạy bằng pin"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Chung"
+  },
+  "setting_theme_label": {
+    "message": "Giao diện (chủ đề)"
+  },
+  "setting_theme_option_m1": {
+    "message": "Sáng"
+  },
+  "setting_theme_option_0": {
+    "message": "Mặc định"
+  },
+  "setting_theme_option_1": {
+    "message": "Tối"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Giao diện (toàn màn hình)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Sáng"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Mặc định"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Tối"
+  },
+  "setting_enabled_label": {
+    "message": "Bật"
+  },
+  "setting_webGL_disabled": {
+    "message": "Bạn đã tắt WebGL trong trình duyệt."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Tốc độ khung hình đã giải mã"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Tốc độ khung hình màn hình"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Tốc độ khung hình video"
+  },
+  "value_off": {
+    "message": "Tắt"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ giây",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 khung hình"
+  },
+  "value_frames": {
+    "message": "$VALUE$ khung hình",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "fps tối đa"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Mới"
+  },
+  "badge_experimental": {
+    "message": "Thử nghiệm"
+  },
+  "menu_aria_label": {
+    "message": "Trình đơn cài đặt ánh sáng xung quanh"
+  },
+  "menu_button_tooltip": {
+    "message": "Cài đặt ánh sáng xung quanh"
+  },
+  "menu_button_loading_paused": {
+    "message": "Đã tạm dừng tải trình đơn ánh sáng xung quanh."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Đã tạm dừng tải ánh sáng xung quanh & trình đơn."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Đang chờ video và trang tải xong trước..."
+  },
+  "menu_button_load_failed": {
+    "message": "Không tải được ánh sáng xung quanh:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Ánh sáng xung quanh đã được cập nhật với cài đặt mới\nNhấp để xem có gì mới"
+  },
+  "menu_updates_title": {
+    "message": "Thay đổi trong phiên bản $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Nhấp để đóng"
+  },
+  "menu_warning_close": {
+    "message": "Đóng cảnh báo"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Khắc phục sự cố hiệu năng"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Cách xuất hoặc nhập cài đặt:\n1. Nhấp vào biểu tượng tiện ích để mở trang tuỳ chọn.\n2. Cuộn xuống mục \"Nhập / Xuất cài đặt\""
+  },
+  "menu_reset_all": {
+    "message": "Đặt lại mọi cài đặt"
+  },
+  "menu_reset_confirm": {
+    "message": "Bạn có chắc muốn đặt lại TẤT CẢ cài đặt và tải lại trang xem không?"
+  },
+  "menu_feedback_link": {
+    "message": "Gửi ý kiến phản hồi hoặc đánh giá"
+  },
+  "donate_title": {
+    "message": "Ủng hộ tôi bằng khoản quyên góp"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Nhấp vào đây rồi nhấn một phím để đổi phím tắt\n(Hoặc nhấn phím backspace, delete hay escape để tắt phím tắt này)"
+  },
+  "menu_more_info": {
+    "message": "Nhấp để xem thêm thông tin"
+  },
+  "menu_setting_unavailable": {
+    "message": "Cài đặt này không dùng được"
+  },
+  "menu_right_click_reset": {
+    "message": "Nhấp chuột phải để đặt lại"
+  },
+  "menu_option_set_to": {
+    "message": "Đặt thành $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Do cài đặt \"$SETTING$\" điều khiển.\nTự chỉnh cài đặt này sẽ tắt \"$SETTING$\"",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Phát hiện video là ảnh tĩnh\nTốc độ khung hình đã bị giới hạn ở: 0,2 fps\n\nGiới hạn bởi cài đặt nâng cao:\nChất lượng > Tiết kiệm điện với video tĩnh"
+  },
+  "menu_info_small_movements": {
+    "message": "Chỉ phát hiện chuyển động nhỏ trong video\nTốc độ khung hình đã bị giới hạn ở: 1 fps\n\nGiới hạn bởi cài đặt nâng cao:\nChất lượng > Tiết kiệm điện với video tĩnh"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "Và trình kết xuất WebGL đã gặp lỗi trước đó vào lúc $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Không tải được vào lúc $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Hãy kiểm tra các cài đặt Tăng tốc phần cứng (Tăng tốc đồ hoạ) và WebGL trong trình duyệt, hoặc nhấp vào đường liên kết \"Khắc phục sự cố hiệu năng\" ở đầu trình đơn này để khắc phục vấn đề."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Lưu ý: Bạn có thể bật lại cài đặt này để thử lần nữa. Nếu trình kết xuất WebGL lại gặp lỗi, thời điểm gặp lỗi sẽ được cập nhật."
+  },
+  "warning_error_occurred": {
+    "message": "Đã xảy ra lỗi:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Không tải được.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Không tải được các cài đặt trước đây của bạn. Hãy làm mới trang web để thử lại.\nĐiều này có thể xảy ra sau khi bạn cập nhật tiện ích.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Không tải được các cài đặt trước đây của bạn. Bộ nhớ tiện ích của trình duyệt đã bị hỏng.\nHãy khôi phục bộ nhớ của trình duyệt rồi tải lại tiện ích.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "Việc tải các cài đặt trước đây của bạn đang mất hơn 5 giây.\nNếu đây là cảnh báo đầu tiên và nó không biến mất, có thể tiện ích đã được cập nhật.\nBạn có thể tải lại trang web để hoàn tất việc cập nhật.\n\nNhưng nếu điều này xảy ra thường xuyên, sau đây là một số nguyên nhân có thể:\n- Một tiện ích khác đang chặn việc chạy mã trên trang web này trong thời gian dài.\n  Hãy tạm thời tắt các tiện ích khác để tìm ra tiện ích đó.\n- Nếu máy tính của bạn rất chậm hoặc cũng thường xuyên bị treo trong các ứng dụng khác,\n  có thể phần cứng gặp vấn đề, nhiều khả năng là bộ nhớ (DDR)."
+  },
+  "warning_save_failed_too_often": {
+    "message": "Không lưu được thay đổi vì cài đặt bị thay đổi quá thường xuyên.\nHãy đợi vài giây..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "Không lưu được thay đổi vì tiện ích đã được cập nhật.\nHãy làm mới trang web để tải tiện ích đã cập nhật."
+  },
+  "warning_resource_failed": {
+    "message": "Không tải được một tài nguyên. Hãy tải lại trang web để thử lại.\nĐiều này có thể xảy ra sau khi bạn cập nhật tiện ích.\n\nHoặc nếu điều này xảy ra thường xuyên, hãy xem lỗi trong bảng điều khiển javascript của DevTools trong trình duyệt.\nMẹo: Hãy tìm các lỗi liên quan đến những url sau: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Không tải được tiện ích trên trang web này vì tiện ích đã được cập nhật, tải lại hoặc gỡ cài đặt.\nHãy tải lại trang web để tải lại tiện ích."
+  },
+  "warning_drm": {
+    "message": "Không thể hiển thị ánh sáng xung quanh vì YouTube đã áp dụng tính năng bảo vệ DRM cho video này"
+  },
+  "warning_vr": {
+    "message": "Ánh sáng xung quanh không hỗ trợ video VR"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Không thể đồng bộ video với ánh sáng xung quanh. Phần tử html5-video-container không tồn tại trên trang. Nguyên nhân có thể là YouTube đã cập nhật thiết kế. Vấn đề này có lẽ sẽ sớm được khắc phục trong phiên bản mới."
+  },
+  "warning_draw_failed_security": {
+    "message": "Không hiển thị được ánh sáng xung quanh\n\nLàm mới trang có thể giúp ích, nhưng nhiều khả năng trình duyệt không cho phép ánh sáng xung quanh đọc các điểm ảnh của riêng video YouTube này. Bạn có lẽ vẫn xem được các video YouTube khác mà không gặp vấn đề này."
+  },
+  "warning_draw_failed": {
+    "message": "Không hiển thị được ánh sáng xung quanh\n\nLàm mới trang có thể giúp ích. Nếu không, có thể riêng video YouTube này gặp vấn đề. Hoặc bạn có thể thử tìm kiếm thông báo lỗi bên dưới.\n\nLỗi: $NAME$\nLý do: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Không phát hiện được trạng thái sạc pin để tắt ánh sáng xung quanh khi dùng pin.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "Trình duyệt cảnh báo rằng đây là thiết bị chậm. Nếu bạn có card đồ hoạ, hãy nhớ bật tính năng tăng tốc phần cứng (tăng tốc đồ hoạ) trong trình duyệt.\n(Cài đặt độ phân giải đã được giảm xuống 25% để cải thiện hiệu năng)"
+  },
+  "warning_out_of_memory": {
+    "message": "Không hiển thị được ánh sáng xung quanh hoặc không phát hiện được thanh đen vì card đồ hoạ đã hết bộ nhớ. Hãy giải phóng bộ nhớ của card rồi làm mới trang web để thử lại.\n\nThông báo lỗi chi tiết: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Không lưu được cài đặt vào bộ nhớ của trình duyệt vì ổ đĩa không còn dung lượng trống. Hãy giải phóng dung lượng trên ổ đĩa.\n\nThông báo lỗi chi tiết: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Không lưu được dữ liệu vào tệp vì ổ đĩa không còn dung lượng trống. Hãy giải phóng dung lượng trên ổ đĩa.\n\nThông báo lỗi chi tiết: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Không khôi phục được trình kết xuất sau sự cố GPU."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "Đã 3 lần không khôi phục được trình kết xuất sau sự cố GPU."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "Không khôi phục được trình kết xuất WebGL sau sự cố GPU."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "Đã 3 lần không khôi phục được trình kết xuất WebGL sau sự cố GPU."
+  },
+  "warning_webgl_change_failed": {
+    "message": "Không thay đổi được trình kết xuất WebGL do sự cố GPU."
+  },
+  "warning_webgl_create_failed": {
+    "message": "Không tạo được trình kết xuất WebGL do sự cố GPU."
+  },
+  "warning_no_gpu_available": {
+    "message": "Trình duyệt không dùng được GPU của bạn. Bạn đã tắt GPU, tắt tính năng tăng tốc phần cứng hay GPU đã gặp sự cố?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Không phát hiện được thanh đen/thanh màu."
+  },
+  "warning_crash_tips": {
+    "message": "Hãy tải lại trang web để thử lại, hoặc khởi động lại trình duyệt.\n\nNguyên nhân có thể:\n- Bộ nhớ GPU đang bị một ứng dụng khác dùng hết.\n- Bạn đang hiển thị quá nhiều trang web YouTube cùng lúc. GPU chỉ kết xuất được một số lượng ánh sáng xung quanh có hạn cùng lúc.\n- Bạn đã đổi một cài đặt sang giá trị không tương thích với GPU. Hãy hoàn tác thay đổi gần nhất rồi làm mới trang web. Hoặc đặt lại mọi cài đặt bằng nút đặt lại ở trên cùng bên phải."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Một giải pháp tạm thời khác là tắt cài đặt \"Chất lượng\" > \"Trình kết xuất WebGL\" (Đây là cài đặt nâng cao). Nhưng nếu làm vậy, xin lưu ý rằng trình kết xuất cũ tốn nhiều điện hơn."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Vì lần chuyển giao diện trước đó không thành công, tính năng tự động chuyển sang giao diện sáng đã bị tắt trong 10 giây để tránh trang bị làm mới liên tục."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Vì lần chuyển giao diện trước đó không thành công, tính năng tự động chuyển sang giao diện tối đã bị tắt trong 10 giây để tránh trang bị làm mới liên tục."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Không chuyển được giao diện trang từ tối sang sáng."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Không chuyển được giao diện trang từ sáng sang tối."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Không chuyển được giao diện trang từ tối sang tối."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Không chuyển được giao diện trang từ sáng sang sáng."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Hãy đặt cài đặt \"Giao diện (chủ đề)\" thành \"Mặc định\" để tắt hẳn tính năng tự động chuyển giao diện nếu lỗi vẫn tiếp diễn.\n(Và hãy báo cho tôi qua biểu mẫu phản hồi rằng tính năng này bị lỗi để tôi có thể sửa trong phiên bản tiếp theo của tiện ích)"
+  },
+  "options_title": {
+    "message": "Cài đặt Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "Bạn có thể mở cài đặt từ trình phát video:"
+  },
+  "options_no_button_title": {
+    "message": "Tôi không thấy nút cài đặt"
+  },
+  "options_no_button_refresh": {
+    "message": "Vui lòng làm mới trang web trong trình duyệt."
+  },
+  "options_no_button_report": {
+    "message": "Nếu sau khi làm mới mà nút cài đặt vẫn không xuất hiện, bạn có thể mở bảng điều khiển của trình duyệt (Nhấn F12) để tìm lỗi hoặc cảnh báo rồi báo cáo bằng cách:\n<issue>tạo một issue</issue> hoặc <form>điền vào biểu mẫu phản hồi</form>"
+  },
+  "options_performance_title": {
+    "message": "Khắc phục vấn đề về hiệu năng"
+  },
+  "options_performance_text": {
+    "message": "Hãy làm theo <guide>hướng dẫn khắc phục sự cố</guide> để giải quyết vấn đề về hiệu năng"
+  },
+  "options_support_title": {
+    "message": "Ủng hộ tôi"
+  },
+  "options_import_export_title": {
+    "message": "Nhập / Xuất cài đặt"
+  },
+  "options_file_storage_title": {
+    "message": "Lưu trữ bằng tệp"
+  },
+  "options_export_file": {
+    "message": "Xuất ra tệp"
+  },
+  "options_import_file": {
+    "message": "Nhập từ tệp"
+  },
+  "options_cloud_storage_title": {
+    "message": "Lưu trữ đám mây (Tài khoản trình duyệt của bạn)"
+  },
+  "options_export_cloud": {
+    "message": "Xuất lên đám mây"
+  },
+  "options_import_cloud": {
+    "message": "Nhập từ đám mây"
+  },
+  "options_last_cloud_export": {
+    "message": "Lần xuất lên bộ nhớ đám mây gần nhất: $DATE$ lúc $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "Đã nhập $COUNT$ cài đặt từ tệp.\n(Hãy làm mới các thẻ YouTube đang mở trong trình duyệt để dùng cài đặt mới.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "Đã nhập $COUNT$ cài đặt từ bộ nhớ đám mây.\n(Hãy làm mới các thẻ YouTube đang mở trong trình duyệt để dùng cài đặt mới.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "Kèm $COUNT$ cảnh báo:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "Đã xuất $COUNT$ cài đặt ra tệp",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "Đã xuất $COUNT$ cài đặt lên bộ nhớ đám mây",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "Xem các cài đặt đã nhập (Nhấp để xem)\nLưu ý: Cài đặt blur được chuyển đổi nội bộ thành blur2"
+  },
+  "options_export_details_title": {
+    "message": "Xem các cài đặt đã xuất (Nhấp để xem)"
+  },
+  "options_import_failed": {
+    "message": "Không nhập được cài đặt:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Không xuất được cài đặt:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "Không tìm thấy cài đặt nào để nhập"
+  },
+  "options_export_nothing": {
+    "message": "Không có gì để xuất. Mọi cài đặt vẫn đang ở giá trị mặc định."
+  },
+  "options_import_popup_unsupported": {
+    "message": "Không thể đọc tệp đã chọn trong cửa sổ bật lên tuỳ chọn trên trình duyệt này. Vui lòng thử lại ngay trên trang tuỳ chọn này."
+  },
+  "options_import_skipped_unknown": {
+    "message": "Đã bỏ qua \"$NAME$\": $VALUE$. Cài đặt này có thể đã bị xoá hoặc được đổi sang tên khác sau một bản cập nhật.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "Đã bỏ qua \"$NAME$\": $VALUE$ không phải là giá trị boolean.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "Đã bỏ qua \"$NAME$\": $VALUE$ không phải là số.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "Đã làm tròn xuống \"$NAME$\": $VALUE$ không theo bước $STEP$ tính từ $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "Đã giới hạn \"$NAME$\": $VALUE$ thấp hơn giá trị tối thiểu $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "Đã giới hạn \"$NAME$\": $VALUE$ cao hơn giá trị tối đa $MAX$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Nếu quá trình tự động tải xuống bị chặn:\n1. Nhấp chuột phải vào đường liên kết này\n2. Nhấp vào \"Lưu đường liên kết thành...\""
+  },
+  "options_crash_title": {
+    "message": "Báo cáo sự cố & Quyền riêng tư"
+  },
+  "options_crash_intro": {
+    "message": "Báo cáo sự cố chỉ chứa dữ liệu ẩn danh và sẽ bị xoá sau 30 ngày. Tuy nhiên, dữ liệu ẩn danh vẫn là dữ liệu của bạn. Vì vậy, bạn có thể kiểm soát nội dung của báo cáo bằng các cài đặt bên dưới."
+  },
+  "options_crash_allowed_title": {
+    "message": "Báo cáo sự cố được phép chứa:"
+  },
+  "options_crash_video": {
+    "message": "Url và mã video đang xem tại thời điểm xảy ra sự cố"
+  },
+  "options_crash_technical": {
+    "message": "Dữ liệu kỹ thuật ẩn danh"
+  },
+  "options_crash_technical_toggle": {
+    "message": "Hiện danh sách thông tin kỹ thuật"
+  },
+  "options_crash_technical_browser": {
+    "message": "Phiên bản trình duyệt"
+  },
+  "options_crash_technical_os": {
+    "message": "Phiên bản hệ điều hành"
+  },
+  "options_crash_technical_display": {
+    "message": "Khả năng của màn hình"
+  },
+  "options_crash_technical_player": {
+    "message": "Trạng thái trình phát video <note>(Không chứa mã hoặc tiêu đề video)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "Trạng thái bố cục YouTube <note>(Không chứa dữ liệu tài khoản YouTube của bạn)</note>"
+  },
+  "options_crash_state": {
+    "message": "Trạng thái ánh sáng xung quanh và thông tin lỗi"
+  },
+  "options_crash_none": {
+    "message": "Sẽ không có báo cáo sự cố nào được gửi khi bạn bỏ chọn mọi hộp đánh dấu."
+  },
+  "options_privacy_policy": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "options_crash_changed_too_often": {
+    "message": "Các tuỳ chọn báo cáo sự cố đã bị thay đổi quá nhiều lần. Vui lòng đợi vài giây."
+  },
+  "options_sync_warning": {
+    "message": "Không thể đồng bộ thay đổi về tuỳ chọn báo cáo sự cố với các trang youtube đang mở. Hãy nhớ làm mới mọi trang youtube đang mở sau khi bạn thay đổi một tuỳ chọn."
+  }
+}

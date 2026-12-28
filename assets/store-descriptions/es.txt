@@ -1,0 +1,85 @@
+Esta extensión rodea los videos de YouTube con luz ambiental dentro de tu navegador. No necesitas hardware adicional, como tiras de luces o luces inteligentes tipo ambilight: ¡todo ocurre en tu navegador!
+
+
+Requisito:
+
+Se recomienda una tarjeta gráfica con una puntuación de al menos 5000 puntos en la prueba PassMark G3D Mark.
+Consulta aquí la puntuación de tu tarjeta gráfica: https://www.videocardbenchmark.net/gpu_list.php
+Con una puntuación inferior a 5000 la extensión seguirá funcionando, pero es probable que la página de video de YouTube vaya lenta o a tirones.
+
+
+Funciones:
+
+1. Luz ambiental
+- Desenfoque
+- Alcance
+
+2. Barras negras
+- Quitar barras negras
+- Quitar barras laterales negras
+- Quitar también barras de color
+- Ampliar video hasta llenar la pantalla
+
+3. Video
+- Tamaño (escala/zoom)
+- Sombra
+
+4. Contenido de la página
+- Sombra
+- Ocultar cuando la página está arriba del todo
+- Ocultar en modo cine
+- Ocultar barra de desplazamiento
+
+5. Calidad
+- Sincronización (Ahorro, Equilibrada, Alta, Perfecta)
+
+6. General
+- Cambiar al tema claro cuando está desactivada
+- Activado/Desactivado
+
+
+Funciones avanzadas:
+1. Luz ambiental
+- Tamaño del borde
+- Inicio del desvanecimiento
+- Curva del desvanecimiento
+- Debanding (ruido/dithering)
+
+2. Direcciones
+- Arriba, derecha, abajo, izquierda
+
+3. Filtros
+- Brillo
+- Contraste
+- Saturación
+
+4. Barras negras
+- Margen de la detección de barras negras
+- Tamaño de las barras negras (control manual)
+- Barras negras: Restablecer en cada video
+
+5. Contenido de la página
+- Sombras solo en textos y botones
+- Transparencia de las imágenes
+
+6. Calidad
+- Mostrar la velocidad de fotogramas
+- Limitar fotogramas (por segundo)
+- Sincronizar video con la luz ambiental
+- Movimiento fluido (frame blending)
+
+7. General
+- Activar en pantalla completa
+
+
+Contribuir
+
+Puedes ver el código fuente y contribuir a este proyecto de código abierto en https://github.com/WesselKroos/youtube-ambilight
+
+
+Privacidad y seguridad
+
+Esta extensión solo se ejecuta en las pestañas cuya URL empieza por https://www.youtube.com. La extensión solo activa el efecto de luz ambiental en la página /watch de YouTube
+
+Las únicas solicitudes que se envían son informes de errores a Sentry.io. No se envía ninguna otra solicitud a ningún servidor web, sitio web o API.
+Al hacerlo, la extensión tiene en cuenta tu preferencia de Do Not Track. Para obtener más información sobre Do Not Track, visita https://allaboutdnt.com

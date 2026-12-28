@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "id"
+  },
+  "extension_description": {
+    "message": "Nikmati video YouTube™ lebih imersif dengan cahaya ambient!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Setelan"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Lanjutan"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Statistik"
+  },
+  "setting_showFPS_label": {
+    "message": "Frame rate"
+  },
+  "setting_showFrametimes_label": {
+    "message": "Grafik frame time"
+  },
+  "setting_showFrametimes_description": {
+    "message": "Pakai: daya CPU"
+  },
+  "setting_showFrametimes_help": {
+    "message": "Frame rate layar yang terukur tidak mencerminkan performa sebenarnya.\nSebab pengukuran ini memakai tambahan beberapa persen penggunaan CPU.\nNamun, statistik ini bisa membantu men-debug masalah lain."
+  },
+  "setting_showResolutions_label": {
+    "message": "Resolusi & waktu render"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Deteksi bar"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Kualitas"
+  },
+  "setting_webGL_label": {
+    "message": "Renderer WebGL (hemat daya)"
+  },
+  "setting_webGL_description": {
+    "message": "Jika diubah, halaman dimuat ulang"
+  },
+  "setting_resolution_label": {
+    "message": "Resolusi"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Batasi frame rate (per detik)"
+  },
+  "setting_frameSync_label": {
+    "message": "Sinkronisasi"
+  },
+  "setting_frameSync_help": {
+    "message": "Seberapa banyak daya yang dipakai untuk menyinkronkan frame cahaya ambient dengan frame video.\n\nFrame rate dekode: Penggunaan CPU & GPU terendah.\nBisa menyebabkan frame drop dan frame tertunda.\n\nFrame rate layar: Penggunaan CPU & GPU tertinggi.\nMasih bisa menyebabkan frame tertunda di monitor dengan refresh rate tinggi (120 Hz ke atas) dan video di atas 1080p.\n\nFrame rate video: Penggunaan CPU & GPU terendah.\nMemakai teknologi browser terbaru agar frame selalu sinkron."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Dekode"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Layar"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Video"
+  },
+  "setting_energySaver_label": {
+    "message": "Hemat daya di video statis"
+  },
+  "setting_energySaver_help": {
+    "message": "Membatasi frame rate pada video dengan gambar yang (hampir) diam\n\nGambar diam: 1 frame per 5 detik\nGerakan kecil: 1 frame per detik"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Utamakan kecepatan muat halaman"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Memuat cahaya ambient setelah halaman dimuat"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "Perbaikan responsivitas YouTube"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Meningkatkan responsivitas halaman"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Beberapa peningkatan di halaman /watch antara lain:\n- Mengubah ukuran dan men-scroll halaman lebih cepat (Paling terasa setelah lebih dari 100 komentar dimuat)\n- Waktu muat komentar dan/atau video terkait lebih cepat\n- Menggeser timeline lebih mulus (Paling terasa setelah lebih dari 100 komentar dimuat atau saat jendela live chat terbuka)\n- Scroll live chat lebih mulus (dan pesan baru lebih cepat ditambahkan ke chat)\n- Scroll playlist lebih mulus (Paling terasa di playlist dengan lebih dari 25 video)\n- Menarik/mengurutkan ulang video di playlist lebih mulus (Paling terasa di playlist dengan lebih dari 25 video)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Optimalkan debanding untuk"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "Mode blend normal berguna untuk mengatasi banding pada warna gelap di LCD.\nNamun di OLED lebih baik memakai mode blend \"overlay\" agar hitam tetap pekat."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (normal)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Header halaman"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Bayangan: Ukuran"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Bayangan: Opasitas"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Gambar: Opasitas"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Latar: Opasitas"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Hanya saat di-scroll ke bawah"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Konten halaman"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Bayangan: Ukuran"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Bayangan: Opasitas"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Bayangan: Hanya di teks & tombol"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Mengurangi patah-patah scroll & video"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Gambar: Opasitas"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Latar tombol & kotak: Opasitas"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Latar: Keabuan"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Sembunyikan semua di mode Bioskop"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Video terkait sebagai daftar scroll"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Scroll komentar juga lebih lancar"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Sembunyikan scrollbar"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Video"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Ukuran (di mode kecil)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Ukuran (di mode Bioskop)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Ukuran (di layar penuh)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Bayangan: Ukuran"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Bayangan: Opasitas"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (noise)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Klik untuk informasi lebih lanjut tentang debanding (noise/dithering).\nTips: Ubah setelan \"Kualitas > Optimalkan debanding untuk\" ke \"OLED\" agar hitam tetap pekat di layar OLED."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Sinkronkan video dengan cahaya ambient"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Menunda frame video sesuai frame time cahaya ambient.\nDengan begitu cahaya ambient selalu sinkron dengan video,\ntetapi bisa menimbulkan patah-patah dan/atau frame drop."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Sinkronkan video: Ambang nonaktif"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Nonaktif saat frame drop mencapai %"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Solusi video tersendat"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Pakai: daya CPU & GPU"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium punya bug yang membuat pemutaran video tersendat jika layar Anda \npunya refresh rate di atas 60 Hz. Solusi sementara ini mencegah video tersendat \ndengan memaksa browser berjalan pada refresh rate layar Anda. \nKlik tanda tanya untuk informasi lebih lanjut tentang bug ini di browser Chromium."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Solusi artefak video"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Solusi ini harus dinonaktifkan untuk \nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Solusi sementara ini bisa mengatasi beberapa artefak/bug\nsaat video berada di overlay dengan akselerasi hardware (MPO).\nContohnya: kotak hitam/putih acak, layar berkedip, atau video gepeng.\n\nKlik tanda tanya untuk informasi lebih lanjut dan terbaru tentang artefak/bug ini."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Hapus bar hitam & berwarna"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Hapus bar hitam"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Pakai: daya CPU"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Hapus bar samping hitam"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Pakai: daya CPU"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Deteksi: Hapus bar berwarna"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Deteksi: Offset"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Deteksi: Rata-rata frame"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "Jumlah frame video yang dipakai untuk mendeteksi ukuran bar rata-rata. \nJumlah frame yang lebih sedikit membuat deteksi lebih cepat, \ntetapi juga menambah jumlah deteksi yang tidak akurat."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Deteksi: Ambang kepastian"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "Pada 10% hanya bar yang jelas yang dihapus.\nPersentase lebih tinggi juga bisa menghapus bar yang berisi beberapa elemen.\nDan persentase yang lebih tinggi lagi bisa memotong hingga ke elemen persegi di tengah."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Deteksi: Ambang tak simetris"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Persentase lebih tinggi mendeteksi bar yang lebih tidak simetris.\nContohnya: Bar disebut tidak simetris jika bar atas lebih kecil daripada bar bawah.\nNamun dengan persentase tinggi, risiko objek atau garis lurus dianggap sebagai bar juga meningkat."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Bar: Ukuran"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Bar samping: Ukuran"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Reset bar di video berikutnya"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Isi bar terhapus dengan video"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Filter"
+  },
+  "setting_brightness_label": {
+    "message": "Kecerahan"
+  },
+  "setting_contrast_label": {
+    "message": "Kontras"
+  },
+  "setting_vibrance_label": {
+    "message": "Warna"
+  },
+  "setting_saturation_label": {
+    "message": "Saturasi"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "Filter HDR"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Kecerahan"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Kontras"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Saturasi"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Arah"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Atas"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Kanan"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Bawah"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Kiri"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Cahaya ambient"
+  },
+  "setting_blur2_label": {
+    "message": "Blur"
+  },
+  "setting_blur2_description": {
+    "message": "Pakai: memori GPU"
+  },
+  "setting_edge_label": {
+    "message": "Ukuran tepi"
+  },
+  "setting_edge_description": {
+    "message": "Agar perubahan lebih terlihat: setel blur ke 0%"
+  },
+  "setting_spread_label": {
+    "message": "Sebaran"
+  },
+  "setting_spread_description": {
+    "message": "Pakai: daya GPU"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Sebaran: Awal pudar"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Sebaran: Kurva pudar"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Agar perubahan lebih terlihat: setel blur ke 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (noise)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Klik untuk informasi lebih lanjut tentang debanding (noise/dithering).\nTips: Ubah setelan \"Kualitas > Optimalkan debanding untuk\" ke \"OLED\" agar hitam tetap pekat di layar OLED."
+  },
+  "setting_frameFading_label": {
+    "message": "Durasi fade-in"
+  },
+  "setting_frameFading_description": {
+    "message": "Pakai: memori GPU"
+  },
+  "setting_frameFading_help": {
+    "message": "Transisi bertahap (fade) di antara perubahan cahaya ambient"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Kurangi kedipan"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Mengurangi kedipan dengan membatasi kecepatan perubahan kecerahan cahaya ambient"
+  },
+  "setting_frameBlending_label": {
+    "message": "Gerakan halus (frame blending)"
+  },
+  "setting_frameBlending_description": {
+    "message": "Pakai: daya GPU. Bisa juga dengan \"Sinkronkan video\""
+  },
+  "setting_frameBlending_help": {
+    "message": "Klik untuk informasi lebih lanjut tentang frame blending"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Gerakan halus: Kekuatan"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Posisi tetap"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Mengabaikan posisi scroll halaman"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Mode tampilan"
+  },
+  "setting_enableInViews_label": {
+    "message": "Aktifkan di mode"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Semua"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Kecil"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Kecil & Bioskop"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Bioskop"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Bioskop & Layar penuh"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Layar penuh"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Picture-in-picture"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Video sematan"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "Video VR/360"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "Saat pakai baterai"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "Saat baterai perangkat tidak diisi daya"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Umum"
+  },
+  "setting_theme_label": {
+    "message": "Tampilan (tema)"
+  },
+  "setting_theme_option_m1": {
+    "message": "Terang"
+  },
+  "setting_theme_option_0": {
+    "message": "Default"
+  },
+  "setting_theme_option_1": {
+    "message": "Gelap"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Tampilan (di layar penuh)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Terang"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Default"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Gelap"
+  },
+  "setting_enabled_label": {
+    "message": "Aktif"
+  },
+  "setting_webGL_disabled": {
+    "message": "WebGL dinonaktifkan di browser Anda."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Frame rate dekode"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Frame rate layar"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Frame rate video"
+  },
+  "value_off": {
+    "message": "Nonaktif"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ detik",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 frame"
+  },
+  "value_frames": {
+    "message": "$VALUE$ frame",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "fps maks"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Baru"
+  },
+  "badge_experimental": {
+    "message": "Eksperimental"
+  },
+  "menu_aria_label": {
+    "message": "Menu setelan cahaya ambient"
+  },
+  "menu_button_tooltip": {
+    "message": "Setelan cahaya ambient"
+  },
+  "menu_button_loading_paused": {
+    "message": "Pemuatan menu cahaya ambient dijeda."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Pemuatan cahaya ambient & menu dijeda."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Menunggu video dan halaman dimuat dulu..."
+  },
+  "menu_button_load_failed": {
+    "message": "Cahaya ambient gagal dimuat:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Cahaya ambient diupdate dengan setelan baru\nKlik untuk melihat yang baru"
+  },
+  "menu_updates_title": {
+    "message": "Perubahan di versi $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Klik untuk menutup"
+  },
+  "menu_warning_close": {
+    "message": "Tutup peringatan"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Pecahkan masalah performa"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Cara mengekspor atau mengimpor setelan:\n1. Klik ikon ekstensi untuk membuka opsi.\n2. Scroll ke bawah ke \"Impor / Ekspor setelan\""
+  },
+  "menu_reset_all": {
+    "message": "Reset semua setelan"
+  },
+  "menu_reset_confirm": {
+    "message": "Yakin ingin mereset SEMUA setelan dan memuat ulang halaman tonton?"
+  },
+  "menu_feedback_link": {
+    "message": "Beri masukan atau rating"
+  },
+  "donate_title": {
+    "message": "Dukung saya lewat donasi"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Klik di sini lalu tekan sebuah tombol untuk mengubah pintasan keyboard\n(Atau tekan tombol backspace, delete, atau escape untuk menonaktifkan pintasan ini)"
+  },
+  "menu_more_info": {
+    "message": "Klik untuk informasi lebih lanjut"
+  },
+  "menu_setting_unavailable": {
+    "message": "Setelan ini tidak tersedia"
+  },
+  "menu_right_click_reset": {
+    "message": "Klik kanan untuk mereset"
+  },
+  "menu_option_set_to": {
+    "message": "Setel ke $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Dikontrol oleh setelan \"$SETTING$\".\nMenyesuaikan setelan ini secara manual akan menonaktifkan \"$SETTING$\"",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Gambar diam terdeteksi sebagai video\nFrame rate dibatasi ke: 0.2 fps\n\nDibatasi oleh setelan lanjutan:\nKualitas > Hemat daya di video statis"
+  },
+  "menu_info_small_movements": {
+    "message": "Hanya gerakan kecil yang terdeteksi di video\nFrame rate dibatasi ke: 1 fps\n\nDibatasi oleh setelan lanjutan:\nKualitas > Hemat daya di video statis"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "Dan renderer WebGL sebelumnya gagal pada $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Gagal dimuat pada $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Periksa setelan Akselerasi hardware (Akselerasi grafis) dan WebGL di browser Anda, atau klik link \"Pecahkan masalah performa\" di bagian atas menu ini untuk memecahkan masalah ini."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Catatan: Anda bisa mengaktifkan lagi setelan ini untuk mencobanya kembali. Jika renderer WebGL gagal lagi, waktu kegagalannya akan diperbarui."
+  },
+  "warning_error_occurred": {
+    "message": "Terjadi error:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Gagal dimuat.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Setelan Anda sebelumnya tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.\nHal ini bisa terjadi setelah Anda mengupdate ekstensi.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Setelan Anda sebelumnya tidak dapat dimuat. Penyimpanan ekstensi browser Anda rusak.\nPulihkan penyimpanan browser Anda, lalu muat ulang ekstensi.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "Pemuatan setelan Anda sebelumnya memakan waktu lebih dari 5 detik.\nJika ini peringatan pertama Anda dan tidak kunjung hilang, ekstensi mungkin telah diupdate.\nAnda bisa memuat ulang halaman untuk menyelesaikan update.\n\nNamun jika ini sering terjadi, berikut beberapa kemungkinan penyebabnya:\n- Ekstensi lain memblokir eksekusi kode di halaman ini dalam waktu lama.\n  Nonaktifkan ekstensi lain untuk sementara guna mengetahui ekstensi mana penyebabnya.\n- Jika komputer Anda sangat lambat atau sering macet di aplikasi lain juga,\n  mungkin ada masalah pada hardware Anda, kemungkinan besar memori (DDR)."
+  },
+  "warning_save_failed_too_often": {
+    "message": "Perubahan tidak dapat disimpan karena setelan terlalu sering diubah.\nTunggu beberapa detik..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "Perubahan tidak dapat disimpan karena ekstensi telah diupdate.\nMuat ulang halaman untuk memuat ekstensi yang telah diupdate."
+  },
+  "warning_resource_failed": {
+    "message": "Gagal memuat sebuah resource. Muat ulang halaman untuk mencoba lagi.\nHal ini bisa terjadi setelah Anda mengupdate ekstensi.\n\nAtau jika ini sering terjadi, lihat error-nya di panel konsol JavaScript pada DevTools browser Anda.\nTips: Cari error tentang URL berikut: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Gagal memuat ekstensi di halaman ini karena ekstensi telah diupdate, dimuat ulang, atau di-uninstal.\nMuat ulang halaman untuk memuat ulang ekstensi."
+  },
+  "warning_drm": {
+    "message": "Cahaya ambient tidak dapat ditampilkan karena YouTube menerapkan perlindungan DRM pada video ini"
+  },
+  "warning_vr": {
+    "message": "Cahaya ambient tidak mendukung video VR"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Video tidak dapat disinkronkan dengan cahaya ambient. Elemen html5-video-container tidak ada di halaman. Kemungkinan besar ini karena perubahan desain YouTube. Hal ini mungkin akan segera diperbaiki di versi baru."
+  },
+  "warning_draw_failed_security": {
+    "message": "Gagal menampilkan cahaya ambient\n\nMemuat ulang halaman mungkin membantu, tetapi kemungkinan besar browser Anda tidak mengizinkan cahaya ambient membaca piksel video dari video YouTube ini. Anda mungkin bisa menonton video YouTube lain tanpa masalah ini."
+  },
+  "warning_draw_failed": {
+    "message": "Gagal menampilkan cahaya ambient\n\nMemuat ulang halaman mungkin membantu. Jika tidak, mungkin ada masalah khusus pada video YouTube ini. Atau coba telusuri pesan error di bawah ini.\n\nError: $NAME$\nPenyebab: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Gagal mendeteksi status pengisian daya baterai untuk menonaktifkan cahaya ambient saat memakai baterai.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "Browser memperingatkan bahwa perangkat ini lambat. Jika Anda punya kartu grafis, pastikan akselerasi hardware (akselerasi grafis) diaktifkan di browser.\n(Setelan resolusi diturunkan ke 25% agar performa lebih baik)"
+  },
+  "warning_out_of_memory": {
+    "message": "Gagal menampilkan cahaya ambient atau mendeteksi bar hitam karena memori kartu grafis Anda habis. Kosongkan memori kartu grafis lalu muat ulang halaman untuk mencoba lagi.\n\nPesan error mendetail: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Gagal menyimpan setelan ke penyimpanan browser karena tidak ada ruang tersisa di disk/drive Anda. Kosongkan ruang di disk/drive Anda.\n\nPesan error mendetail: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Gagal menyimpan data ke file karena tidak ada ruang tersisa di disk/drive Anda. Kosongkan ruang di disk/drive Anda.\n\nPesan error mendetail: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Gagal memulihkan renderer setelah GPU crash."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "3 kali gagal memulihkan renderer setelah GPU crash."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "Gagal memulihkan renderer WebGL setelah GPU crash."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "3 kali gagal memulihkan renderer WebGL setelah GPU crash."
+  },
+  "warning_webgl_change_failed": {
+    "message": "Gagal mengganti renderer WebGL setelah GPU crash."
+  },
+  "warning_webgl_create_failed": {
+    "message": "Gagal membuat renderer WebGL setelah GPU crash."
+  },
+  "warning_no_gpu_available": {
+    "message": "Browser Anda tidak dapat menggunakan GPU. Apakah Anda menonaktifkan GPU, menonaktifkan akselerasi hardware, atau GPU Anda crash?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Gagal mendeteksi bar hitam/berwarna."
+  },
+  "warning_crash_tips": {
+    "message": "Muat ulang halaman untuk mencoba lagi, atau mulai ulang browser Anda.\n\nKemungkinan penyebab:\n- Memori GPU Anda terpakai penuh oleh aplikasi lain.\n- Terlalu banyak halaman YouTube yang terlihat bersamaan. GPU Anda hanya bisa merender cahaya ambient dalam jumlah terbatas pada waktu yang sama.\n- Anda mengubah setelan ke nilai yang tidak kompatibel dengan GPU Anda. Batalkan perubahan terakhir lalu muat ulang halaman. Atau reset semua setelan dengan tombol reset di kanan atas."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Solusi sementara lainnya adalah menonaktifkan setelan \"Kualitas\" > \"Renderer WebGL\" (Ini setelan lanjutan). Namun perlu diketahui, renderer lama membutuhkan lebih banyak daya."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Karena upaya sebelumnya untuk mengganti tema gagal, pengalihan otomatis ke tampilan terang dinonaktifkan selama 10 detik guna mencegah halaman dimuat ulang berulang kali."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Karena upaya sebelumnya untuk mengganti tema gagal, pengalihan otomatis ke tampilan gelap dinonaktifkan selama 10 detik guna mencegah halaman dimuat ulang berulang kali."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Gagal mengalihkan tema halaman dari mode gelap ke terang."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Gagal mengalihkan tema halaman dari mode terang ke gelap."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Gagal mengalihkan tema halaman dari mode gelap ke gelap."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Gagal mengalihkan tema halaman dari mode terang ke terang."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Setel \"Tampilan (tema)\" ke \"Default\" untuk menonaktifkan pengalihan tampilan otomatis secara permanen jika terus gagal.\n(Dan beri tahu saya lewat formulir masukan bahwa ini gagal agar bisa saya perbaiki di versi ekstensi berikutnya)"
+  },
+  "options_title": {
+    "message": "Setelan Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "Setelan dapat diakses dari pemutar video:"
+  },
+  "options_no_button_title": {
+    "message": "Saya tidak melihat tombol setelan"
+  },
+  "options_no_button_refresh": {
+    "message": "Muat ulang halaman di browser."
+  },
+  "options_no_button_report": {
+    "message": "Jika setelah dimuat ulang tombol setelan masih tidak muncul, Anda bisa membuka konsol browser (Tekan F12) untuk mencari error atau peringatan, lalu melaporkannya dengan:\n<issue>membuat issue</issue> atau <form>mengisi formulir masukan</form>"
+  },
+  "options_performance_title": {
+    "message": "Perbaiki masalah performa"
+  },
+  "options_performance_text": {
+    "message": "Ikuti <guide>panduan pemecahan masalah</guide> untuk mengatasi masalah performa"
+  },
+  "options_support_title": {
+    "message": "Dukung saya"
+  },
+  "options_import_export_title": {
+    "message": "Impor / Ekspor setelan"
+  },
+  "options_file_storage_title": {
+    "message": "Penyimpanan file"
+  },
+  "options_export_file": {
+    "message": "Ekspor ke file"
+  },
+  "options_import_file": {
+    "message": "Impor dari file"
+  },
+  "options_cloud_storage_title": {
+    "message": "Penyimpanan cloud (Akun browser Anda)"
+  },
+  "options_export_cloud": {
+    "message": "Ekspor ke cloud"
+  },
+  "options_import_cloud": {
+    "message": "Impor dari cloud"
+  },
+  "options_last_cloud_export": {
+    "message": "Ekspor terakhir ke penyimpanan cloud: $DATE$ pukul $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "$COUNT$ setelan diimpor dari file.\n(Muat ulang tab YouTube yang terbuka untuk memakai setelan baru.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "$COUNT$ setelan diimpor dari penyimpanan cloud.\n(Muat ulang tab YouTube yang terbuka untuk memakai setelan baru.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "Dengan $COUNT$ peringatan:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "$COUNT$ setelan diekspor ke file",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "$COUNT$ setelan diekspor ke penyimpanan cloud",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "Lihat setelan yang diimpor (Klik untuk melihat)\nCatatan: Setelan blur dikonversi secara internal menjadi blur2"
+  },
+  "options_export_details_title": {
+    "message": "Lihat setelan yang diekspor (Klik untuk melihat)"
+  },
+  "options_import_failed": {
+    "message": "Gagal mengimpor setelan:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Gagal mengekspor setelan:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "Tidak ada setelan yang bisa diimpor"
+  },
+  "options_export_nothing": {
+    "message": "Tidak ada yang bisa diekspor. Semua setelan masih memakai nilai default."
+  },
+  "options_import_popup_unsupported": {
+    "message": "File yang dipilih tidak dapat dibaca di popup opsi pada browser ini. Coba lagi di halaman opsi ini."
+  },
+  "options_import_skipped_unknown": {
+    "message": "\"$NAME$\" dilewati: $VALUE$. Setelan ini mungkin telah dihapus atau dipindahkan ke nama lain setelah update.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "\"$NAME$\" dilewati: $VALUE$ bukan boolean.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "\"$NAME$\" dilewati: $VALUE$ bukan angka.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "\"$NAME$\" dibulatkan ke bawah: $VALUE$ tidak sesuai kelipatan $STEP$ dari $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "\"$NAME$\" dibatasi: $VALUE$ lebih rendah dari minimum $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "\"$NAME$\" dibatasi: $VALUE$ lebih tinggi dari maksimum $MAX$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Jika download otomatis diblokir:\n1. Klik kanan link ini\n2. Klik \"Simpan link sebagai...\""
+  },
+  "options_crash_title": {
+    "message": "Laporan crash & Privasi"
+  },
+  "options_crash_intro": {
+    "message": "Laporan crash hanya berisi data anonim dan akan dihapus setelah 30 hari. Namun, data anonim tetaplah data Anda. Karena itu, Anda bisa mengatur isinya lewat setelan di bawah ini."
+  },
+  "options_crash_allowed_title": {
+    "message": "Laporan crash boleh berisi:"
+  },
+  "options_crash_video": {
+    "message": "URL dan ID video yang sedang ditonton saat crash terjadi"
+  },
+  "options_crash_technical": {
+    "message": "Data teknis anonim"
+  },
+  "options_crash_technical_toggle": {
+    "message": "Tampilkan daftar info teknis"
+  },
+  "options_crash_technical_browser": {
+    "message": "Versi browser"
+  },
+  "options_crash_technical_os": {
+    "message": "Versi sistem operasi"
+  },
+  "options_crash_technical_display": {
+    "message": "Kemampuan layar"
+  },
+  "options_crash_technical_player": {
+    "message": "Status pemutar video <note>(Tidak berisi ID atau judul video)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "Status tata letak YouTube <note>(Tidak berisi data akun YouTube Anda)</note>"
+  },
+  "options_crash_state": {
+    "message": "Status cahaya ambient dan informasi error"
+  },
+  "options_crash_none": {
+    "message": "Laporan crash tidak akan dikirim jika semua kotak centang tidak dicentang."
+  },
+  "options_privacy_policy": {
+    "message": "Kebijakan privasi"
+  },
+  "options_crash_changed_too_often": {
+    "message": "Opsi laporan crash terlalu sering diubah. Tunggu beberapa detik."
+  },
+  "options_sync_warning": {
+    "message": "Perubahan opsi laporan crash tidak dapat disinkronkan ke halaman YouTube yang sudah terbuka. Pastikan Anda memuat ulang halaman YouTube yang terbuka setelah mengubah opsi."
+  }
+}

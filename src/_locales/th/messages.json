@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "th"
+  },
+  "extension_description": {
+    "message": "ดื่มด่ำไปกับวิดีโอ YouTube™ ด้วยแสงแอมเบียนท์รอบวิดีโอ!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "การตั้งค่า"
+  },
+  "setting_advancedSettings_label": {
+    "message": "ขั้นสูง"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "สถิติ"
+  },
+  "setting_showFPS_label": {
+    "message": "อัตราเฟรม"
+  },
+  "setting_showFrametimes_label": {
+    "message": "กราฟเฟรมไทม์"
+  },
+  "setting_showFrametimes_description": {
+    "message": "ใช้: พลัง CPU"
+  },
+  "setting_showFrametimes_help": {
+    "message": "อัตราเฟรมของจอภาพที่วัดได้ไม่ได้สะท้อนประสิทธิภาพจริง\nเพราะการวัดนี้ใช้ CPU เพิ่มขึ้นอีกส่วนหนึ่ง\nแต่สถิตินี้อาจมีประโยชน์ในการหาสาเหตุของปัญหาอื่นๆ"
+  },
+  "setting_showResolutions_label": {
+    "message": "ความละเอียดและเวลาวาด"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "ตรวจจับแถบ"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "คุณภาพ"
+  },
+  "setting_webGL_label": {
+    "message": "ตัวเรนเดอร์ WebGL (ประหยัดพลังงาน)"
+  },
+  "setting_webGL_description": {
+    "message": "เปลี่ยนแล้วหน้าเว็บจะโหลดซ้ำ"
+  },
+  "setting_resolution_label": {
+    "message": "ความละเอียด"
+  },
+  "setting_framerateLimit_label": {
+    "message": "จำกัดอัตราเฟรม (ต่อวินาที)"
+  },
+  "setting_frameSync_label": {
+    "message": "การซิงค์"
+  },
+  "setting_frameSync_help": {
+    "message": "กำหนดว่าจะใช้พลังงานมากเพียงใดในการซิงค์เฟรมของแสงแอมเบียนท์กับเฟรมของวิดีโอ\n\nอัตราเฟรมที่ถอดรหัส: ใช้ CPU และ GPU น้อยที่สุด\nอาจทำให้เฟรมดรอปและเฟรมหน่วง\n\nอัตราเฟรมจอภาพ: ใช้ CPU และ GPU มากที่สุด\nอาจยังมีเฟรมหน่วงบนจอภาพที่มีอัตรารีเฟรชสูง (120 Hz ขึ้นไป) และวิดีโอที่ความละเอียดสูงกว่า 1080p\n\nอัตราเฟรมวิดีโอ: ใช้ CPU และ GPU น้อยที่สุด\nใช้เทคโนโลยีล่าสุดของเบราว์เซอร์เพื่อให้เฟรมซิงค์กันอยู่เสมอ"
+  },
+  "setting_frameSync_option_0": {
+    "message": "ถอดรหัส"
+  },
+  "setting_frameSync_option_1": {
+    "message": "จอภาพ"
+  },
+  "setting_frameSync_option_2": {
+    "message": "วิดีโอ"
+  },
+  "setting_energySaver_label": {
+    "message": "ประหยัดพลังงานกับวิดีโอภาพนิ่ง"
+  },
+  "setting_energySaver_help": {
+    "message": "จำกัดอัตราเฟรมในวิดีโอที่ภาพ (แทบ) ไม่เคลื่อนไหว\n\nภาพนิ่ง: 1 เฟรมต่อ 5 วินาที\nเคลื่อนไหวเล็กน้อย: 1 เฟรมต่อวินาที"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "เน้นความเร็วโหลดหน้าเว็บ"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "โหลดแสงแอมเบียนท์หลังหน้าเว็บโหลดเสร็จ"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "ปรับปรุงการตอบสนอง YouTube"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "ทำให้หน้าเว็บตอบสนองดีขึ้น"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "การปรับปรุงบางส่วนในหน้า /watch ได้แก่\n- ปรับขนาดและเลื่อนหน้าเว็บได้เร็วขึ้น (เห็นผลชัดที่สุดหลังโหลดความคิดเห็นมากกว่า 100 รายการ)\n- โหลดความคิดเห็นและ/หรือวิดีโอที่เกี่ยวข้องได้เร็วขึ้น\n- ลากไทม์ไลน์ได้ลื่นขึ้น (เห็นผลชัดที่สุดหลังโหลดความคิดเห็นมากกว่า 100 รายการ หรือเมื่อเปิดหน้าต่างแชทสดอยู่)\n- เลื่อนแชทสดได้ลื่นขึ้น (และข้อความใหม่จะเพิ่มเข้าแชทเร็วขึ้น)\n- เลื่อนเพลย์ลิสต์ได้ลื่นขึ้น (เห็นผลชัดที่สุดในเพลย์ลิสต์ที่มีวิดีโอมากกว่า 25 รายการ)\n- ลาก/จัดเรียงวิดีโอในเพลย์ลิสต์ได้ลื่นขึ้น (เห็นผลชัดที่สุดในเพลย์ลิสต์ที่มีวิดีโอมากกว่า 25 รายการ)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "ปรับ debanding ให้เหมาะกับ"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "โหมดผสมแบบปกติเหมาะสำหรับแก้ banding (สีไล่เป็นขั้น) ในโทนสีมืดบนจอ LCD\nแต่บนจอ OLED ควรใช้โหมดผสมแบบ \"โอเวอร์เลย์\" เพื่อคงสีดำสนิทไว้"
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (ปกติ)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (โอเวอร์เลย์)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "ส่วนหัวของหน้าเว็บ"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "เงา: ขนาด"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "เงา: ความทึบ"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "รูปภาพ: ความทึบ"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "พื้นหลัง: ความทึบ"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "มีผลเมื่อเลื่อนลงเท่านั้น"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "เนื้อหาของหน้าเว็บ"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "เงา: ขนาด"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "เงา: ความทึบ"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "เงา: เฉพาะข้อความและปุ่ม"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "ลดการกระตุกของการเลื่อนและวิดีโอ"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "รูปภาพ: ความทึบ"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "พื้นหลังปุ่มและกล่อง: ความทึบ"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "พื้นหลัง: ความเทา"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "ซ่อนทั้งหมดในโหมดโรงภาพยนตร์"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "วิดีโอที่เกี่ยวข้องเป็นรายการเลื่อนได้"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "เลื่อนดูความคิดเห็นได้ลื่นขึ้นด้วย"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "ซ่อนแถบเลื่อน"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "วิดีโอ"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "ขนาด (มุมมองเล็ก)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "ขนาด (โหมดโรงภาพยนตร์)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "ขนาด (เต็มหน้าจอ)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "เงา: ขนาด"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "เงา: ความทึบ"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (นอยส์)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "คลิกเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับ debanding (นอยส์/dithering)\nเคล็ดลับ: เปลี่ยนการตั้งค่า \"คุณภาพ > ปรับ debanding ให้เหมาะกับ\" เป็น \"OLED\" เพื่อคงสีดำสนิทไว้บนจอ OLED"
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "ซิงค์วิดีโอกับแสงแอมเบียนท์"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "หน่วงเฟรมของวิดีโอตามเฟรมไทม์ของแสงแอมเบียนท์\nวิธีนี้ทำให้แสงแอมเบียนท์ซิงค์กับวิดีโออยู่เสมอ\nแต่อาจทำให้ภาพกระตุกและ/หรือเฟรมดรอป"
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "ซิงค์วิดีโอ: เกณฑ์ปิดใช้"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "ปิดใช้เมื่อเฟรมดรอปถึง % นี้"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "วิธีแก้วิดีโอสะดุด"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "ใช้: พลัง CPU และ GPU"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium มีบั๊กที่ทำให้วิดีโอเล่นสะดุดไม่สม่ำเสมอเมื่อจอภาพของคุณ\nมีอัตรารีเฟรชสูงกว่า 60 Hz วิธีแก้นี้ป้องกันอาการสะดุด\nโดยบังคับให้เบราว์เซอร์ทำงานที่อัตรารีเฟรชของจอภาพแทน\nคลิกเครื่องหมายคำถามเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับบั๊กนี้ในเบราว์เซอร์ Chromium"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "วิธีแก้ภาพวิดีโอผิดเพี้ยน"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "ต้องปิดวิธีแก้นี้เพื่อใช้\nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "วิธีแก้นี้ช่วยแก้ภาพผิดเพี้ยน/บั๊กได้หลายอย่าง\nเมื่อวิดีโออยู่ในโอเวอร์เลย์ที่ใช้การเร่งฮาร์ดแวร์ (MPO)\nเช่น สี่เหลี่ยมสีดำ/ขาวที่ขึ้นแบบสุ่ม ภาพกะพริบ หรือวิดีโอถูกบีบ\n\nคลิกเครื่องหมายคำถามเพื่อดูข้อมูลเพิ่มเติมและข้อมูลล่าสุดเกี่ยวกับภาพผิดเพี้ยน/บั๊กเหล่านี้"
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "ลบแถบดำและแถบสี"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "ลบแถบดำ"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "ใช้: พลัง CPU"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "ลบแถบดำด้านข้าง"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "ใช้: พลัง CPU"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "ตรวจจับ: ลบแถบสี"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "ตรวจจับ: ออฟเซ็ต"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "ตรวจจับ: ค่าเฉลี่ยเฟรม"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "จำนวนเฟรมวิดีโอที่ใช้หาค่าเฉลี่ยของขนาดแถบ\nยิ่งใช้เฟรมน้อย การตรวจจับก็ยิ่งเร็ว\nแต่การตรวจจับที่ไม่แม่นยำก็จะเพิ่มขึ้นด้วย"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "ตรวจจับ: เกณฑ์ความแน่นอน"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "ที่ 10% จะลบเฉพาะแถบที่ชัดเจน\nเปอร์เซ็นต์ที่สูงขึ้นจะลบแถบที่มีองค์ประกอบบางอย่างอยู่ด้วยได้\nและเปอร์เซ็นต์ที่สูงขึ้นไปอีกอาจครอบตัดจนเหลือองค์ประกอบทรงสี่เหลี่ยมจัตุรัสตรงกลาง"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "ตรวจจับ: เกณฑ์ความไม่เท่ากัน"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "เปอร์เซ็นต์ที่สูงขึ้นจะตรวจจับแถบที่ไม่เท่ากันมากขึ้นได้\nตัวอย่าง: แถบไม่เท่ากันเมื่อแถบบนเล็กกว่าแถบล่าง\nแต่เปอร์เซ็นต์ที่สูงก็เพิ่มความเสี่ยงที่วัตถุหรือเส้นตรงจะถูกมองเป็นแถบด้วย"
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "แถบ: ขนาด"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "แถบด้านข้าง: ขนาด"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "รีเซ็ตแถบในวิดีโอถัดไป"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "ขยายวิดีโอเต็มส่วนแถบที่ลบ"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "ฟิลเตอร์"
+  },
+  "setting_brightness_label": {
+    "message": "ความสว่าง"
+  },
+  "setting_contrast_label": {
+    "message": "คอนทราสต์"
+  },
+  "setting_vibrance_label": {
+    "message": "สี"
+  },
+  "setting_saturation_label": {
+    "message": "ความอิ่มตัวของสี"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "ฟิลเตอร์ HDR"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "ความสว่าง"
+  },
+  "setting_hdrContrast_label": {
+    "message": "คอนทราสต์"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "ความอิ่มตัวของสี"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "ทิศทาง"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "บน"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "ขวา"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "ล่าง"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "ซ้าย"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "แสงแอมเบียนท์"
+  },
+  "setting_blur2_label": {
+    "message": "เบลอ"
+  },
+  "setting_blur2_description": {
+    "message": "ใช้: หน่วยความจำ GPU"
+  },
+  "setting_edge_label": {
+    "message": "ขนาดขอบ"
+  },
+  "setting_edge_description": {
+    "message": "ดูการเปลี่ยนแปลงให้ชัดขึ้น: ปรับเบลอเป็น 0%"
+  },
+  "setting_spread_label": {
+    "message": "การกระจาย"
+  },
+  "setting_spread_description": {
+    "message": "ใช้: พลัง GPU"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "การกระจาย: จุดเริ่มเฟด"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "การกระจาย: เส้นโค้งเฟด"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "ดูการเปลี่ยนแปลงให้ชัดขึ้น: ปรับเบลอเป็น 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (นอยส์)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "คลิกเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับ debanding (นอยส์/dithering)\nเคล็ดลับ: เปลี่ยนการตั้งค่า \"คุณภาพ > ปรับ debanding ให้เหมาะกับ\" เป็น \"OLED\" เพื่อคงสีดำสนิทไว้บนจอ OLED"
+  },
+  "setting_frameFading_label": {
+    "message": "ระยะเวลาเฟดอิน"
+  },
+  "setting_frameFading_description": {
+    "message": "ใช้: หน่วยความจำ GPU"
+  },
+  "setting_frameFading_help": {
+    "message": "เฟดระหว่างการเปลี่ยนแปลงของแสงแอมเบียนท์"
+  },
+  "setting_flickerReduction_label": {
+    "message": "ลดการกะพริบ"
+  },
+  "setting_flickerReduction_help": {
+    "message": "ลดการกะพริบโดยจำกัดความเร็วในการเปลี่ยนความสว่างของแสงแอมเบียนท์"
+  },
+  "setting_frameBlending_label": {
+    "message": "ภาพลื่นไหล (frame blending)"
+  },
+  "setting_frameBlending_description": {
+    "message": "ใช้: พลัง GPU ใช้ร่วมกับ \"ซิงค์วิดีโอ\" ได้ด้วย"
+  },
+  "setting_frameBlending_help": {
+    "message": "คลิกเพื่อดูข้อมูลเพิ่มเติมเกี่ยวกับ frame blending"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "ภาพลื่นไหล: ความแรง"
+  },
+  "setting_fixedPosition_label": {
+    "message": "ตำแหน่งคงที่"
+  },
+  "setting_fixedPosition_description": {
+    "message": "ไม่ขึ้นกับตำแหน่งการเลื่อนหน้าเว็บ"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "โหมดมุมมอง"
+  },
+  "setting_enableInViews_label": {
+    "message": "เปิดใช้ในเลย์เอาต์"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "ทั้งหมด"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "เล็ก"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "เล็กและโรงภาพยนตร์"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "โรงภาพยนตร์"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "โรงภาพยนตร์และเต็มหน้าจอ"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "เต็มหน้าจอ"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "การแสดงภาพซ้อนภาพ"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "วิดีโอที่ฝัง"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "วิดีโอ VR/360"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "ขณะใช้แบตเตอรี่"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "เมื่ออุปกรณ์ใช้ไฟจากแบตเตอรี่ (ไม่ได้ชาร์จ)"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "ทั่วไป"
+  },
+  "setting_theme_label": {
+    "message": "ธีมของแอป"
+  },
+  "setting_theme_option_m1": {
+    "message": "สว่าง"
+  },
+  "setting_theme_option_0": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "setting_theme_option_1": {
+    "message": "มืด"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "ธีมของแอป (เต็มหน้าจอ)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "สว่าง"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "ค่าเริ่มต้น"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "มืด"
+  },
+  "setting_enabled_label": {
+    "message": "เปิดใช้"
+  },
+  "setting_webGL_disabled": {
+    "message": "คุณปิด WebGL ในเบราว์เซอร์ไว้"
+  },
+  "setting_frameSync_value_0": {
+    "message": "อัตราเฟรมที่ถอดรหัส"
+  },
+  "setting_frameSync_value_1": {
+    "message": "อัตราเฟรมจอภาพ"
+  },
+  "setting_frameSync_value_2": {
+    "message": "อัตราเฟรมวิดีโอ"
+  },
+  "value_off": {
+    "message": "ปิด"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ วินาที",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 เฟรม"
+  },
+  "value_frames": {
+    "message": "$VALUE$ เฟรม",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "fps สูงสุด"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "ใหม่"
+  },
+  "badge_experimental": {
+    "message": "ทดลอง"
+  },
+  "menu_aria_label": {
+    "message": "เมนูการตั้งค่าแสงแอมเบียนท์"
+  },
+  "menu_button_tooltip": {
+    "message": "การตั้งค่าแสงแอมเบียนท์"
+  },
+  "menu_button_loading_paused": {
+    "message": "หยุดโหลดเมนูแสงแอมเบียนท์ชั่วคราว"
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "หยุดโหลดแสงแอมเบียนท์และเมนูชั่วคราว"
+  },
+  "menu_button_loading_waiting": {
+    "message": "รอให้วิดีโอและหน้าเว็บโหลดเสร็จก่อน..."
+  },
+  "menu_button_load_failed": {
+    "message": "โหลดแสงแอมเบียนท์ไม่สำเร็จ:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "แสงแอมเบียนท์อัปเดตแล้วและมีการตั้งค่าใหม่\nคลิกเพื่อดูว่ามีอะไรใหม่"
+  },
+  "menu_updates_title": {
+    "message": "การเปลี่ยนแปลงในเวอร์ชัน $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "คลิกเพื่อปิด"
+  },
+  "menu_warning_close": {
+    "message": "ปิดคำเตือน"
+  },
+  "menu_troubleshoot_link": {
+    "message": "แก้ปัญหาประสิทธิภาพ"
+  },
+  "menu_import_export_tooltip": {
+    "message": "วิธีส่งออกหรือนำเข้าการตั้งค่า:\n1. คลิกไอคอนส่วนขยายเพื่อเปิดตัวเลือก\n2. เลื่อนลงไปที่ \"นำเข้า / ส่งออกการตั้งค่า\""
+  },
+  "menu_reset_all": {
+    "message": "รีเซ็ตการตั้งค่าทั้งหมด"
+  },
+  "menu_reset_confirm": {
+    "message": "คุณแน่ใจไหมว่าต้องการรีเซ็ตการตั้งค่าทั้งหมดและโหลดหน้าดูวิดีโอซ้ำ"
+  },
+  "menu_feedback_link": {
+    "message": "ส่งความคิดเห็นหรือให้คะแนน"
+  },
+  "donate_title": {
+    "message": "บริจาคสนับสนุนผู้พัฒนา"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "คลิกที่นี่แล้วกดปุ่มเพื่อเปลี่ยนปุ่มลัด\n(หรือกดปุ่ม Backspace, Delete หรือ Escape เพื่อปิดปุ่มลัดนี้)"
+  },
+  "menu_more_info": {
+    "message": "คลิกเพื่อดูข้อมูลเพิ่มเติม"
+  },
+  "menu_setting_unavailable": {
+    "message": "การตั้งค่านี้ใช้ไม่ได้"
+  },
+  "menu_right_click_reset": {
+    "message": "คลิกขวาเพื่อรีเซ็ต"
+  },
+  "menu_option_set_to": {
+    "message": "ตั้งเป็น $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "ควบคุมโดยการตั้งค่า \"$SETTING$\"\nหากปรับการตั้งค่านี้เอง \"$SETTING$\" จะถูกปิด",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "ตรวจพบว่าวิดีโอเป็นภาพนิ่ง\nจำกัดอัตราเฟรมไว้ที่ 0.2 fps\n\nจำกัดโดยการตั้งค่าขั้นสูง:\nคุณภาพ > ประหยัดพลังงานกับวิดีโอภาพนิ่ง"
+  },
+  "menu_info_small_movements": {
+    "message": "ตรวจพบเพียงการเคลื่อนไหวเล็กน้อยในวิดีโอ\nจำกัดอัตราเฟรมไว้ที่ 1 fps\n\nจำกัดโดยการตั้งค่าขั้นสูง:\nคุณภาพ > ประหยัดพลังงานกับวิดีโอภาพนิ่ง"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "และตัวเรนเดอร์ WebGL เคยล้มเหลวเมื่อ $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "โหลดไม่สำเร็จเมื่อ $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "ตรวจสอบการตั้งค่าการเร่งฮาร์ดแวร์ (การเร่งกราฟิก) และ WebGL ในเบราว์เซอร์ หรือคลิกลิงก์ \"แก้ปัญหาประสิทธิภาพ\" ที่ด้านบนของเมนูนี้เพื่อแก้ปัญหานี้"
+  },
+  "menu_webgl_reenable_note": {
+    "message": "หมายเหตุ: คุณเปิดการตั้งค่านี้อีกครั้งเพื่อลองใหม่ได้ หากตัวเรนเดอร์ WebGL ล้มเหลวอีก ระบบจะอัปเดตเวลาที่ล้มเหลว"
+  },
+  "warning_error_occurred": {
+    "message": "เกิดข้อผิดพลาด:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "โหลดไม่สำเร็จ\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "โหลดการตั้งค่าเดิมของคุณไม่ได้ รีเฟรชหน้าเว็บเพื่อลองอีกครั้ง\nปัญหานี้อาจเกิดขึ้นหลังจากคุณอัปเดตส่วนขยาย\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "โหลดการตั้งค่าเดิมของคุณไม่ได้ พื้นที่เก็บข้อมูลส่วนขยายของเบราว์เซอร์เสียหาย\nกู้คืนพื้นที่เก็บข้อมูลของเบราว์เซอร์ แล้วโหลดส่วนขยายซ้ำ\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "การโหลดการตั้งค่าเดิมของคุณใช้เวลานานกว่า 5 วินาที\nหากนี่เป็นคำเตือนครั้งแรกและคำเตือนไม่หายไป ส่วนขยายอาจเพิ่งอัปเดต\nคุณโหลดหน้าเว็บซ้ำเพื่อให้การอัปเดตเสร็จสมบูรณ์ได้\n\nแต่หากเกิดขึ้นบ่อย สาเหตุที่เป็นไปได้มีดังนี้\n- ส่วนขยายอื่นบล็อกการทำงานของโค้ดในหน้าเว็บนี้เป็นเวลานาน\n  ลองปิดส่วนขยายอื่นๆ ชั่วคราวเพื่อหาว่าเป็นส่วนขยายใด\n- หากคอมพิวเตอร์ของคุณช้ามากหรือค้างบ่อยในแอปพลิเคชันอื่นด้วย\n  อาจมีปัญหาที่ฮาร์ดแวร์ ซึ่งน่าจะเป็นหน่วยความจำ (DDR)"
+  },
+  "warning_save_failed_too_often": {
+    "message": "บันทึกการเปลี่ยนแปลงไม่ได้เพราะการตั้งค่าเปลี่ยนบ่อยเกินไป\nโปรดรอสักครู่..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "บันทึกการเปลี่ยนแปลงไม่ได้เพราะส่วนขยายอัปเดตแล้ว\nรีเฟรชหน้าเว็บเพื่อโหลดส่วนขยายที่อัปเดตแล้ว"
+  },
+  "warning_resource_failed": {
+    "message": "โหลดทรัพยากรไม่สำเร็จ โหลดหน้าเว็บซ้ำเพื่อลองอีกครั้ง\nปัญหานี้อาจเกิดขึ้นหลังจากคุณอัปเดตส่วนขยาย\n\nหรือหากเกิดขึ้นบ่อย ให้ดูข้อผิดพลาดในแผงคอนโซล JavaScript ของ DevTools ในเบราว์เซอร์\nเคล็ดลับ: มองหาข้อผิดพลาดเกี่ยวกับ URL เหล่านี้: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "โหลดส่วนขยายในหน้าเว็บนี้ไม่สำเร็จ เพราะส่วนขยายถูกอัปเดต โหลดซ้ำ หรือถอนการติดตั้ง\nโหลดหน้าเว็บซ้ำเพื่อโหลดส่วนขยายอีกครั้ง"
+  },
+  "warning_drm": {
+    "message": "แสดงแสงแอมเบียนท์ไม่ได้เพราะ YouTube ใช้การป้องกัน DRM กับวิดีโอนี้"
+  },
+  "warning_vr": {
+    "message": "แสงแอมเบียนท์ไม่รองรับวิดีโอ VR"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "ซิงค์วิดีโอกับแสงแอมเบียนท์ไม่ได้ ไม่พบองค์ประกอบ html5-video-container ในหน้าเว็บ สาเหตุน่าจะมาจากการอัปเดตดีไซน์ของ YouTube ปัญหานี้น่าจะได้รับการแก้ไขในเวอร์ชันใหม่เร็วๆ นี้"
+  },
+  "warning_draw_failed_security": {
+    "message": "แสดงแสงแอมเบียนท์ไม่สำเร็จ\n\nการรีเฟรชอาจช่วยได้ แต่เป็นไปได้มากที่สุดว่าเบราว์เซอร์ของคุณไม่อนุญาตให้แสงแอมเบียนท์อ่านพิกเซลของวิดีโอ YouTube รายการนี้ คุณน่าจะดูวิดีโอ YouTube อื่นๆ ได้โดยไม่พบปัญหานี้"
+  },
+  "warning_draw_failed": {
+    "message": "แสดงแสงแอมเบียนท์ไม่สำเร็จ\n\nการรีเฟรชหน้าเว็บอาจช่วยได้ หากไม่ได้ผล อาจมีปัญหาเฉพาะกับวิดีโอ YouTube รายการนี้ หรือการค้นหาข้อความแสดงข้อผิดพลาดด้านล่างอาจช่วยได้\n\nข้อผิดพลาด: $NAME$\nสาเหตุ: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "ตรวจจับสถานะการชาร์จแบตเตอรี่ไม่สำเร็จ จึงปิดแสงแอมเบียนท์ขณะใช้แบตเตอรี่ไม่ได้\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "เบราว์เซอร์เตือนว่าอุปกรณ์นี้ทำงานช้า หากคุณมีการ์ดแสดงผล โปรดเปิดการเร่งฮาร์ดแวร์ (การเร่งกราฟิก) ในเบราว์เซอร์\n(ลดการตั้งค่าความละเอียดลงเหลือ 25% แล้วเพื่อประสิทธิภาพที่ดีขึ้น)"
+  },
+  "warning_out_of_memory": {
+    "message": "แสดงแสงแอมเบียนท์หรือตรวจจับแถบดำไม่สำเร็จเพราะหน่วยความจำของการ์ดแสดงผลเต็ม เพิ่มหน่วยความจำว่างของการ์ดแล้วรีเฟรชหน้าเว็บเพื่อลองอีกครั้ง\n\nข้อความแสดงข้อผิดพลาดโดยละเอียด: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "บันทึกการตั้งค่าลงในพื้นที่เก็บข้อมูลของเบราว์เซอร์ไม่สำเร็จ เพราะดิสก์/ไดรฟ์ของคุณไม่มีพื้นที่ว่าง โปรดเพิ่มพื้นที่ว่างในดิสก์/ไดรฟ์\n\nข้อความแสดงข้อผิดพลาดโดยละเอียด: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "บันทึกข้อมูลลงในไฟล์ไม่สำเร็จ เพราะดิสก์/ไดรฟ์ของคุณไม่มีพื้นที่ว่าง โปรดเพิ่มพื้นที่ว่างในดิสก์/ไดรฟ์\n\nข้อความแสดงข้อผิดพลาดโดยละเอียด: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "กู้คืนตัวเรนเดอร์หลังจาก GPU ขัดข้องไม่สำเร็จ"
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "กู้คืนตัวเรนเดอร์หลังจาก GPU ขัดข้องไม่สำเร็จ 3 ครั้ง"
+  },
+  "warning_webgl_restore_failed": {
+    "message": "กู้คืนตัวเรนเดอร์ WebGL หลังจาก GPU ขัดข้องไม่สำเร็จ"
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "กู้คืนตัวเรนเดอร์ WebGL หลังจาก GPU ขัดข้องไม่สำเร็จ 3 ครั้ง"
+  },
+  "warning_webgl_change_failed": {
+    "message": "เปลี่ยนตัวเรนเดอร์ WebGL ไม่สำเร็จเพราะ GPU ขัดข้อง"
+  },
+  "warning_webgl_create_failed": {
+    "message": "สร้างตัวเรนเดอร์ WebGL ไม่สำเร็จเพราะ GPU ขัดข้อง"
+  },
+  "warning_no_gpu_available": {
+    "message": "เบราว์เซอร์ใช้ GPU ของคุณไม่ได้ คุณปิดใช้ GPU ปิดการเร่งฮาร์ดแวร์ หรือ GPU ขัดข้องหรือเปล่า"
+  },
+  "warning_bar_detection_failed": {
+    "message": "ตรวจจับแถบดำ/แถบสีไม่สำเร็จ"
+  },
+  "warning_crash_tips": {
+    "message": "โหลดหน้าเว็บซ้ำเพื่อลองอีกครั้ง หรือรีสตาร์ทเบราว์เซอร์\n\nสาเหตุที่เป็นไปได้:\n- แอปพลิเคชันอื่นใช้หน่วยความจำของ GPU จนเต็ม\n- คุณเปิดหน้าเว็บ YouTube ให้แสดงพร้อมกันมากเกินไป GPU ของคุณเรนเดอร์แสงแอมเบียนท์พร้อมกันได้ในจำนวนจำกัด\n- คุณเปลี่ยนการตั้งค่าเป็นค่าที่ GPU ของคุณไม่รองรับ ยกเลิกการเปลี่ยนแปลงล่าสุดแล้วรีเฟรชหน้าเว็บ หรือรีเซ็ตการตั้งค่าทั้งหมดด้วยปุ่มรีเซ็ตที่ด้านขวาบน"
+  },
+  "warning_crash_tips_webgl": {
+    "message": "อีกวิธีแก้ที่อาจช่วยได้คือปิดการตั้งค่า \"คุณภาพ\" > \"ตัวเรนเดอร์ WebGL\" (เป็นการตั้งค่าขั้นสูง) แต่หากปิด โปรดทราบว่าตัวเรนเดอร์รุ่นเก่าใช้พลังงานมากกว่า"
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "เนื่องจากการสลับธีมครั้งก่อนล้มเหลว การสลับเป็นธีมสว่างโดยอัตโนมัติจึงถูกปิดไว้ 10 วินาทีเพื่อป้องกันไม่ให้หน้าเว็บรีเฟรชซ้ำๆ"
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "เนื่องจากการสลับธีมครั้งก่อนล้มเหลว การสลับเป็นธีมมืดโดยอัตโนมัติจึงถูกปิดไว้ 10 วินาทีเพื่อป้องกันไม่ให้หน้าเว็บรีเฟรชซ้ำๆ"
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "สลับธีมของหน้าเว็บจากธีมมืดเป็นธีมสว่างไม่สำเร็จ"
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "สลับธีมของหน้าเว็บจากธีมสว่างเป็นธีมมืดไม่สำเร็จ"
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "สลับธีมของหน้าเว็บจากธีมมืดเป็นธีมมืดไม่สำเร็จ"
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "สลับธีมของหน้าเว็บจากธีมสว่างเป็นธีมสว่างไม่สำเร็จ"
+  },
+  "warning_theme_toggle_tip": {
+    "message": "หากยังล้มเหลวอยู่ ให้ตั้งการตั้งค่า \"ธีมของแอป\" เป็น \"ค่าเริ่มต้น\" เพื่อปิดการสลับธีมอัตโนมัติอย่างถาวร\n(และโปรดแจ้งผู้พัฒนาผ่านแบบฟอร์มความคิดเห็นว่าการสลับล้มเหลว เพื่อให้แก้ไขได้ในส่วนขยายเวอร์ชันถัดไป)"
+  },
+  "options_title": {
+    "message": "การตั้งค่า Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "เข้าถึงการตั้งค่าได้จากวิดีโอเพลเยอร์:"
+  },
+  "options_no_button_title": {
+    "message": "ฉันไม่เห็นปุ่มการตั้งค่า"
+  },
+  "options_no_button_refresh": {
+    "message": "โปรดรีเฟรชหน้าเว็บในเบราว์เซอร์"
+  },
+  "options_no_button_report": {
+    "message": "หากรีเฟรชแล้วยังไม่เห็นปุ่มการตั้งค่า คุณเปิดคอนโซลของเบราว์เซอร์ (กด F12) เพื่อค้นหาข้อผิดพลาดหรือคำเตือน แล้วรายงานได้โดย\n<issue>สร้าง issue</issue> หรือ <form>กรอกแบบฟอร์มความคิดเห็น</form>"
+  },
+  "options_performance_title": {
+    "message": "แก้ปัญหาประสิทธิภาพ"
+  },
+  "options_performance_text": {
+    "message": "ทำตาม<guide>คู่มือแก้ปัญหา</guide>เพื่อแก้ปัญหาประสิทธิภาพ"
+  },
+  "options_support_title": {
+    "message": "สนับสนุนผู้พัฒนา"
+  },
+  "options_import_export_title": {
+    "message": "นำเข้า / ส่งออกการตั้งค่า"
+  },
+  "options_file_storage_title": {
+    "message": "พื้นที่เก็บข้อมูลแบบไฟล์"
+  },
+  "options_export_file": {
+    "message": "ส่งออกเป็นไฟล์"
+  },
+  "options_import_file": {
+    "message": "นำเข้าจากไฟล์"
+  },
+  "options_cloud_storage_title": {
+    "message": "พื้นที่เก็บข้อมูลระบบคลาวด์ (บัญชีเบราว์เซอร์ของคุณ)"
+  },
+  "options_export_cloud": {
+    "message": "ส่งออกไปยังคลาวด์"
+  },
+  "options_import_cloud": {
+    "message": "นำเข้าจากคลาวด์"
+  },
+  "options_last_cloud_export": {
+    "message": "ส่งออกไปยังพื้นที่เก็บข้อมูลระบบคลาวด์ครั้งล่าสุดเมื่อ $DATE$ เวลา $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "นำเข้าการตั้งค่า $COUNT$ รายการจากไฟล์แล้ว\n(รีเฟรชแท็บ YouTube ที่เปิดอยู่เพื่อใช้การตั้งค่าใหม่)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "นำเข้าการตั้งค่า $COUNT$ รายการจากพื้นที่เก็บข้อมูลระบบคลาวด์แล้ว\n(รีเฟรชแท็บ YouTube ที่เปิดอยู่เพื่อใช้การตั้งค่าใหม่)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "มีคำเตือน $COUNT$ รายการ:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "ส่งออกการตั้งค่า $COUNT$ รายการเป็นไฟล์แล้ว",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "ส่งออกการตั้งค่า $COUNT$ รายการไปยังพื้นที่เก็บข้อมูลระบบคลาวด์แล้ว",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "ดูการตั้งค่าที่นำเข้า (คลิกเพื่อดู)\nหมายเหตุ: การตั้งค่า blur จะถูกแปลงเป็น blur2 ภายในระบบ"
+  },
+  "options_export_details_title": {
+    "message": "ดูการตั้งค่าที่ส่งออก (คลิกเพื่อดู)"
+  },
+  "options_import_failed": {
+    "message": "นำเข้าการตั้งค่าไม่สำเร็จ:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "ส่งออกการตั้งค่าไม่สำเร็จ:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "ไม่พบการตั้งค่าที่จะนำเข้า"
+  },
+  "options_export_nothing": {
+    "message": "ไม่มีอะไรให้ส่งออก การตั้งค่าทั้งหมดยังเป็นค่าเริ่มต้น"
+  },
+  "options_import_popup_unsupported": {
+    "message": "อ่านไฟล์ที่เลือกในป๊อปอัปตัวเลือกของเบราว์เซอร์นี้ไม่ได้ โปรดลองอีกครั้งในหน้าตัวเลือกนี้แทน"
+  },
+  "options_import_skipped_unknown": {
+    "message": "ข้าม \"$NAME$\": $VALUE$ การตั้งค่านี้อาจถูกนำออกหรือย้ายไปใช้ชื่ออื่นหลังการอัปเดต",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "ข้าม \"$NAME$\": $VALUE$ ไม่ใช่ค่าบูลีน",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "ข้าม \"$NAME$\": $VALUE$ ไม่ใช่ตัวเลข",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "ปัดลง \"$NAME$\": $VALUE$ ไม่ตรงตามขั้นละ $STEP$ นับจาก $MIN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "ปรับค่า \"$NAME$\": $VALUE$ ต่ำกว่าค่าต่ำสุด $MIN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "ปรับค่า \"$NAME$\": $VALUE$ สูงกว่าค่าสูงสุด $MAX$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "หากการดาวน์โหลดอัตโนมัติถูกบล็อก:\n1. คลิกขวาที่ลิงก์นี้\n2. คลิก \"บันทึกลิงก์เป็น...\""
+  },
+  "options_crash_title": {
+    "message": "รายงานข้อขัดข้องและความเป็นส่วนตัว"
+  },
+  "options_crash_intro": {
+    "message": "รายงานข้อขัดข้องมีเฉพาะข้อมูลที่ไม่ระบุตัวตนและจะถูกลบหลังจาก 30 วัน อย่างไรก็ตาม ข้อมูลที่ไม่ระบุตัวตนก็ยังเป็นข้อมูลของคุณ คุณจึงควบคุมได้ว่ารายงานจะมีข้อมูลใดบ้างผ่านการตั้งค่าด้านล่าง"
+  },
+  "options_crash_allowed_title": {
+    "message": "อนุญาตให้รายงานข้อขัดข้องมีข้อมูลต่อไปนี้:"
+  },
+  "options_crash_video": {
+    "message": "URL และรหัสวิดีโอที่กำลังดูอยู่ขณะเกิดข้อขัดข้อง"
+  },
+  "options_crash_technical": {
+    "message": "ข้อมูลทางเทคนิคที่ไม่ระบุตัวตน"
+  },
+  "options_crash_technical_toggle": {
+    "message": "แสดงรายการข้อมูลทางเทคนิค"
+  },
+  "options_crash_technical_browser": {
+    "message": "เวอร์ชันของเบราว์เซอร์"
+  },
+  "options_crash_technical_os": {
+    "message": "เวอร์ชันของระบบปฏิบัติการ"
+  },
+  "options_crash_technical_display": {
+    "message": "ความสามารถของจอภาพ"
+  },
+  "options_crash_technical_player": {
+    "message": "สถานะของวิดีโอเพลเยอร์ <note>(ไม่มีรหัสหรือชื่อวิดีโอ)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "สถานะเลย์เอาต์ของ YouTube <note>(ไม่มีข้อมูลบัญชี YouTube ของคุณ)</note>"
+  },
+  "options_crash_state": {
+    "message": "สถานะของแสงแอมเบียนท์และข้อมูลข้อผิดพลาด"
+  },
+  "options_crash_none": {
+    "message": "จะไม่มีการส่งรายงานข้อขัดข้องเมื่อยกเลิกการเลือกช่องทำเครื่องหมายทั้งหมด"
+  },
+  "options_privacy_policy": {
+    "message": "นโยบายความเป็นส่วนตัว"
+  },
+  "options_crash_changed_too_often": {
+    "message": "ตัวเลือกรายงานข้อขัดข้องเปลี่ยนบ่อยเกินไป โปรดรอสักครู่"
+  },
+  "options_sync_warning": {
+    "message": "ซิงค์การเปลี่ยนแปลงตัวเลือกรายงานข้อขัดข้องไปยังหน้า YouTube ที่เปิดอยู่แล้วไม่ได้ โปรดรีเฟรชหน้า YouTube ที่เปิดอยู่หลังจากเปลี่ยนตัวเลือก"
+  }
+}

@@ -1,0 +1,85 @@
+Deze extensie omringt YouTube-video's met ambient light in je browser. Geen extra hardware nodig zoals ledstrips of slimme lampen zoals ambilight, het zit allemaal in je browser!
+
+
+Vereiste:
+
+Een grafische kaart met een score van minimaal 5000 punten in de PassMark G3D Mark-benchmark wordt aanbevolen.
+Bekijk hier de score van je grafische kaart: https://www.videocardbenchmark.net/gpu_list.php
+Met een score lager dan 5000 werkt de extensie nog steeds, maar de YouTube-videopagina wordt dan waarschijnlijk traag en/of gaat haperen.
+
+
+Functies:
+
+1. Ambient light
+- Vervaging
+- Spreiding
+
+2. Zwarte balken
+- Zwarte balken verwijderen
+- Zwarte zijbalken verwijderen
+- Ook gekleurde balken verwijderen
+- Video vullen tot het scherm
+
+3. Video
+- Grootte (schalen/zoomen)
+- Schaduw
+
+4. Inhoud van de videopagina
+- Schaduw
+- Verbergen als er naar boven is gescrold
+- Verbergen in theatermodus
+- Scrolbalk verbergen
+
+5. Kwaliteit
+- Synchronisatie (Energie, Gebalanceerd, Hoog, Perfect)
+
+6. Algemeen
+- Overschakelen naar het lichte thema als het is uitgeschakeld
+- Ingeschakeld/Uitgeschakeld
+
+
+Geavanceerde functies:
+1. Ambient light
+- Rand grootte
+- Fade begin
+- Fade curve
+- Debanding (ruis/dithering)
+
+2. Richtingen
+- Boven, rechts, onder, links
+
+3. Filters
+- Helderheid
+- Contrast
+- Verzadiging
+
+4. Zwarte balken
+- Zwarte balken detectie verschuiving
+- Zwarte balken grootte (handmatige bediening)
+- Zwarte balken resetten bij volgende video
+
+5. Inhoud van de videopagina
+- Schaduw alleen op tekst en knoppen
+- Afbeeldingen transparantie
+
+6. Kwaliteit
+- Framerate weergeven
+- Framerate limiet (per seconde)
+- Video synchroniseren met ambient light
+- Vloeiende beweging (frame blending)
+
+7. Algemeen
+- Inschakelen in volledig scherm
+
+
+Bijdragen
+
+Je kunt de broncode bekijken en bijdragen aan dit opensourceproject op https://github.com/WesselKroos/youtube-ambilight
+
+
+Privacy & Beveiliging
+
+Deze extensie werkt alleen op tabbladen die beginnen met de url https://www.youtube.com. De extensie activeert het ambient light-effect alleen op de /watch-pagina van YouTube
+
+De enige verzoeken die worden verzonden zijn crashrapporten naar Sentry.io. Er worden geen andere verzoeken naar een webserver, website of api verzonden. 
+Daarbij houdt de extensie rekening met je Do Not Track-voorkeur. Ga voor meer informatie over Do Not Track naar https://allaboutdnt.com

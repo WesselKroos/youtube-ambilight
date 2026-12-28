@@ -1,7 +1,8 @@
+import { t } from './i18n';
+import { getWebGLWarning } from './warnings';
 import { AmbientlightError } from './errors/ambient-light-error';
 import { wrapErrorHandler } from './errors/generic';
 import {
-  canvasWebGLCrashTips,
   ctxOptions,
   networkStateToString,
   readyStateToString,
@@ -144,9 +145,7 @@ export class WebGLContext {
   }
 
   setWebGLWarning(action = 'restore') {
-    this.setWarning(
-      `Failed to ${action} the WebGL renderer from a GPU crash.${canvasWebGLCrashTips}`,
-    );
+    this.setWarning(getWebGLWarning(action));
   }
 
   webglcontextcreationerrors = [];
@@ -194,7 +193,7 @@ export class WebGLContext {
             ) ?? false;
 
           throw new AmbientlightError(
-            `${noGPUAvailable ? 'Your browser is unable to use your GPU. Have you disabled your GPU, disabled hardware acceleration or has your GPU crashed? ' : ''}WebGLContext creation failed: ${lastErrorMessage}`,
+            `${noGPUAvailable ? `${t('warning_no_gpu_available')} ` : ''}WebGLContext creation failed: ${lastErrorMessage}`,
             errors,
             noGPUAvailable,
           );

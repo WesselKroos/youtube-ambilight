@@ -1,0 +1,85 @@
+Diese Erweiterung umgibt YouTube-Videos in deinem Browser mit Umgebungslicht. Du brauchst keine zusätzliche Hardware wie Lichtleisten oder smarte Lampen wie Ambilight, alles passiert direkt in deinem Browser!
+
+
+Voraussetzung:
+
+Empfohlen wird eine Grafikkarte mit mindestens 5000 Punkten im Benchmark PassMark G3D Mark.
+Die Punktzahl deiner Grafikkarte findest du hier: https://www.videocardbenchmark.net/gpu_list.php
+Mit weniger als 5000 Punkten funktioniert die Erweiterung trotzdem, aber die YouTube-Wiedergabeseite wird dann wahrscheinlich langsam sein und/oder ruckeln.
+
+
+Funktionen:
+
+1. Umgebungslicht
+- Unschärfe
+- Ausbreitung
+
+2. Schwarze Balken
+- Schwarze Balken entfernen
+- Schwarze Seitenbalken entfernen
+- Auch farbige Balken entfernen
+- Bildschirm mit Video füllen
+
+3. Video
+- Größe (Skalierung/Zoom)
+- Schatten
+
+4. Inhalt der Wiedergabeseite
+- Schatten
+- Ausblenden, wenn ganz nach oben gescrollt wurde
+- Im Kinomodus ausblenden
+- Scrollleiste ausblenden
+
+5. Qualität
+- Synchronisierung (Energie, Ausgewogen, Hoch, Perfekt)
+
+6. Allgemein
+- Zum hellen Design wechseln, wenn ausgeschaltet
+- Aktiviert/Deaktiviert
+
+
+Erweiterte Funktionen:
+1. Umgebungslicht
+- Randgröße
+- Ausbreitung: Ausblendbeginn
+- Ausbreitung: Ausblendkurve
+- Debanding (Rauschen/Dithering)
+
+2. Richtungen
+- Oben, rechts, unten, links
+
+3. Filter
+- Helligkeit
+- Kontrast
+- Sättigung
+
+4. Schwarze Balken
+- Versatz der Erkennung schwarzer Balken
+- Größe der schwarzen Balken (manuelle Steuerung)
+- Schwarze Balken beim nächsten Video zurücksetzen
+
+5. Inhalt der Wiedergabeseite
+- Schatten nur bei Text & Buttons
+- Transparenz von Bildern
+
+6. Qualität
+- Bildrate anzeigen
+- Bildratenlimit (pro Sekunde)
+- Video mit Umgebungslicht synchronisieren
+- Flüssige Bewegung (Frame Blending)
+
+7. Allgemein
+- Im Vollbild aktivieren
+
+
+Mitwirken
+
+Du kannst den Quellcode ansehen und zu diesem Open-Source-Projekt beitragen: https://github.com/WesselKroos/youtube-ambilight
+
+
+Datenschutz & Sicherheit
+
+Diese Erweiterung läuft nur in Tabs, deren URL mit https://www.youtube.com beginnt. Das Umgebungslicht wird nur auf der /watch-Seite von YouTube aktiviert
+
+Die einzigen gesendeten Anfragen sind Absturzberichte an Sentry.io. Es werden keine weiteren Anfragen an Webserver, Websites oder APIs gesendet.
+Dabei berücksichtigt die Erweiterung deine Do-Not-Track-Einstellung. Weitere Informationen zu Do Not Track findest du unter https://allaboutdnt.com

@@ -1,0 +1,85 @@
+Tiện ích này bao quanh video YouTube bằng ánh sáng xung quanh ngay trong trình duyệt của bạn. Không cần thêm phần cứng như dải đèn LED hay đèn thông minh kiểu ambilight, mọi thứ đều nằm trong trình duyệt!
+
+
+Yêu cầu:
+
+Nên dùng card đồ hoạ đạt ít nhất 5000 điểm trong bài đo PassMark G3D Mark.
+Xem điểm card đồ hoạ của bạn tại đây: https://www.videocardbenchmark.net/gpu_list.php
+Với điểm thấp hơn 5000, tiện ích vẫn hoạt động nhưng trang video YouTube nhiều khả năng sẽ chậm và/hoặc khựng hình.
+
+
+Tính năng:
+
+1. Ánh sáng xung quanh
+- Làm mờ
+- Lan toả
+
+2. Thanh đen
+- Xoá thanh đen
+- Xoá thanh đen hai bên
+- Xoá cả thanh màu
+- Phóng video lấp đầy màn hình
+
+3. Video
+- Kích thước (tỷ lệ/thu phóng)
+- Bóng đổ
+
+4. Nội dung trang video
+- Bóng đổ
+- Ẩn khi cuộn lên đầu trang
+- Ẩn ở chế độ rạp chiếu phim
+- Ẩn thanh cuộn
+
+5. Chất lượng
+- Đồng bộ hoá (Tiết kiệm điện, Cân bằng, Cao, Hoàn hảo)
+
+6. Chung
+- Chuyển sang giao diện sáng khi tắt
+- Bật/Tắt
+
+
+Tính năng nâng cao:
+1. Ánh sáng xung quanh
+- Viền: kích thước
+- Lan toả: bắt đầu mờ dần
+- Lan toả: đường cong mờ dần
+- Debanding (nhiễu/dithering)
+
+2. Hướng
+- Trên, phải, dưới, trái
+
+3. Bộ lọc
+- Độ sáng
+- Độ tương phản
+- Độ bão hoà
+
+4. Thanh đen
+- Phát hiện thanh đen: độ lệch
+- Thanh đen: kích thước (chỉnh thủ công)
+- Đặt lại thanh đen ở video sau
+
+5. Nội dung trang video
+- Bóng đổ chỉ trên chữ và nút
+- Hình ảnh: độ mờ đục
+
+6. Chất lượng
+- Hiện tốc độ khung hình
+- Giới hạn khung hình (mỗi giây)
+- Đồng bộ video với ánh sáng xung quanh
+- Chuyển động mượt (trộn khung hình)
+
+7. Chung
+- Bật ở chế độ toàn màn hình
+
+
+Đóng góp
+
+Bạn có thể xem mã nguồn và đóng góp cho dự án nguồn mở này tại https://github.com/WesselKroos/youtube-ambilight
+
+
+Quyền riêng tư & Bảo mật
+
+Tiện ích này chỉ chạy trên các thẻ có url bắt đầu bằng https://www.youtube.com. Tiện ích chỉ kích hoạt hiệu ứng ánh sáng xung quanh trên trang /watch của YouTube
+
+Yêu cầu duy nhất được gửi đi là báo cáo sự cố gửi tới Sentry.io. Không có yêu cầu nào khác được gửi tới bất kỳ máy chủ web, trang web hay api nào.
+Khi gửi, tiện ích tôn trọng lựa chọn Do Not Track (Không theo dõi) của bạn. Để biết thêm thông tin về Do Not Track, hãy truy cập https://allaboutdnt.com

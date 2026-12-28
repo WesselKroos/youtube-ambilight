@@ -15,6 +15,9 @@
   "type": "module",
   "scripts": {
     "build:manifest": "node manifest-copy.js",
+    "build:locales:check": "node scripts/check-locales.js --usage",
+    "build:locales:copy": "node scripts/locales-copy.js",
+    "build:locales": "run-s build:locales:check build:locales:copy",
     "build:html": "copyfiles -u 1 src/options.html dist",
     "build:images": "copyfiles -u 2 src/images/* dist/images",
     "build:styles:content": "sass --no-source-map src/styles/content.scss dist/styles/content.css",
@@ -26,7 +29,7 @@
     "build:scripts:sourcemaps:copy": "node sourcemaps-copy.js",
     "build:scripts:sourcemaps": "run-s build:scripts:sourcemaps:inject build:scripts:sourcemaps:copy",
     "build:scripts": "run-s build:scripts:rollup build:scripts:sourcemaps",
-    "build": "run-s build:styles build:scripts build:manifest build:html build:images",
+    "build": "run-s build:locales build:styles build:scripts build:manifest build:html build:images",
     "build:chromium": "npm run build --chromium",
     "build:firefox": "npm run build --firefox",
     "upload-sourcemaps": "node upload-sourcemaps.js"

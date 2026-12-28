@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "nl"
+  },
+  "extension_description": {
+    "message": "Dompel jezelf onder in YouTube™-video's met ambient light!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Instellingen"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Geavanceerd"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "Statistieken"
+  },
+  "setting_showFPS_label": {
+    "message": "Framerates"
+  },
+  "setting_showFrametimes_label": {
+    "message": "Frametijdengrafiek"
+  },
+  "setting_showFrametimes_description": {
+    "message": "Gebruikt: CPU-kracht"
+  },
+  "setting_showFrametimes_help": {
+    "message": "De gemeten framerate van het beeldscherm geeft niet de werkelijke prestaties weer.\nDe meting gebruikt namelijk zelf een extra percentage van de CPU.\nDeze statistiek kan wel helpen bij het opsporen van andere problemen."
+  },
+  "setting_showResolutions_label": {
+    "message": "Resoluties & rendertijden"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Balkdetectie"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Kwaliteit"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL-renderer (zuiniger)"
+  },
+  "setting_webGL_description": {
+    "message": "Webpagina wordt opnieuw geladen na wijzigen"
+  },
+  "setting_resolution_label": {
+    "message": "Resolutie"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Framerate limiet (per seconde)"
+  },
+  "setting_frameSync_label": {
+    "message": "Synchronisatie"
+  },
+  "setting_frameSync_help": {
+    "message": "Hoeveel energie er wordt besteed aan het synchroniseren van de ambient light-frames met de videoframes.\n\nGedecodeerde framerate: Laagste CPU- & GPU-gebruik.\nKan leiden tot overgeslagen en vertraagde frames.\n\nBeeldscherm-framerate: Hoogste CPU- & GPU-gebruik.\nKan nog steeds leiden tot vertraagde frames op beeldschermen met een hoge verversingssnelheid (120Hz en hoger) en bij video's hoger dan 1080p.\n\nVideo-framerate: Laagste CPU- & GPU-gebruik.\nGebruikt de nieuwste browsertechnologie om de frames altijd synchroon te houden."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Gedecodeerd"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Beeldscherm"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Video"
+  },
+  "setting_energySaver_label": {
+    "message": "Energie besparen bij statische video's"
+  },
+  "setting_energySaver_help": {
+    "message": "Beperkt de framerate bij video's met een (bijna) stilstaand beeld\n\nStilstaand beeld: 1 frame per 5 seconden\nKleine bewegingen: 1 frame per seconde"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Pagina eerst laden"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Laadt ambient light na geladen pagina"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube reactiesnelheid verbeteren"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Webpagina reageert sneller"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "Enkele van de verbeteringen op de /watch-pagina:\n- Sneller schalen en scrollen van de webpagina (Vooral merkbaar nadat je meer dan 100 reacties hebt geladen)\n- Kortere laadtijden voor reacties en/of gerelateerde video's\n- Vloeiender door de tijdlijn slepen (Vooral merkbaar nadat je meer dan 100 reacties hebt geladen of met een geopend livechatvenster)\n- Vloeiender scrollen in de livechat (en nieuwe berichten worden sneller aan de chat toegevoegd)\n- Vloeiender scrollen door een playlist (Vooral merkbaar in een playlist met meer dan 25 video's)\n- Vloeiender verslepen/herschikken van video's in een playlist (Vooral merkbaar in een playlist met meer dan 25 video's)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Debanding optimaliseren voor"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "De normale mengmodus is handig om banding in donkere kleuren op LCD's te verhelpen.\nMaar op OLED's is het beter om de mengmodus \"overlay\" te gebruiken om puur zwart te behouden."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (normaal)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Paginakop"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Schaduwen grootte"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Schaduwen ondoorzichtigheid"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Afbeeldingen ondoorzichtigheid"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Achtergrond ondoorzichtigheid"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Alleen na omlaag scrollen"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Pagina-inhoud"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Schaduwen grootte"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Schaduwen ondoorzichtigheid"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Schaduwen alleen op tekst & knoppen"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Minder haperingen bij scrollen & in video"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Afbeeldingen ondoorzichtigheid"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Knoppen & vakken ondoorzichtigheid"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Achtergrond grijstint"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Alles verbergen in theatermodus"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "Gerelateerde video's scrolbaar"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Verbetert ook scrollen door reacties"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Scrolbalk verbergen"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Video"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Grootte (kleine weergave)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Grootte (theatermodus)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Grootte (volledig scherm)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Schaduw grootte"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Schaduw ondoorzichtigheid"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (ruis)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Klik voor meer informatie over debanding (ruis/dithering).\nTip: Zet de instelling \"Kwaliteit > Debanding optimaliseren voor\" op \"OLED\" om puur zwart te behouden op OLED-beeldschermen."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Video synchroniseren met ambient light"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Vertraagt de videoframes op basis van de frametijden van de ambient light.\nDit zorgt ervoor dat de ambient light nooit uit de pas loopt met de video,\nmaar het kan haperingen en/of overgeslagen frames veroorzaken."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Video sync uitschakeldrempel"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Uitschakelen bij dit % overgeslagen frames"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Schokkerige video workaround"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "Gebruikt: CPU- & GPU-kracht"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium heeft een bug waardoor video's schokkerig afspelen als je beeldscherm \neen hogere framerate heeft dan 60Hz. Deze workaround voorkomt het schokken \ndoor de browser te dwingen op de framerate van je beeldscherm te draaien. \nKlik op het vraagteken voor meer informatie over deze bug in Chromium-browsers."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Videoartefacten workaround"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Workaround moet uit voor \nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Deze workaround kan verschillende artefacten/bugs verhelpen\nals video's in hardwareversnelde overlays (MPO) worden weergegeven.\nVoorbeelden zijn: willekeurige zwarte/witte vierkanten, flikkeringen of een samengedrukte video.\n\nKlik op het vraagteken voor meer en actuele informatie over deze artefacten/bugs."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Zwarte & gekleurde balken verwijderen"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Zwarte balken verwijderen"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "Gebruikt: CPU-kracht"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Zwarte zijbalken verwijderen"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "Gebruikt: CPU-kracht"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Detectie: Gekleurde balken verwijderen"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Detectie: Verschuiving"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Detectie: Frames gemiddelde"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "Het aantal videoframes waarover een gemiddelde balkgrootte wordt bepaald. \nEen lager aantal frames zorgt voor een snellere detectie, \nmaar verhoogt ook het aantal onnauwkeurige detecties."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Detectie: Zekerheidsdrempel"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "Bij 10% worden alleen duidelijke balken verwijderd.\nEen hoger percentage kan ook balken met enkele elementen erin verwijderen.\nEn een nog hoger percentage kan bijsnijden tot een vierkant element in het midden."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Detectie: Ongelijkheidsdrempel"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Hogere percentages detecteren balken die meer van elkaar verschillen.\nBijvoorbeeld: Balken zijn ongelijk als de bovenste balk kleiner is dan de onderste balk.\nMaar met een hoog percentage vergroot je ook de kans dat rechte objecten of lijnen als balken worden gezien."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Balken grootte"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Zijbalken grootte"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Balken resetten bij volgende video"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Video vullen na verwijderen"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Filters"
+  },
+  "setting_brightness_label": {
+    "message": "Helderheid"
+  },
+  "setting_contrast_label": {
+    "message": "Contrast"
+  },
+  "setting_vibrance_label": {
+    "message": "Kleuren"
+  },
+  "setting_saturation_label": {
+    "message": "Verzadiging"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR-filters"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Helderheid"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Contrast"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Verzadiging"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Richtingen"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Boven"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Rechts"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Onder"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Links"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Ambient light"
+  },
+  "setting_blur2_label": {
+    "message": "Vervaging"
+  },
+  "setting_blur2_description": {
+    "message": "Gebruikt: GPU-geheugen"
+  },
+  "setting_edge_label": {
+    "message": "Rand grootte"
+  },
+  "setting_edge_description": {
+    "message": "Beter zien wat er verandert: Zet vervaging op 0%"
+  },
+  "setting_spread_label": {
+    "message": "Spreiding"
+  },
+  "setting_spread_description": {
+    "message": "Gebruikt: GPU-kracht"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Spreiding fade begin"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Spreiding fade curve"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Beter zien wat er verandert: Zet vervaging op 0%"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (ruis)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Klik voor meer informatie over (ruis/dithering).\nTip: Zet de instelling \"Kwaliteit > Debanding optimaliseren voor\" op \"OLED\" om puur zwart te behouden op OLED-beeldschermen."
+  },
+  "setting_frameFading_label": {
+    "message": "Fade-in duur"
+  },
+  "setting_frameFading_description": {
+    "message": "Gebruikt: GPU-geheugen"
+  },
+  "setting_frameFading_help": {
+    "message": "Vloeiende overgang tussen veranderingen in de ambient light"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Flikkerreductie"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Vermindert flikkeringen door de snelheid te beperken waarmee de helderheid van de ambient light verandert"
+  },
+  "setting_frameBlending_label": {
+    "message": "Vloeiende beweging (frame blending)"
+  },
+  "setting_frameBlending_description": {
+    "message": "Gebruikt: GPU-kracht. Werkt ook met \"Video synchroniseren\""
+  },
+  "setting_frameBlending_help": {
+    "message": "Klik voor meer informatie over frame blending"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Vloeiende beweging sterkte"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Vaste positie"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Negeert scrolpositie van pagina"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Weergavemodi"
+  },
+  "setting_enableInViews_label": {
+    "message": "Inschakelen in weergaven"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Alle"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Klein"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Klein & Theater"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Theater"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Theater & Volledig scherm"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Volledig scherm"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Scherm-in-scherm"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Ingesloten video's"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360-video's"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "Op de accu"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "Als accu van apparaat ontlaadt"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Algemeen"
+  },
+  "setting_theme_label": {
+    "message": "Weergave (thema)"
+  },
+  "setting_theme_option_m1": {
+    "message": "Licht"
+  },
+  "setting_theme_option_0": {
+    "message": "Standaard"
+  },
+  "setting_theme_option_1": {
+    "message": "Donker"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Weergave (volledig scherm)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Licht"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Standaard"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Donker"
+  },
+  "setting_enabled_label": {
+    "message": "Ingeschakeld"
+  },
+  "setting_webGL_disabled": {
+    "message": "WebGL is uitgeschakeld in je browser."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Gedecodeerde framerate"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Beeldscherm-framerate"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Video-framerate"
+  },
+  "value_off": {
+    "message": "Uit"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ seconden",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 frame"
+  },
+  "value_frames": {
+    "message": "$VALUE$ frames",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "max. fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Nieuw"
+  },
+  "badge_experimental": {
+    "message": "Experimenteel"
+  },
+  "menu_aria_label": {
+    "message": "Instellingenmenu van ambient light"
+  },
+  "menu_button_tooltip": {
+    "message": "Ambient light instellingen"
+  },
+  "menu_button_loading_paused": {
+    "message": "Het laden van het ambient light-menu is gepauzeerd."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Het laden van de ambient light & het menu is gepauzeerd."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Er wordt gewacht tot de video en de pagina zijn geladen..."
+  },
+  "menu_button_load_failed": {
+    "message": "Ambient light kon niet worden geladen:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Ambient light is bijgewerkt met nieuwe instellingen\nKlik om te zien wat er nieuw is"
+  },
+  "menu_updates_title": {
+    "message": "Wijzigingen in versie $VERSION$:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Klik om te sluiten"
+  },
+  "menu_warning_close": {
+    "message": "Waarschuwing sluiten"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Prestatieproblemen oplossen"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Instellingen exporteren of importeren:\n1. Klik op het extensiepictogram om de opties te openen.\n2. Scrol omlaag naar \"Instellingen importeren / exporteren\""
+  },
+  "menu_reset_all": {
+    "message": "Alle instellingen resetten"
+  },
+  "menu_reset_confirm": {
+    "message": "Weet je zeker dat je ALLE instellingen wilt resetten en de weergavepagina opnieuw wilt laden?"
+  },
+  "menu_feedback_link": {
+    "message": "Geef feedback of beoordeling"
+  },
+  "donate_title": {
+    "message": "Steun mij met donatie"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Klik hier en druk op een toets om de sneltoets te wijzigen\n(Of druk op backspace, delete of escape om deze sneltoets uit te schakelen)"
+  },
+  "menu_more_info": {
+    "message": "Klik voor meer info"
+  },
+  "menu_setting_unavailable": {
+    "message": "Instelling niet beschikbaar"
+  },
+  "menu_right_click_reset": {
+    "message": "Rechtsklik om te resetten"
+  },
+  "menu_option_set_to": {
+    "message": "Instellen op $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "Wordt geregeld door de instelling \"$SETTING$\".\nAls je deze instelling handmatig aanpast, wordt \"$SETTING$\" uitgeschakeld",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Een stilstaand beeld als video gedetecteerd\nDe framerate is beperkt tot: 0.2 fps\n\nBeperkt door de geavanceerde instelling:\nKwaliteit > Energie besparen bij statische video's"
+  },
+  "menu_info_small_movements": {
+    "message": "Alleen kleine bewegingen in de video gedetecteerd\nDe framerate is beperkt tot: 1 fps\n\nBeperkt door de geavanceerde instelling:\nKwaliteit > Energie besparen bij statische video's"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "En de WebGL-renderer is eerder mislukt om $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Laden mislukt om $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Controleer de instellingen voor hardwareversnelling (grafische versnelling) en WebGL in je browser of klik op de link \"Prestatieproblemen oplossen\" bovenaan dit menu om dit probleem op te lossen."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Let op: Je kunt deze instelling opnieuw inschakelen om het nog eens te proberen. Als de WebGL-renderer opnieuw mislukt, wordt het tijdstip waarop dat gebeurde bijgewerkt."
+  },
+  "warning_error_occurred": {
+    "message": "Er is een fout opgetreden:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Laden mislukt.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Je eerdere instellingen kunnen niet worden geladen. Vernieuw de webpagina om het opnieuw te proberen.\nDit kan gebeuren nadat je de extensie hebt bijgewerkt.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Je eerdere instellingen kunnen niet worden geladen. De extensie-opslag van je browser is beschadigd.\nHerstel de opslag van je browser en laad daarna de extensie opnieuw.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "Het laden van je eerdere instellingen duurt langer dan 5 seconden.\nAls dit je eerste waarschuwing is en deze niet verdwijnt, is de extensie mogelijk bijgewerkt.\nJe kunt de webpagina opnieuw laden om de update te voltooien.\n\nMaar als dit vaak gebeurt, zijn dit enkele mogelijke oorzaken:\n- Een andere extensie blokkeert langdurig het uitvoeren van code op deze webpagina.\n  Schakel andere extensies tijdelijk uit om te ontdekken welke het is.\n- Als je computer erg traag is of ook in andere programma's vaak vastloopt,\n  kan er een probleem zijn met je hardware, waarschijnlijk het geheugen (DDR)."
+  },
+  "warning_save_failed_too_often": {
+    "message": "De wijzigingen konden niet worden opgeslagen omdat de instellingen te vaak zijn gewijzigd.\nWacht een paar seconden..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "De wijzigingen konden niet worden opgeslagen omdat de extensie is bijgewerkt.\nVernieuw de webpagina om de bijgewerkte extensie te laden."
+  },
+  "warning_resource_failed": {
+    "message": "Een bron kon niet worden geladen. Laad de webpagina opnieuw om het nog eens te proberen.\nDit kan gebeuren nadat je de extensie hebt bijgewerkt.\n\nOf als dit vaak gebeurt, bekijk dan de fout in het JavaScript-consolepaneel van de DevTools van je browser.\nTip: Zoek naar fouten over deze url's: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "De extensie kon niet worden geladen op deze webpagina omdat deze is bijgewerkt, opnieuw geladen of verwijderd.\nLaad de webpagina opnieuw om de extensie opnieuw te laden."
+  },
+  "warning_drm": {
+    "message": "De ambient light kan niet worden weergegeven omdat YouTube DRM-beveiliging op deze video heeft toegepast"
+  },
+  "warning_vr": {
+    "message": "Ambient light ondersteunt geen VR-video's"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "De video kan niet worden gesynchroniseerd met de ambient light. Het element html5-video-container bestaat niet op de pagina. Dit komt waarschijnlijk door een update van het YouTube-ontwerp. Dit wordt vermoedelijk binnenkort opgelost in een nieuwe versie."
+  },
+  "warning_draw_failed_security": {
+    "message": "De ambient light kon niet worden weergegeven\n\nVernieuwen kan helpen, maar waarschijnlijk staat je browser de ambient light niet toe om de videopixels van deze specifieke YouTube-video te lezen. Andere YouTube-video's kun je waarschijnlijk zonder dit probleem bekijken."
+  },
+  "warning_draw_failed": {
+    "message": "De ambient light kon niet worden weergegeven\n\nDe pagina vernieuwen kan helpen. Zo niet, dan is er mogelijk een specifiek probleem met deze YouTube-video. Of misschien helpt het om op de onderstaande foutmelding te zoeken.\n\nFout: $NAME$\nReden: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "De oplaadstatus van je accu kon niet worden gedetecteerd om de ambient light uit te schakelen wanneer je apparaat op de accu werkt.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "De browser waarschuwt dat dit een traag apparaat is. Als je een grafische kaart hebt, zorg er dan voor dat hardwareversnelling (grafische versnelling) is ingeschakeld in de browser.\n(De instelling Resolutie is verlaagd naar 25% voor betere prestaties)"
+  },
+  "warning_out_of_memory": {
+    "message": "De ambient light kon niet worden weergegeven of zwarte balken konden niet worden gedetecteerd omdat het geheugen van je grafische kaart vol is. Maak geheugen van je kaart vrij en vernieuw de webpagina om het opnieuw te proberen.\n\nGedetailleerde foutmelding: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "De instelling(en) konden niet worden opgeslagen in de opslag van je browser omdat er geen ruimte beschikbaar is op je schijf. Maak ruimte vrij op je schijf.\n\nGedetailleerde foutmelding: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "De gegevens konden niet in een bestand worden opgeslagen omdat er geen ruimte beschikbaar is op je schijf. Maak ruimte vrij op je schijf.\n\nGedetailleerde foutmelding: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "De renderer kon niet worden hersteld na een GPU-crash."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "De renderer kon 3 keer niet worden hersteld na een GPU-crash."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "De WebGL-renderer kon niet worden hersteld na een GPU-crash."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "De WebGL-renderer kon 3 keer niet worden hersteld na een GPU-crash."
+  },
+  "warning_webgl_change_failed": {
+    "message": "De WebGL-renderer kon niet worden gewijzigd na een GPU-crash."
+  },
+  "warning_webgl_create_failed": {
+    "message": "De WebGL-renderer kon niet worden aangemaakt na een GPU-crash."
+  },
+  "warning_no_gpu_available": {
+    "message": "Je browser kan je GPU niet gebruiken. Heb je je GPU uitgeschakeld, hardwareversnelling uitgeschakeld of is je GPU gecrasht?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Zwarte/gekleurde balken konden niet worden gedetecteerd."
+  },
+  "warning_crash_tips": {
+    "message": "Laad de webpagina opnieuw om het nog eens te proberen, of start je browser opnieuw.\n\nMogelijke oorzaken:\n- Het geheugen van je GPU wordt volledig gebruikt door een ander programma.\n- Er zijn te veel YouTube-webpagina's tegelijk zichtbaar. Je GPU kan maar een beperkt aantal ambient lights tegelijk weergeven.\n- Je hebt een instelling gewijzigd naar een waarde die niet compatibel is met je GPU. Maak je laatste wijziging ongedaan en vernieuw de webpagina. Of reset alle instellingen met de resetknop rechtsboven."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Een andere mogelijke workaround is het uitschakelen van de instelling \"Kwaliteit\" > \"WebGL-renderer\" (Dit is een geavanceerde instelling). Houd er dan wel rekening mee dat de oude renderer meer energie verbruikt."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Omdat de vorige poging om van thema te wisselen is mislukt, is het automatisch wisselen naar het lichte thema 10 seconden uitgeschakeld om herhaaldelijk vernieuwen van de pagina te voorkomen."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Omdat de vorige poging om van thema te wisselen is mislukt, is het automatisch wisselen naar het donkere thema 10 seconden uitgeschakeld om herhaaldelijk vernieuwen van de pagina te voorkomen."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Het wisselen van het paginathema van het donkere naar het lichte thema is mislukt."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Het wisselen van het paginathema van het lichte naar het donkere thema is mislukt."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Het wisselen van het paginathema van het donkere naar het donkere thema is mislukt."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Het wisselen van het paginathema van het lichte naar het lichte thema is mislukt."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Zet de instelling \"Weergave (thema)\" op \"Standaard\" om het automatisch wisselen van thema permanent uit te schakelen als het blijft mislukken.\n(En laat het me weten via het feedbackformulier, zodat ik het in de volgende versie van de extensie kan oplossen)"
+  },
+  "options_title": {
+    "message": "Instellingen van Ambient light for YouTube™"
+  },
+  "options_settings_location": {
+    "message": "De instellingen zijn bereikbaar vanuit de videospeler:"
+  },
+  "options_no_button_title": {
+    "message": "Ik zie geen instellingenknop"
+  },
+  "options_no_button_refresh": {
+    "message": "Vernieuw de webpagina in de browser."
+  },
+  "options_no_button_report": {
+    "message": "Als de instellingenknop na het vernieuwen nog steeds niet wordt weergegeven, kun je de console van je browser openen (druk op F12) om naar fouten of waarschuwingen te zoeken en die te melden door:\n<issue>een issue aan te maken</issue> of <form>het feedbackformulier in te vullen</form>"
+  },
+  "options_performance_title": {
+    "message": "Prestatieproblemen oplossen"
+  },
+  "options_performance_text": {
+    "message": "Volg de <guide>probleemoplossingsgids</guide> om prestatieproblemen op te lossen"
+  },
+  "options_support_title": {
+    "message": "Steun mij"
+  },
+  "options_import_export_title": {
+    "message": "Instellingen importeren / exporteren"
+  },
+  "options_file_storage_title": {
+    "message": "Bestandsopslag"
+  },
+  "options_export_file": {
+    "message": "Exporteren naar bestand"
+  },
+  "options_import_file": {
+    "message": "Importeren uit bestand"
+  },
+  "options_cloud_storage_title": {
+    "message": "Cloudopslag (Je browseraccount)"
+  },
+  "options_export_cloud": {
+    "message": "Exporteren naar cloud"
+  },
+  "options_import_cloud": {
+    "message": "Importeren uit cloud"
+  },
+  "options_last_cloud_export": {
+    "message": "Laatste export naar cloudopslag was op: $DATE$ om $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "$COUNT$ instellingen geïmporteerd uit een bestand.\n(Vernieuw alle geopende YouTube-tabbladen om de nieuwe instellingen te gebruiken.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "$COUNT$ instellingen geïmporteerd uit cloudopslag.\n(Vernieuw alle geopende YouTube-tabbladen om de nieuwe instellingen te gebruiken.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "Met $COUNT$ waarschuwingen:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "$COUNT$ instellingen geëxporteerd naar een bestand",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "$COUNT$ instellingen geëxporteerd naar cloudopslag",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "Geïmporteerde instellingen bekijken (Klik om te bekijken)\nLet op: De instelling blur wordt intern omgezet naar blur2"
+  },
+  "options_export_details_title": {
+    "message": "Geëxporteerde instellingen bekijken (Klik om te bekijken)"
+  },
+  "options_import_failed": {
+    "message": "Importeren van instellingen mislukt:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Exporteren van instellingen mislukt:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "Geen instellingen gevonden om te importeren"
+  },
+  "options_export_nothing": {
+    "message": "Niets om te exporteren. Alle instellingen hebben nog hun standaardwaarde."
+  },
+  "options_import_popup_unsupported": {
+    "message": "Het geselecteerde bestand kan in deze browser niet worden gelezen in de pop-up met opties. Probeer het opnieuw op deze optiepagina."
+  },
+  "options_import_skipped_unknown": {
+    "message": "\"$NAME$\" overgeslagen: $VALUE$. Deze instelling is mogelijk na een update verwijderd of naar een andere naam gemigreerd.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "\"$NAME$\" overgeslagen: $VALUE$ is geen boolean.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "\"$NAME$\" overgeslagen: $VALUE$ is geen getal.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "\"$NAME$\" naar beneden afgerond: $VALUE$ is niet in stappen van $STEP$ vanaf $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "\"$NAME$\" begrensd: $VALUE$ is lager dan het minimum van $MIN$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "\"$NAME$\" begrensd: $VALUE$ is hoger dan het maximum van $MAX$.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Als de automatische download is geblokkeerd:\n1. Klik met de rechtermuisknop op deze link\n2. Klik op \"Link opslaan als...\""
+  },
+  "options_crash_title": {
+    "message": "Crashrapporten & Privacy"
+  },
+  "options_crash_intro": {
+    "message": "Een crashrapport bevat alleen anonieme gegevens en wordt na 30 dagen verwijderd. Maar anonieme gegevens zijn nog steeds jouw gegevens. Daarom kun je met de onderstaande instellingen bepalen wat het bevat."
+  },
+  "options_crash_allowed_title": {
+    "message": "Een crashrapport mag het volgende bevatten:"
+  },
+  "options_crash_video": {
+    "message": "De url en video-ID die werden bekeken op het moment van de crash"
+  },
+  "options_crash_technical": {
+    "message": "Anonieme technische gegevens"
+  },
+  "options_crash_technical_toggle": {
+    "message": "De lijst met technische gegevens weergeven"
+  },
+  "options_crash_technical_browser": {
+    "message": "Browserversie"
+  },
+  "options_crash_technical_os": {
+    "message": "Versie van het besturingssysteem"
+  },
+  "options_crash_technical_display": {
+    "message": "Mogelijkheden van het beeldscherm"
+  },
+  "options_crash_technical_player": {
+    "message": "Status van de videospeler <note>(Bevat niet de video-ID of titel)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "Status van de YouTube-lay-out <note>(Bevat geen gegevens van je YouTube-account)</note>"
+  },
+  "options_crash_state": {
+    "message": "Status van ambient light en foutinformatie"
+  },
+  "options_crash_none": {
+    "message": "Er worden geen crashrapporten verzonden als alle selectievakjes zijn uitgeschakeld."
+  },
+  "options_privacy_policy": {
+    "message": "Privacybeleid"
+  },
+  "options_crash_changed_too_often": {
+    "message": "De opties voor crashrapporten zijn te vaak gewijzigd. Wacht een paar seconden."
+  },
+  "options_sync_warning": {
+    "message": "Wijzigingen in de crashopties kunnen niet worden gesynchroniseerd met YouTube-pagina's die al geopend zijn. Vernieuw alle geopende YouTube-pagina's nadat je een optie hebt gewijzigd."
+  }
+}

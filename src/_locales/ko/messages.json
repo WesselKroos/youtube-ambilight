@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "ko"
+  },
+  "extension_description": {
+    "message": "앰비언트 라이트로 YouTube™ 동영상에 더욱 몰입해 보세요!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "설정"
+  },
+  "setting_advancedSettings_label": {
+    "message": "고급"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "통계"
+  },
+  "setting_showFPS_label": {
+    "message": "프레임 속도"
+  },
+  "setting_showFrametimes_label": {
+    "message": "프레임 시간 그래프"
+  },
+  "setting_showFrametimes_description": {
+    "message": "사용: CPU 자원"
+  },
+  "setting_showFrametimes_help": {
+    "message": "측정된 디스플레이 프레임 속도는 실제 성능을 그대로 나타내지 않습니다.\n측정 자체가 CPU를 추가로 사용하기 때문입니다.\n하지만 이 통계는 다른 문제를 진단하는 데 도움이 될 수 있습니다."
+  },
+  "setting_showResolutions_label": {
+    "message": "해상도 및 그리기 시간"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "띠 감지"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "품질"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL 렌더러(전력 절약)"
+  },
+  "setting_webGL_description": {
+    "message": "변경하면 웹페이지가 새로고침됩니다"
+  },
+  "setting_resolution_label": {
+    "message": "해상도"
+  },
+  "setting_framerateLimit_label": {
+    "message": "프레임 속도 제한(초당)"
+  },
+  "setting_frameSync_label": {
+    "message": "동기화"
+  },
+  "setting_frameSync_help": {
+    "message": "앰비언트 라이트 프레임을 동영상 프레임과 동기화하는 데 사용할 전력의 정도입니다.\n\n디코딩 프레임 속도: CPU 및 GPU 사용량이 가장 낮습니다.\n프레임이 누락되거나 지연될 수 있습니다.\n\n디스플레이 프레임 속도: CPU 및 GPU 사용량이 가장 높습니다.\n주사율이 높은 모니터(120Hz 이상)와 1080p를 넘는 동영상에서는 여전히 프레임이 지연될 수 있습니다.\n\n동영상 프레임 속도: CPU 및 GPU 사용량이 가장 낮습니다.\n최신 브라우저 기술을 사용해 프레임을 항상 동기화된 상태로 유지합니다."
+  },
+  "setting_frameSync_option_0": {
+    "message": "디코딩"
+  },
+  "setting_frameSync_option_1": {
+    "message": "디스플레이"
+  },
+  "setting_frameSync_option_2": {
+    "message": "동영상"
+  },
+  "setting_energySaver_label": {
+    "message": "정지 영상에서 절전"
+  },
+  "setting_energySaver_help": {
+    "message": "화면이 (거의) 움직이지 않는 동영상에서 프레임 속도를 제한합니다\n\n정지 화면: 5초당 1프레임\n작은 움직임: 초당 1프레임"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "페이지 로드 속도 우선"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "페이지 로드가 끝난 후 앰비언트 라이트를 로드합니다"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube 반응 속도 개선"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "웹페이지의 반응 속도를 높입니다"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "/watch 페이지에 적용되는 개선 사항의 예:\n- 웹페이지 크기 조절 및 스크롤 속도 향상(댓글을 100개 넘게 로드한 후에 가장 잘 느껴집니다)\n- 댓글 및 관련 동영상의 로드 시간 단축\n- 더 부드러운 진행률 표시줄 탐색(댓글을 100개 넘게 로드했거나 실시간 채팅 창이 열려 있을 때 가장 잘 느껴집니다)\n- 더 부드러운 실시간 채팅 스크롤(새 메시지도 채팅에 더 빨리 추가됩니다)\n- 더 부드러운 재생목록 스크롤(동영상이 25개 넘는 재생목록에서 가장 잘 느껴집니다)\n- 재생목록에서 더 부드러운 동영상 드래그/순서 변경(동영상이 25개 넘는 재생목록에서 가장 잘 느껴집니다)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "디밴딩 최적화 대상"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "일반 블렌드 모드는 LCD에서 어두운 색상의 밴딩을 줄이는 데 유용합니다.\n하지만 OLED에서는 완전한 검은색을 유지하도록 \"오버레이\" 블렌드 모드를 사용하는 것이 좋습니다."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD(일반)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED(오버레이)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "페이지 헤더"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "그림자 크기"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "그림자 불투명도"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "이미지 불투명도"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "배경 불투명도"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "아래로 스크롤했을 때만 적용됩니다"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "페이지 콘텐츠"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "그림자 크기"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "그림자 불투명도"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "텍스트와 버튼에만 그림자"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "스크롤 및 동영상 끊김을 줄입니다"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "이미지 불투명도"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "버튼 및 상자 배경 불투명도"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "배경 회색 정도"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "영화관 모드에서 모두 숨기기"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "관련 동영상을 스크롤 목록으로"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "댓글 스크롤도 개선됩니다"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "스크롤바 숨기기"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "동영상"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "크기(작은 보기)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "크기(영화관 모드)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "크기(전체 화면)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "그림자 크기"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "그림자 불투명도"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "디밴딩(노이즈)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "디밴딩(노이즈/디더링)에 대해 자세히 알아보려면 클릭하세요.\n팁: OLED 디스플레이에서 완전한 검은색을 유지하려면 \"품질 > 디밴딩 최적화 대상\" 설정을 \"OLED\"로 변경하세요."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "동영상을 앰비언트 라이트와 동기화"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "앰비언트 라이트의 프레임 시간에 맞춰 동영상 프레임을 지연시킵니다.\n이렇게 하면 앰비언트 라이트가 동영상과 어긋나는 일이 없지만,\n끊김이나 프레임 누락이 발생할 수 있습니다."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "동영상 동기화 해제 기준"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "이 비율(%)의 프레임이 누락되면 해제합니다"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "동영상 미세 끊김 해결 방법"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "사용: CPU 및 GPU 자원"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium에는 디스플레이의 주사율이 60Hz보다 높을 때 \n동영상 재생이 미세하게 끊기는 버그가 있습니다. 이 해결 방법은 브라우저가 \n디스플레이의 주사율로 동작하도록 강제해 미세 끊김을 방지합니다. \nChromium 브라우저의 이 버그에 대해 자세히 알아보려면 물음표를 클릭하세요."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "동영상 화면 깨짐 해결 방법"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "NVidia RTX Virtual Super Resolution (VSR)을 사용하려면 \n이 해결 방법을 꺼야 합니다"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "이 해결 방법은 동영상이 하드웨어 가속 오버레이(MPO)로 표시될 때\n발생하는 여러 화면 깨짐/버그를 해결할 수 있습니다.\n예: 무작위로 나타나는 검은색/흰색 사각형, 깜박임, 찌그러진 동영상\n\n이러한 화면 깨짐/버그에 대한 자세한 최신 정보를 보려면 물음표를 클릭하세요."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "검은 띠 및 색상 띠 제거"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "검은 띠 제거"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "사용: CPU 자원"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "좌우 검은 띠 제거"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "사용: CPU 자원"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "감지: 색상 띠 제거"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "감지: 오프셋"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "감지: 평균 프레임 수"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "띠 크기의 평균을 계산하는 데 사용할 동영상 프레임 수입니다. \n프레임 수가 적을수록 더 빨리 감지되지만, \n부정확하게 감지되는 경우도 늘어납니다."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "감지: 확실성 기준"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "10%에서는 뚜렷한 띠만 제거됩니다.\n비율을 높이면 일부 요소가 포함된 띠도 제거될 수 있습니다.\n비율을 더 높이면 가운데의 정사각형 요소에 맞춰 잘릴 수 있습니다."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "감지: 불균등 기준"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "비율이 높을수록 더 불균등한 띠까지 감지합니다.\n예: 위쪽 띠가 아래쪽 띠보다 작으면 불균등한 띠입니다.\n하지만 비율이 높으면 곧은 물체나 선이 띠로 인식될 위험도 커집니다."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "띠 크기"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "좌우 띠 크기"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "다음 동영상에서 띠 초기화"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "제거된 띠만큼 동영상 채우기"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "필터"
+  },
+  "setting_brightness_label": {
+    "message": "밝기"
+  },
+  "setting_contrast_label": {
+    "message": "대비"
+  },
+  "setting_vibrance_label": {
+    "message": "색상"
+  },
+  "setting_saturation_label": {
+    "message": "채도"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR 필터"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "밝기"
+  },
+  "setting_hdrContrast_label": {
+    "message": "대비"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "채도"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "방향"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "위"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "오른쪽"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "아래"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "왼쪽"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "앰비언트 라이트"
+  },
+  "setting_blur2_label": {
+    "message": "블러"
+  },
+  "setting_blur2_description": {
+    "message": "사용: GPU 메모리"
+  },
+  "setting_edge_label": {
+    "message": "가장자리 크기"
+  },
+  "setting_edge_description": {
+    "message": "변화를 더 잘 보려면 블러를 0%로 설정하세요"
+  },
+  "setting_spread_label": {
+    "message": "확산"
+  },
+  "setting_spread_description": {
+    "message": "사용: GPU 자원"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "확산 페이드 시작"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "확산 페이드 곡선"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "변화를 더 잘 보려면 블러를 0%로 설정하세요"
+  },
+  "setting_debandingStrength_label": {
+    "message": "디밴딩(노이즈)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "디밴딩(노이즈/디더링)에 대해 자세히 알아보려면 클릭하세요.\n팁: OLED 디스플레이에서 완전한 검은색을 유지하려면 \"품질 > 디밴딩 최적화 대상\" 설정을 \"OLED\"로 변경하세요."
+  },
+  "setting_frameFading_label": {
+    "message": "페이드 인 시간"
+  },
+  "setting_frameFading_description": {
+    "message": "사용: GPU 메모리"
+  },
+  "setting_frameFading_help": {
+    "message": "앰비언트 라이트의 변화를 부드럽게 전환합니다"
+  },
+  "setting_flickerReduction_label": {
+    "message": "깜박임 감소"
+  },
+  "setting_flickerReduction_help": {
+    "message": "앰비언트 라이트의 밝기가 변하는 속도를 제한해 깜박임을 줄입니다"
+  },
+  "setting_frameBlending_label": {
+    "message": "부드러운 움직임(프레임 블렌딩)"
+  },
+  "setting_frameBlending_description": {
+    "message": "사용: GPU 자원. \"동영상 동기화\"와 함께 사용할 수 있습니다"
+  },
+  "setting_frameBlending_help": {
+    "message": "프레임 블렌딩에 대해 자세히 알아보려면 클릭하세요"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "부드러운 움직임 강도"
+  },
+  "setting_fixedPosition_label": {
+    "message": "위치 고정"
+  },
+  "setting_fixedPosition_description": {
+    "message": "페이지의 스크롤 위치를 무시합니다"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "보기 모드"
+  },
+  "setting_enableInViews_label": {
+    "message": "사용할 레이아웃"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "모두"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "작은 보기"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "작은 보기 및 영화관"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "영화관"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "영화관 및 전체 화면"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "전체 화면"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "PIP 모드"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "퍼간 동영상"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360도 동영상"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "배터리 사용 중"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "기기가 배터리 전원으로 작동 중일 때"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "일반"
+  },
+  "setting_theme_label": {
+    "message": "디자인(테마)"
+  },
+  "setting_theme_option_m1": {
+    "message": "밝은 테마"
+  },
+  "setting_theme_option_0": {
+    "message": "기본"
+  },
+  "setting_theme_option_1": {
+    "message": "어두운 테마"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "디자인(전체 화면)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "밝은 테마"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "기본"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "어두운 테마"
+  },
+  "setting_enabled_label": {
+    "message": "사용"
+  },
+  "setting_webGL_disabled": {
+    "message": "브라우저에서 WebGL이 사용 중지되어 있습니다."
+  },
+  "setting_frameSync_value_0": {
+    "message": "디코딩 프레임 속도"
+  },
+  "setting_frameSync_value_1": {
+    "message": "디스플레이 프레임 속도"
+  },
+  "setting_frameSync_value_2": {
+    "message": "동영상 프레임 속도"
+  },
+  "value_off": {
+    "message": "사용 안함"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$초",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1프레임"
+  },
+  "value_frames": {
+    "message": "$VALUE$프레임",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "최대 fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "신규"
+  },
+  "badge_experimental": {
+    "message": "실험"
+  },
+  "menu_aria_label": {
+    "message": "앰비언트 라이트 설정 메뉴"
+  },
+  "menu_button_tooltip": {
+    "message": "앰비언트 라이트 설정"
+  },
+  "menu_button_loading_paused": {
+    "message": "앰비언트 라이트 메뉴 로드가 일시중지되었습니다."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "앰비언트 라이트 및 메뉴 로드가 일시중지되었습니다."
+  },
+  "menu_button_loading_waiting": {
+    "message": "동영상과 페이지가 먼저 로드될 때까지 기다리는 중..."
+  },
+  "menu_button_load_failed": {
+    "message": "앰비언트 라이트를 로드하지 못했습니다:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "앰비언트 라이트가 업데이트되어 새로운 설정이 추가되었습니다\n새로운 기능을 보려면 클릭하세요"
+  },
+  "menu_updates_title": {
+    "message": "버전 $VERSION$의 변경사항:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "닫으려면 클릭하세요"
+  },
+  "menu_warning_close": {
+    "message": "경고 닫기"
+  },
+  "menu_troubleshoot_link": {
+    "message": "성능 문제 해결"
+  },
+  "menu_import_export_tooltip": {
+    "message": "설정을 내보내거나 가져오는 방법:\n1. 확장 프로그램 아이콘을 클릭해 옵션을 엽니다.\n2. \"설정 가져오기/내보내기\"까지 아래로 스크롤합니다"
+  },
+  "menu_reset_all": {
+    "message": "모든 설정 초기화"
+  },
+  "menu_reset_confirm": {
+    "message": "모든 설정을 초기화하고 보기 페이지를 새로고침하시겠습니까?"
+  },
+  "menu_feedback_link": {
+    "message": "의견 보내기 또는 평가하기"
+  },
+  "donate_title": {
+    "message": "기부로 개발자 후원하기"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "단축키를 변경하려면 여기를 클릭한 후 키를 누르세요\n(이 단축키를 사용 중지하려면 Backspace, Delete 또는 Esc 키를 누르세요)"
+  },
+  "menu_more_info": {
+    "message": "자세히 알아보려면 클릭하세요"
+  },
+  "menu_setting_unavailable": {
+    "message": "이 설정은 사용할 수 없습니다"
+  },
+  "menu_right_click_reset": {
+    "message": "초기화하려면 마우스 오른쪽 버튼으로 클릭하세요"
+  },
+  "menu_option_set_to": {
+    "message": "$OPTION$(으)로 설정",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "\"$SETTING$\" 설정에 의해 제어됩니다.\n이 설정을 직접 조정하면 \"$SETTING$\" 설정이 꺼집니다",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "동영상이 정지 화면으로 감지되었습니다\n프레임 속도가 0.2 fps로 제한되었습니다\n\n다음 고급 설정에 의해 제한됨:\n품질 > 정지 영상에서 절전"
+  },
+  "menu_info_small_movements": {
+    "message": "동영상에서 작은 움직임만 감지되었습니다\n프레임 속도가 1 fps로 제한되었습니다\n\n다음 고급 설정에 의해 제한됨:\n품질 > 정지 영상에서 절전"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "또한 WebGL 렌더러가 이전에 $DATE$ $TIME$에 실패했습니다",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "$DATE$ $TIME$에 로드하지 못했습니다",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "브라우저의 하드웨어 가속(그래픽 가속) 및 WebGL 설정을 확인하거나, 이 메뉴 상단의 \"성능 문제 해결\" 링크를 클릭해 문제를 해결하세요."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "참고: 이 설정을 다시 켜서 재시도할 수 있습니다. WebGL 렌더러가 다시 실패하면 실패한 시간이 업데이트됩니다."
+  },
+  "warning_error_occurred": {
+    "message": "오류가 발생했습니다:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "로드하지 못했습니다.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "이전 설정을 불러올 수 없습니다. 웹페이지를 새로고침해 다시 시도하세요.\n확장 프로그램을 업데이트한 후에 발생할 수 있는 문제입니다.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "이전 설정을 불러올 수 없습니다. 브라우저의 확장 프로그램 저장소가 손상되었습니다.\n브라우저 저장소를 복원한 다음 확장 프로그램을 다시 로드하세요.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "이전 설정을 불러오는 데 5초 넘게 걸리고 있습니다.\n이 경고가 처음 표시되었고 사라지지 않는다면 확장 프로그램이 업데이트되었을 수 있습니다.\n웹페이지를 새로고침하면 업데이트가 완료됩니다.\n\n하지만 이 문제가 자주 발생한다면 다음과 같은 원인이 있을 수 있습니다.\n- 다른 확장 프로그램이 이 웹페이지의 코드 실행을 오랫동안 차단하고 있습니다.\n  다른 확장 프로그램을 일시적으로 사용 중지해 어떤 확장 프로그램이 원인인지 확인하세요.\n- 컴퓨터가 매우 느리거나 다른 애플리케이션에서도 자주 멈춘다면\n  하드웨어, 특히 메모리(DDR)에 문제가 있을 수 있습니다."
+  },
+  "warning_save_failed_too_often": {
+    "message": "설정이 너무 자주 변경되어 변경사항을 저장하지 못했습니다.\n몇 초 동안 기다려 주세요..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "확장 프로그램이 업데이트되어 변경사항을 저장하지 못했습니다.\n웹페이지를 새로고침해 업데이트된 확장 프로그램을 로드하세요."
+  },
+  "warning_resource_failed": {
+    "message": "리소스를 로드하지 못했습니다. 웹페이지를 새로고침해 다시 시도하세요.\n확장 프로그램을 업데이트한 후에 발생할 수 있는 문제입니다.\n\n이 문제가 자주 발생한다면 브라우저 DevTools의 JavaScript 콘솔 패널에서 오류를 확인하세요.\n팁: 다음 URL과 관련된 오류를 찾아보세요: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "확장 프로그램이 업데이트, 새로고침 또는 삭제되어 이 웹페이지에서 확장 프로그램을 로드하지 못했습니다.\n웹페이지를 새로고침해 확장 프로그램을 다시 로드하세요."
+  },
+  "warning_drm": {
+    "message": "YouTube에서 이 동영상에 DRM 보호를 적용했기 때문에 앰비언트 라이트를 표시할 수 없습니다"
+  },
+  "warning_vr": {
+    "message": "앰비언트 라이트는 VR 동영상을 지원하지 않습니다"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "동영상을 앰비언트 라이트와 동기화할 수 없습니다. 페이지에 html5-video-container 요소가 없습니다. YouTube 디자인이 업데이트되었기 때문일 가능성이 높습니다. 이 문제는 곧 새 버전에서 수정될 예정입니다."
+  },
+  "warning_draw_failed_security": {
+    "message": "앰비언트 라이트를 표시하지 못했습니다\n\n새로고침하면 해결될 수도 있지만, 브라우저가 이 특정 YouTube 동영상의 픽셀을 앰비언트 라이트가 읽지 못하도록 차단하고 있을 가능성이 높습니다. 다른 YouTube 동영상은 이 문제 없이 시청할 수 있을 것입니다."
+  },
+  "warning_draw_failed": {
+    "message": "앰비언트 라이트를 표시하지 못했습니다\n\n페이지를 새로고침하면 해결될 수 있습니다. 해결되지 않으면 이 YouTube 동영상에 특정한 문제가 있을 수 있습니다. 아래의 오류 메시지를 검색해 보는 것도 도움이 될 수 있습니다.\n\n오류: $NAME$\n원인: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "배터리 사용 중에 앰비언트 라이트를 끄는 데 필요한 배터리 충전 상태를 감지하지 못했습니다.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "브라우저에서 이 기기가 느리다고 경고했습니다. 그래픽 카드가 있다면 브라우저에서 하드웨어 가속(그래픽 가속)을 사용 설정하세요.\n(성능 향상을 위해 해상도 설정을 25%로 낮췄습니다)"
+  },
+  "warning_out_of_memory": {
+    "message": "그래픽 카드의 메모리가 부족해 앰비언트 라이트를 표시하거나 검은 띠를 감지하지 못했습니다. 그래픽 카드의 메모리를 확보한 후 웹페이지를 새로고침해 다시 시도하세요.\n\n자세한 오류 메시지: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "디스크/드라이브에 여유 공간이 없어 설정을 브라우저 저장소에 저장하지 못했습니다. 디스크/드라이브의 공간을 확보하세요.\n\n자세한 오류 메시지: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "디스크/드라이브에 여유 공간이 없어 데이터를 파일에 저장하지 못했습니다. 디스크/드라이브의 공간을 확보하세요.\n\n자세한 오류 메시지: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "GPU 비정상 종료 후 렌더러를 복원하지 못했습니다."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "GPU 비정상 종료 후 렌더러 복원에 3번 실패했습니다."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "GPU 비정상 종료 후 WebGL 렌더러를 복원하지 못했습니다."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "GPU 비정상 종료 후 WebGL 렌더러 복원에 3번 실패했습니다."
+  },
+  "warning_webgl_change_failed": {
+    "message": "GPU 비정상 종료로 인해 WebGL 렌더러를 변경하지 못했습니다."
+  },
+  "warning_webgl_create_failed": {
+    "message": "GPU 비정상 종료로 인해 WebGL 렌더러를 생성하지 못했습니다."
+  },
+  "warning_no_gpu_available": {
+    "message": "브라우저가 GPU를 사용할 수 없습니다. GPU 또는 하드웨어 가속을 사용 중지했거나 GPU가 비정상 종료되지 않았나요?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "검은 띠/색상 띠를 감지하지 못했습니다."
+  },
+  "warning_crash_tips": {
+    "message": "웹페이지를 새로고침해 다시 시도하거나 브라우저를 다시 시작하세요.\n\n가능한 원인:\n- 다른 애플리케이션이 GPU 메모리를 모두 사용하고 있습니다.\n- 동시에 표시된 YouTube 웹페이지가 너무 많습니다. GPU가 동시에 렌더링할 수 있는 앰비언트 라이트의 수는 제한되어 있습니다.\n- 설정을 GPU와 호환되지 않는 값으로 변경했습니다. 마지막 변경을 되돌리고 웹페이지를 새로고침하세요. 또는 오른쪽 상단의 초기화 버튼으로 모든 설정을 초기화하세요."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "또 다른 해결 방법으로 \"품질\" > \"WebGL 렌더러\" 설정을 끌 수 있습니다(고급 설정입니다). 단, 이 경우 기존 렌더러는 전력을 더 많이 사용한다는 점에 유의하세요."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "이전 테마 전환 시도가 실패했기 때문에, 페이지가 반복해서 새로고침되지 않도록 밝은 테마로의 자동 전환이 10초 동안 사용 중지되었습니다."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "이전 테마 전환 시도가 실패했기 때문에, 페이지가 반복해서 새로고침되지 않도록 어두운 테마로의 자동 전환이 10초 동안 사용 중지되었습니다."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "페이지 테마를 어두운 테마에서 밝은 테마로 전환하지 못했습니다."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "페이지 테마를 밝은 테마에서 어두운 테마로 전환하지 못했습니다."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "페이지 테마를 어두운 테마에서 어두운 테마로 전환하지 못했습니다."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "페이지 테마를 밝은 테마에서 밝은 테마로 전환하지 못했습니다."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "계속 실패하면 \"디자인(테마)\" 설정을 \"기본\"으로 지정해 자동 테마 전환을 완전히 사용 중지하세요.\n(확장 프로그램의 다음 버전에서 수정할 수 있도록 의견 양식을 통해 실패 사실을 알려 주세요)"
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ 설정"
+  },
+  "options_settings_location": {
+    "message": "설정은 동영상 플레이어에서 열 수 있습니다:"
+  },
+  "options_no_button_title": {
+    "message": "설정 버튼이 보이지 않습니다"
+  },
+  "options_no_button_refresh": {
+    "message": "브라우저에서 웹페이지를 새로고침하세요."
+  },
+  "options_no_button_report": {
+    "message": "새로고침한 후에도 설정 버튼이 표시되지 않으면 브라우저 콘솔을 열어(F12 키) 오류나 경고를 찾은 다음 아래 방법으로 신고해 주세요:\n<issue>이슈 만들기</issue> 또는 <form>의견 양식 작성하기</form>"
+  },
+  "options_performance_title": {
+    "message": "성능 문제 해결"
+  },
+  "options_performance_text": {
+    "message": "성능 문제를 해결하려면 <guide>문제 해결 가이드</guide>를 따르세요"
+  },
+  "options_support_title": {
+    "message": "개발자 후원하기"
+  },
+  "options_import_export_title": {
+    "message": "설정 가져오기/내보내기"
+  },
+  "options_file_storage_title": {
+    "message": "파일 저장소"
+  },
+  "options_export_file": {
+    "message": "파일로 내보내기"
+  },
+  "options_import_file": {
+    "message": "파일에서 가져오기"
+  },
+  "options_cloud_storage_title": {
+    "message": "클라우드 저장소(브라우저 계정)"
+  },
+  "options_export_cloud": {
+    "message": "클라우드로 내보내기"
+  },
+  "options_import_cloud": {
+    "message": "클라우드에서 가져오기"
+  },
+  "options_last_cloud_export": {
+    "message": "마지막 클라우드 저장소 내보내기: $DATE$ $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "파일에서 설정 $COUNT$개를 가져왔습니다.\n(새 설정을 사용하려면 열려 있는 YouTube 브라우저 탭을 새로고침하세요.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "클라우드 저장소에서 설정 $COUNT$개를 가져왔습니다.\n(새 설정을 사용하려면 열려 있는 YouTube 브라우저 탭을 새로고침하세요.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "경고 $COUNT$개:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "설정 $COUNT$개를 파일로 내보냈습니다",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "설정 $COUNT$개를 클라우드 저장소로 내보냈습니다",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "가져온 설정 보기(클릭하여 보기)\n참고: blur 설정은 내부적으로 blur2로 변환됩니다"
+  },
+  "options_export_details_title": {
+    "message": "내보낸 설정 보기(클릭하여 보기)"
+  },
+  "options_import_failed": {
+    "message": "설정을 가져오지 못했습니다:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "설정을 내보내지 못했습니다:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "가져올 설정이 없습니다"
+  },
+  "options_export_nothing": {
+    "message": "내보낼 내용이 없습니다. 모든 설정이 아직 기본값입니다."
+  },
+  "options_import_popup_unsupported": {
+    "message": "이 브라우저에서는 옵션 팝업에서 선택한 파일을 읽을 수 없습니다. 대신 이 옵션 페이지에서 다시 시도해 주세요."
+  },
+  "options_import_skipped_unknown": {
+    "message": "\"$NAME$\": $VALUE$ 항목을 건너뛰었습니다. 이 설정은 업데이트 후 삭제되었거나 다른 이름으로 이전되었을 수 있습니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "\"$NAME$\" 항목을 건너뛰었습니다. $VALUE$은(는) 불리언 값이 아닙니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "\"$NAME$\" 항목을 건너뛰었습니다. $VALUE$은(는) 숫자가 아닙니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "\"$NAME$\" 항목을 내림했습니다. $VALUE$은(는) $MIN$부터 $STEP$ 단위로 증가하는 값이 아닙니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "\"$NAME$\" 항목을 조정했습니다. $VALUE$은(는) 최솟값 $MIN$보다 낮습니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "\"$NAME$\" 항목을 조정했습니다. $VALUE$은(는) 최댓값 $MAX$보다 높습니다.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "자동 다운로드가 차단된 경우:\n1. 이 링크를 마우스 오른쪽 버튼으로 클릭합니다\n2. \"다른 이름으로 링크 저장...\"을 클릭합니다"
+  },
+  "options_crash_title": {
+    "message": "비정상 종료 보고서 및 개인 정보 보호"
+  },
+  "options_crash_intro": {
+    "message": "비정상 종료 보고서에는 익명 데이터만 포함되며 30일 후에 삭제됩니다. 하지만 익명 데이터도 여전히 사용자의 데이터입니다. 따라서 아래 설정에서 보고서에 포함될 내용을 직접 선택할 수 있습니다."
+  },
+  "options_crash_allowed_title": {
+    "message": "비정상 종료 보고서에 포함할 수 있는 항목:"
+  },
+  "options_crash_video": {
+    "message": "비정상 종료 시점에 시청 중이던 URL 및 동영상 ID"
+  },
+  "options_crash_technical": {
+    "message": "익명 기술 데이터"
+  },
+  "options_crash_technical_toggle": {
+    "message": "기술 정보 목록 표시"
+  },
+  "options_crash_technical_browser": {
+    "message": "브라우저 버전"
+  },
+  "options_crash_technical_os": {
+    "message": "운영체제 버전"
+  },
+  "options_crash_technical_display": {
+    "message": "디스플레이 성능 정보"
+  },
+  "options_crash_technical_player": {
+    "message": "동영상 플레이어 상태 <note>(동영상 ID나 제목은 포함되지 않습니다)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube 레이아웃 상태 <note>(YouTube 계정 데이터는 포함되지 않습니다)</note>"
+  },
+  "options_crash_state": {
+    "message": "앰비언트 라이트 상태 및 오류 정보"
+  },
+  "options_crash_none": {
+    "message": "모든 체크박스를 선택 해제하면 비정상 종료 보고서가 전송되지 않습니다."
+  },
+  "options_privacy_policy": {
+    "message": "개인정보처리방침"
+  },
+  "options_crash_changed_too_often": {
+    "message": "비정상 종료 보고서 옵션을 너무 여러 번 변경했습니다. 몇 초 동안 기다려 주세요."
+  },
+  "options_sync_warning": {
+    "message": "이미 열려 있는 YouTube 페이지에는 비정상 종료 보고서 옵션의 변경사항을 동기화할 수 없습니다. 옵션을 변경한 후에는 열려 있는 YouTube 페이지를 새로고침하세요."
+  }
+}

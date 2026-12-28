@@ -1,0 +1,85 @@
+Bu uzantı, YouTube videolarını tarayıcınızın içinde ortam ışığıyla çevreler. LED şeritler veya ambilight gibi akıllı ışıklar türünden ek donanıma gerek yok, her şey tarayıcınızda!
+
+
+Gereksinim:
+
+PassMark G3D Mark karşılaştırma testinde en az 5000 puan alan bir ekran kartı önerilir.
+Ekran kartınızın puanını buradan kontrol edin: https://www.videocardbenchmark.net/gpu_list.php
+5000'den düşük bir puanla uzantı yine çalışır, ancak YouTube video sayfası büyük olasılıkla yavaşlar ve/veya takılır.
+
+
+Özellikler:
+
+1. Ortam ışığı
+- Bulanıklık
+- Yayılma
+
+2. Siyah bantlar
+- Siyah bantları kaldır
+- Siyah yan bantları kaldır
+- Renkli bantları da kaldır
+- Ekranı videoyla doldur
+
+3. Video
+- Boyut (ölçek/yakınlaştırma)
+- Gölge
+
+4. Video sayfası içeriği
+- Gölge
+- En üste kaydırılınca gizle
+- Sinema modunda gizle
+- Kaydırma çubuğunu gizle
+
+5. Kalite
+- Senkronizasyon (Enerji, Dengeli, Yüksek, Mükemmel)
+
+6. Genel
+- Kapatıldığında açık temaya geç
+- Etkin/Devre dışı
+
+
+Gelişmiş özellikler:
+1. Ortam ışığı
+- Kenar boyutu
+- Yayılma: Solma başlangıcı
+- Yayılma: Solma eğrisi
+- Debanding (gürültü/dithering)
+
+2. Yönler
+- Üst, sağ, alt, sol
+
+3. Filtreler
+- Parlaklık
+- Kontrast
+- Doygunluk
+
+4. Siyah bantlar
+- Siyah bant algılama ofseti
+- Siyah bant boyutu (elle kontrol)
+- Bantları sonraki videoda sıfırla
+
+5. Video sayfası içeriği
+- Gölge yalnızca metin ve düğmelerde
+- Görsel opaklığı
+
+6. Kalite
+- Kare hızlarını göster
+- Kare hızı sınırı (saniyede)
+- Video senkronizasyonu (ortam ışığıyla)
+- Akıcı hareket (frame blending)
+
+7. Genel
+- Tam ekranda etkinleştir
+
+
+Katkıda bulunun
+
+Bu açık kaynak projenin kaynak kodunu https://github.com/WesselKroos/youtube-ambilight adresinde görüntüleyebilir ve projeye katkıda bulunabilirsiniz
+
+
+Gizlilik ve güvenlik
+
+Bu uzantı yalnızca URL'si https://www.youtube.com ile başlayan sekmelerde çalışır. Uzantı, ortam ışığı efektini yalnızca YouTube'un /watch sayfasında etkinleştirir
+
+Gönderilen tek istekler Sentry.io'ya iletilen çökme raporlarıdır. Başka hiçbir web sunucusuna, web sitesine veya API'ye istek gönderilmez.
+Bunu yaparken uzantı Do Not Track (İzleme) tercihinizi dikkate alır. Do Not Track hakkında daha fazla bilgi için https://allaboutdnt.com adresini ziyaret edin

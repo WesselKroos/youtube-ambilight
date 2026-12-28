@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "tr"
+  },
+  "extension_description": {
+    "message": "Ortam ışığıyla YouTube™ videolarına kendinizi kaptırın!"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "Ayarlar"
+  },
+  "setting_advancedSettings_label": {
+    "message": "Gelişmiş"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "İstatistikler"
+  },
+  "setting_showFPS_label": {
+    "message": "Kare hızları"
+  },
+  "setting_showFrametimes_label": {
+    "message": "Kare süresi grafiği"
+  },
+  "setting_showFrametimes_description": {
+    "message": "CPU gücü kullanır"
+  },
+  "setting_showFrametimes_help": {
+    "message": "Ölçülen ekran kare hızı gerçek performansı yansıtmaz.\nÇünkü ölçümün kendisi CPU kullanımını bir miktar artırır.\nYine de bu istatistik başka sorunları ayıklamak için yararlı olabilir."
+  },
+  "setting_showResolutions_label": {
+    "message": "Çözünürlükler ve çizim süreleri"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "Bant algılama"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "Kalite"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL oluşturucu (daha az güç)"
+  },
+  "setting_webGL_description": {
+    "message": "Değişiklik web sayfasını yeniden yükler"
+  },
+  "setting_resolution_label": {
+    "message": "Çözünürlük"
+  },
+  "setting_framerateLimit_label": {
+    "message": "Kare hızı sınırı (saniyede)"
+  },
+  "setting_frameSync_label": {
+    "message": "Senkronizasyon"
+  },
+  "setting_frameSync_help": {
+    "message": "Ortam ışığı karelerini video kareleriyle senkronize etmek için ne kadar enerji harcanacağını belirler.\n\nÇözülen kare hızı: En düşük CPU ve GPU kullanımı.\nAtlanan ve geciken karelere yol açabilir.\n\nEkran kare hızı: En yüksek CPU ve GPU kullanımı.\nYüksek yenileme hızlı monitörlerde (120 Hz ve üzeri) ve 1080p'den yüksek videolarda yine de geciken karelere yol açabilir.\n\nVideo kare hızı: En düşük CPU ve GPU kullanımı.\nKareleri her zaman senkronize tutmak için en yeni tarayıcı teknolojisini kullanır."
+  },
+  "setting_frameSync_option_0": {
+    "message": "Çözülen"
+  },
+  "setting_frameSync_option_1": {
+    "message": "Ekran"
+  },
+  "setting_frameSync_option_2": {
+    "message": "Video"
+  },
+  "setting_energySaver_label": {
+    "message": "Durağan videolarda enerji tasarrufu"
+  },
+  "setting_energySaver_help": {
+    "message": "Görüntüsü (neredeyse) durağan olan videolarda kare hızını sınırlar\n\nSabit görüntü: 5 saniyede 1 kare\nKüçük hareketler: saniyede 1 kare"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "Sayfa yükleme hızına öncelik ver"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "Ortam ışığını sayfa yüklendikten sonra yükler"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube yanıt hızı düzeltmeleri"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "Web sayfasının yanıt hızını artırır"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "/watch sayfasındaki iyileştirmelerden bazıları:\n- Web sayfasını daha hızlı yeniden boyutlandırma ve kaydırma (En çok 100'den fazla yorum yüklendikten sonra fark edilir)\n- Yorumların ve/veya ilgili videoların daha hızlı yüklenmesi\n- İlerleme çubuğunda daha akıcı sarma (En çok 100'den fazla yorum yüklendikten sonra veya canlı sohbet penceresi açıkken fark edilir)\n- Canlı sohbette daha akıcı kaydırma (yeni mesajlar da sohbete daha hızlı eklenir)\n- Oynatma listesinde daha akıcı kaydırma (En çok 25'ten fazla video içeren oynatma listelerinde fark edilir)\n- Oynatma listesindeki videoları daha akıcı sürükleme/yeniden sıralama (En çok 25'ten fazla video içeren oynatma listelerinde fark edilir)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "Debanding optimizasyonu"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "Normal karıştırma modu, LCD ekranlarda koyu renklerdeki banding'i (renk şeritlenmesini) gidermek için uygundur.\nOLED ekranlarda ise saf siyahları korumak için “overlay” karıştırma modunu kullanmak daha iyidir."
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (normal)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (overlay)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "Sayfa üst çubuğu"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "Gölge boyutu"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "Gölge opaklığı"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "Görsel opaklığı"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "Arka plan opaklığı"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "Yalnızca aşağı kaydırılınca geçerli"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "Sayfa içeriği"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "Gölge boyutu"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "Gölge opaklığı"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "Gölge yalnızca metin ve düğmelerde"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "Kaydırma ve video takılmasını azaltır"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "Görsel opaklığı"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "Düğme ve kutu arka planı opaklığı"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "Arka plan griliği"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "Sinema modunda her şeyi gizle"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "İlgili videolar kaydırılabilir listede"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "Yorumlarda kaydırmayı da iyileştirir"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "Kaydırma çubuğunu gizle"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "Video"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "Boyut (küçük modda)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "Boyut (sinema modunda)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "Boyut (tam ekranda)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "Gölge boyutu"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "Gölge opaklığı"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "Debanding (gürültü)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "Debanding (gürültü/dithering) hakkında daha fazla bilgi için tıklayın.\nİpucu: OLED ekranlarda saf siyahları korumak için “Kalite > Debanding optimizasyonu” ayarını “OLED” olarak değiştirin."
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "Video senkronizasyonu (ortam ışığıyla)"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "Video karelerini ortam ışığının kare sürelerine göre geciktirir.\nBöylece ortam ışığı videoyla her zaman senkronize kalır,\nancak takılmalara ve/veya atlanan karelere yol açabilir."
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "Video senkronizasyonu: Kapatma eşiği"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "Karelerin bu yüzdesi atlanınca kapanır"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "Video titremesi geçici çözümü"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "CPU ve GPU gücü kullanır"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium'daki bir hata, ekranınızın kare hızı 60 Hz'den yüksek olduğunda \nvideo oynatmanın titremesine neden olur. Bu geçici çözüm, tarayıcıyı \nekranınızın kare hızında çalışmaya zorlayarak titremeyi önler. \nChromium tabanlı tarayıcılardaki bu hata hakkında daha fazla bilgi için soru işaretini tıklayın."
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "Video bozulmaları geçici çözümü"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "Bu geçici çözüm şunun için kapatılmalı: \nNVidia RTX Virtual Super Resolution (VSR)"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "Bu geçici çözüm, videolar donanım hızlandırmalı yer paylaşımlarında (MPO)\ngösterilirken ortaya çıkan çeşitli görüntü bozulmalarını/hataları giderebilir.\nÖrnekler: rastgele siyah/beyaz kareler, kırpışma veya sıkıştırılmış video.\n\nBu bozulmalar/hatalar hakkında daha fazla ve güncel bilgi için soru işaretini tıklayın."
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "Siyah ve renkli bantları kaldır"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "Siyah bantları kaldır"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "CPU gücü kullanır"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "Siyah yan bantları kaldır"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "CPU gücü kullanır"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "Algılama: Renkli bantları kaldır"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "Algılama: Ofset"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "Algılama: Kare ortalaması"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "Ortalama bant boyutunun algılanacağı video karesi sayısı. \nDaha az kare algılamayı hızlandırır, \nancak hatalı algılamaların sayısını da artırır."
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "Algılama: Kesinlik eşiği"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "%10'da yalnızca belirgin bantlar kaldırılır.\nDaha yüksek bir yüzde, içinde bazı öğeler bulunan bantları da kaldırabilir.\nÇok daha yüksek bir yüzde ise görüntüyü ortadaki kare biçimli bir öğeye kadar kırpabilir."
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "Algılama: Eşitsizlik eşiği"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "Daha yüksek yüzdeler daha eşitsiz bantları da algılar.\nÖrneğin: Üst bant alt banttan küçükse bantlar eşitsizdir.\nAncak yüksek bir yüzde, düz nesnelerin veya çizgilerin bant sanılması riskini de artırır."
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "Bant boyutu"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "Yan bant boyutu"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "Bantları sonraki videoda sıfırla"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "Kaldırılan bantları videoyla doldur"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "Filtreler"
+  },
+  "setting_brightness_label": {
+    "message": "Parlaklık"
+  },
+  "setting_contrast_label": {
+    "message": "Kontrast"
+  },
+  "setting_vibrance_label": {
+    "message": "Renkler"
+  },
+  "setting_saturation_label": {
+    "message": "Doygunluk"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR filtreleri"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "Parlaklık"
+  },
+  "setting_hdrContrast_label": {
+    "message": "Kontrast"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "Doygunluk"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "Yönler"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "Üst"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "Sağ"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "Alt"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "Sol"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "Ortam ışığı"
+  },
+  "setting_blur2_label": {
+    "message": "Bulanıklık"
+  },
+  "setting_blur2_description": {
+    "message": "GPU belleği kullanır"
+  },
+  "setting_edge_label": {
+    "message": "Kenar boyutu"
+  },
+  "setting_edge_description": {
+    "message": "Değişimi daha iyi görmek için: Bulanıklığı %0 yapın"
+  },
+  "setting_spread_label": {
+    "message": "Yayılma"
+  },
+  "setting_spread_description": {
+    "message": "GPU gücü kullanır"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "Yayılma: Solma başlangıcı"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "Yayılma: Solma eğrisi"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "Değişimi daha iyi görmek için: Bulanıklığı %0 yapın"
+  },
+  "setting_debandingStrength_label": {
+    "message": "Debanding (gürültü)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "Debanding (gürültü/dithering) hakkında daha fazla bilgi için tıklayın.\nİpucu: OLED ekranlarda saf siyahları korumak için “Kalite > Debanding optimizasyonu” ayarını “OLED” olarak değiştirin."
+  },
+  "setting_frameFading_label": {
+    "message": "Yumuşak geçiş süresi"
+  },
+  "setting_frameFading_description": {
+    "message": "GPU belleği kullanır"
+  },
+  "setting_frameFading_help": {
+    "message": "Ortam ışığındaki değişiklikler arasında yumuşak geçiş yapar"
+  },
+  "setting_flickerReduction_label": {
+    "message": "Kırpışma azaltma"
+  },
+  "setting_flickerReduction_help": {
+    "message": "Ortam ışığındaki parlaklık değişimlerinin hızını sınırlayarak kırpışmayı azaltır"
+  },
+  "setting_frameBlending_label": {
+    "message": "Akıcı hareket (frame blending)"
+  },
+  "setting_frameBlending_description": {
+    "message": "GPU gücü kullanır. “Video senkronizasyonu” ile de çalışır"
+  },
+  "setting_frameBlending_help": {
+    "message": "Frame blending hakkında daha fazla bilgi için tıklayın"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "Akıcı hareket gücü"
+  },
+  "setting_fixedPosition_label": {
+    "message": "Sabit konum"
+  },
+  "setting_fixedPosition_description": {
+    "message": "Sayfanın kaydırma konumunu yok sayar"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "Görüntüleme modları"
+  },
+  "setting_enableInViews_label": {
+    "message": "Etkin olduğu düzenler"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "Tümü"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "Küçük"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "Küçük ve Sinema"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "Sinema"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "Sinema ve Tam ekran"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "Tam ekran"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "Pencere içinde pencere"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "Yerleştirilmiş videolar"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360 videolar"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "Pil gücündeyken"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "Cihazınızın pili boşalırken"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "Genel"
+  },
+  "setting_theme_label": {
+    "message": "Görünüm (tema)"
+  },
+  "setting_theme_option_m1": {
+    "message": "Açık tema"
+  },
+  "setting_theme_option_0": {
+    "message": "Varsayılan"
+  },
+  "setting_theme_option_1": {
+    "message": "Koyu tema"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "Görünüm (tam ekranda)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "Açık tema"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "Varsayılan"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "Koyu tema"
+  },
+  "setting_enabled_label": {
+    "message": "Etkin"
+  },
+  "setting_webGL_disabled": {
+    "message": "Tarayıcınızda WebGL'i devre dışı bıraktınız."
+  },
+  "setting_frameSync_value_0": {
+    "message": "Çözülen kare hızı"
+  },
+  "setting_frameSync_value_1": {
+    "message": "Ekran kare hızı"
+  },
+  "setting_frameSync_value_2": {
+    "message": "Video kare hızı"
+  },
+  "value_off": {
+    "message": "Kapalı"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ saniye",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 kare"
+  },
+  "value_frames": {
+    "message": "$VALUE$ kare",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "maks. fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "Yeni"
+  },
+  "badge_experimental": {
+    "message": "Deneysel"
+  },
+  "menu_aria_label": {
+    "message": "Ortam ışığı ayarlar menüsü"
+  },
+  "menu_button_tooltip": {
+    "message": "Ortam ışığı ayarları"
+  },
+  "menu_button_loading_paused": {
+    "message": "Ortam ışığı menüsünün yüklenmesi duraklatıldı."
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "Ortam ışığı ve menüsünün yüklenmesi duraklatıldı."
+  },
+  "menu_button_loading_waiting": {
+    "message": "Önce videonun ve sayfanın yüklenmesi bekleniyor..."
+  },
+  "menu_button_load_failed": {
+    "message": "Ortam ışığı yüklenemedi:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "Ortam ışığı yeni ayarlarla güncellendi\nYenilikleri görmek için tıklayın"
+  },
+  "menu_updates_title": {
+    "message": "$VERSION$ sürümündeki değişiklikler:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "Kapatmak için tıklayın"
+  },
+  "menu_warning_close": {
+    "message": "Uyarıyı kapat"
+  },
+  "menu_troubleshoot_link": {
+    "message": "Performans sorunlarını giderin"
+  },
+  "menu_import_export_tooltip": {
+    "message": "Ayarları dışa veya içe aktarmak için:\n1. Seçenekleri açmak için uzantı simgesini tıklayın.\n2. Aşağı kaydırarak “Ayarları içe / dışa aktar” bölümüne gidin"
+  },
+  "menu_reset_all": {
+    "message": "Tüm ayarları sıfırla"
+  },
+  "menu_reset_confirm": {
+    "message": "TÜM ayarları sıfırlamak ve izleme sayfasını yeniden yüklemek istediğinizden emin misiniz?"
+  },
+  "menu_feedback_link": {
+    "message": "Geri bildirim veya puan verin"
+  },
+  "donate_title": {
+    "message": "Bağış yaparak destek olun"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "Kısayol tuşunu değiştirmek için burayı tıklayıp bir tuşa basın\n(Bu kısayol tuşunu devre dışı bırakmak için Backspace, Delete veya Escape tuşuna basın)"
+  },
+  "menu_more_info": {
+    "message": "Daha fazla bilgi için tıklayın"
+  },
+  "menu_setting_unavailable": {
+    "message": "Bu ayar kullanılamıyor"
+  },
+  "menu_right_click_reset": {
+    "message": "Sıfırlamak için sağ tıklayın"
+  },
+  "menu_option_set_to": {
+    "message": "Şuna ayarla: $OPTION$",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "“$SETTING$” ayarı tarafından kontrol ediliyor.\nBu ayarı elle değiştirmek “$SETTING$” ayarını kapatır",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "Videonun sabit bir görüntü olduğu algılandı\nKare hızı şuna sınırlandı: 0,2 fps\n\nSınırlayan gelişmiş ayar:\nKalite > Durağan videolarda enerji tasarrufu"
+  },
+  "menu_info_small_movements": {
+    "message": "Videoda yalnızca küçük hareketler algılandı\nKare hızı şuna sınırlandı: 1 fps\n\nSınırlayan gelişmiş ayar:\nKalite > Durağan videolarda enerji tasarrufu"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "Ayrıca WebGL oluşturucu daha önce şu zamanda başarısız oldu: $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "Şu zamanda yüklenemedi: $TIME$ $DATE$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "Tarayıcınızdaki Donanım hızlandırma (Grafik hızlandırma) ve WebGL ayarlarını kontrol edin veya bu sorunu gidermek için bu menünün üst kısmındaki “Performans sorunlarını giderin” bağlantısını tıklayın."
+  },
+  "menu_webgl_reenable_note": {
+    "message": "Not: Yeniden denemek için bu ayarı tekrar etkinleştirebilirsiniz. WebGL oluşturucu yine başarısız olursa başarısız olduğu zaman güncellenir."
+  },
+  "warning_error_occurred": {
+    "message": "Bir hata oluştu:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "Yüklenemedi.\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "Önceki ayarlarınız yüklenemiyor. Yeniden denemek için web sayfasını yenileyin.\nBu durum, uzantıyı güncelledikten sonra ortaya çıkabilir.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "Önceki ayarlarınız yüklenemiyor. Tarayıcınızın uzantı depolama alanı hasar görmüş.\nTarayıcınızın depolama alanını geri yükleyin, ardından uzantıyı yeniden yükleyin.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "Önceki ayarlarınızın yüklenmesi 5 saniyeden uzun sürüyor.\nBu ilk uyarınızsa ve kaybolmuyorsa uzantı güncellenmiş olabilir.\nGüncellemeyi tamamlamak için web sayfasını yeniden yükleyebilirsiniz.\n\nAncak bu sık sık oluyorsa olası nedenlerden bazıları şunlardır:\n- Başka bir uzantı bu web sayfasında kod yürütülmesini uzun süre engelliyor.\n  Hangisi olduğunu bulmak için diğer uzantıları geçici olarak devre dışı bırakın.\n- Bilgisayarınız çok yavaşsa veya başka uygulamalarda da sık sık donuyorsa\n  donanımınızda, büyük olasılıkla bellekte (DDR), bir sorun olabilir."
+  },
+  "warning_save_failed_too_often": {
+    "message": "Ayarlar çok sık değiştirildiği için değişiklikler kaydedilemedi.\nBirkaç saniye bekleyin..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "Uzantı güncellendiği için değişiklikler kaydedilemedi.\nGüncellenen uzantıyı yüklemek için web sayfasını yenileyin."
+  },
+  "warning_resource_failed": {
+    "message": "Bir kaynak yüklenemedi. Yeniden denemek için web sayfasını yeniden yükleyin.\nBu durum, uzantıyı güncelledikten sonra ortaya çıkabilir.\n\nBu sık sık oluyorsa hatayı tarayıcınızın DevTools JavaScript konsol panelinde görüntüleyin.\nİpucu: Şu URL'lerle ilgili hataları arayın: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "Uzantı güncellendiği, yeniden yüklendiği veya kaldırıldığı için bu web sayfasında yüklenemedi.\nUzantıyı yeniden yüklemek için web sayfasını yeniden yükleyin."
+  },
+  "warning_drm": {
+    "message": "YouTube bu videoya DRM koruması uyguladığı için ortam ışığı gösterilemiyor"
+  },
+  "warning_vr": {
+    "message": "Ortam ışığı VR videoları desteklemez"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "Video ortam ışığıyla senkronize edilemiyor. html5-video-container öğesi sayfada bulunmuyor. Bunun nedeni büyük olasılıkla YouTube tasarımındaki bir güncellemedir. Sorun muhtemelen yakında yeni bir sürümle giderilecektir."
+  },
+  "warning_draw_failed_security": {
+    "message": "Ortam ışığı gösterilemedi\n\nSayfayı yenilemek işe yarayabilir, ancak büyük olasılıkla tarayıcınız ortam ışığının bu YouTube videosunun piksellerini okumasına izin vermiyor. Diğer YouTube videolarını muhtemelen bu sorun olmadan izleyebilirsiniz."
+  },
+  "warning_draw_failed": {
+    "message": "Ortam ışığı gösterilemedi\n\nSayfayı yenilemek işe yarayabilir. Yaramazsa bu YouTube videosuna özgü bir sorun olabilir. Aşağıdaki hata mesajını internette aramak da yardımcı olabilir.\n\nHata: $NAME$\nNeden: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "Pil gücündeyken ortam ışığını devre dışı bırakmak için pilinizin şarj durumu algılanamadı.\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "Tarayıcı bu cihazın yavaş olduğu konusunda uyardı. Ekran kartınız varsa tarayıcıda donanım hızlandırmayı (grafik hızlandırmayı) etkinleştirdiğinizden emin olun.\n(Daha iyi performans için çözünürlük ayarı %25'e düşürüldü)"
+  },
+  "warning_out_of_memory": {
+    "message": "Ekran kartınızın belleği dolduğu için ortam ışığı gösterilemedi veya siyah bantlar algılanamadı. Ekran kartınızın belleğinde yer açın ve yeniden denemek için web sayfasını yenileyin.\n\nAyrıntılı hata mesajı: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "Diskinizde/sürücünüzde boş alan olmadığı için ayar(lar) tarayıcınızın depolama alanına kaydedilemedi. Diskinizde/sürücünüzde yer açın.\n\nAyrıntılı hata mesajı: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "Diskinizde/sürücünüzde boş alan olmadığı için veriler dosyaya kaydedilemedi. Diskinizde/sürücünüzde yer açın.\n\nAyrıntılı hata mesajı: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "Oluşturucu bir GPU çökmesinden sonra geri yüklenemedi."
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "Oluşturucu bir GPU çökmesinden sonra 3 kez geri yüklenemedi."
+  },
+  "warning_webgl_restore_failed": {
+    "message": "WebGL oluşturucu bir GPU çökmesinden sonra geri yüklenemedi."
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "WebGL oluşturucu bir GPU çökmesinden sonra 3 kez geri yüklenemedi."
+  },
+  "warning_webgl_change_failed": {
+    "message": "WebGL oluşturucu bir GPU çökmesi nedeniyle değiştirilemedi."
+  },
+  "warning_webgl_create_failed": {
+    "message": "WebGL oluşturucu bir GPU çökmesi nedeniyle başlatılamadı."
+  },
+  "warning_no_gpu_available": {
+    "message": "Tarayıcınız GPU'nuzu kullanamıyor. GPU'nuzu veya donanım hızlandırmayı devre dışı mı bıraktınız ya da GPU'nuz mu çöktü?"
+  },
+  "warning_bar_detection_failed": {
+    "message": "Siyah/renkli bantlar algılanamadı."
+  },
+  "warning_crash_tips": {
+    "message": "Yeniden denemek için web sayfasını yeniden yükleyin veya tarayıcınızı yeniden başlatın.\n\nOlası nedenler:\n- GPU'nuzun belleği başka bir uygulama tarafından tamamen kullanılıyor.\n- Aynı anda çok fazla YouTube web sayfası görünür durumda. GPU'nuz aynı anda yalnızca sınırlı sayıda ortam ışığı oluşturabilir.\n- Bir ayarı GPU'nuzla uyumsuz bir değere getirdiniz. Son değişikliğinizi geri alın ve web sayfasını yenileyin. Veya sağ üstteki sıfırlama düğmesiyle tüm ayarları sıfırlayın."
+  },
+  "warning_crash_tips_webgl": {
+    "message": "Başka bir olası geçici çözüm, “Kalite” > “WebGL oluşturucu” ayarını kapatmaktır (Bu bir gelişmiş ayardır). Ancak bunu yaparsanız eski oluşturucunun daha fazla güç gerektirdiğini unutmayın."
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "Önceki tema değiştirme denemesi başarısız olduğundan, sayfanın tekrar tekrar yenilenmesini önlemek için açık görünüme otomatik geçiş 10 saniyeliğine devre dışı bırakıldı."
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "Önceki tema değiştirme denemesi başarısız olduğundan, sayfanın tekrar tekrar yenilenmesini önlemek için koyu görünüme otomatik geçiş 10 saniyeliğine devre dışı bırakıldı."
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "Sayfa teması koyu moddan açık moda geçirilemedi."
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "Sayfa teması açık moddan koyu moda geçirilemedi."
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "Sayfa teması koyu moddan koyu moda geçirilemedi."
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "Sayfa teması açık moddan açık moda geçirilemedi."
+  },
+  "warning_theme_toggle_tip": {
+    "message": "Başarısız olmaya devam ederse otomatik görünüm geçişini kalıcı olarak devre dışı bırakmak için “Görünüm (tema)” ayarını “Varsayılan” olarak ayarlayın.\n(Uzantının bir sonraki sürümünde düzeltebilmem için başarısız olduğunu geri bildirim formuyla bana bildirin)"
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ ayarları"
+  },
+  "options_settings_location": {
+    "message": "Ayarlara video oynatıcıdan erişebilirsiniz:"
+  },
+  "options_no_button_title": {
+    "message": "Ayarlar düğmesini göremiyorum"
+  },
+  "options_no_button_refresh": {
+    "message": "Lütfen web sayfasını tarayıcıda yenileyin."
+  },
+  "options_no_button_report": {
+    "message": "Yeniledikten sonra ayarlar düğmesi hâlâ görünmüyorsa tarayıcınızın konsolunu açıp (F12 tuşuna basın) hata veya uyarı olup olmadığına bakabilir ve bunları şu yollarla bildirebilirsiniz:\n<issue>sorun kaydı oluşturarak</issue> veya <form>geri bildirim formunu doldurarak</form>"
+  },
+  "options_performance_title": {
+    "message": "Performans sorunlarını düzeltin"
+  },
+  "options_performance_text": {
+    "message": "Performans sorunlarını çözmek için <guide>sorun giderme kılavuzunu</guide> izleyin"
+  },
+  "options_support_title": {
+    "message": "Bana destek olun"
+  },
+  "options_import_export_title": {
+    "message": "Ayarları içe / dışa aktar"
+  },
+  "options_file_storage_title": {
+    "message": "Dosya depolama"
+  },
+  "options_export_file": {
+    "message": "Dosyaya aktar"
+  },
+  "options_import_file": {
+    "message": "Dosyadan içe aktar"
+  },
+  "options_cloud_storage_title": {
+    "message": "Bulut depolama (Tarayıcı hesabınız)"
+  },
+  "options_export_cloud": {
+    "message": "Buluta aktar"
+  },
+  "options_import_cloud": {
+    "message": "Buluttan içe aktar"
+  },
+  "options_last_cloud_export": {
+    "message": "Bulut depolamaya son dışa aktarma: $DATE$, saat $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "Dosyadan $COUNT$ ayar içe aktarıldı.\n(Yeni ayarları kullanmak için açık olan YouTube sekmelerini yenileyin.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "Bulut depolamadan $COUNT$ ayar içe aktarıldı.\n(Yeni ayarları kullanmak için açık olan YouTube sekmelerini yenileyin.)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "$COUNT$ uyarıyla:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "$COUNT$ ayar dosyaya aktarıldı",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "$COUNT$ ayar bulut depolamaya aktarıldı",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "İçe aktarılan ayarları görüntüle (Görmek için tıklayın)\nNot: blur ayarı dahili olarak blur2 ayarına dönüştürülür"
+  },
+  "options_export_details_title": {
+    "message": "Dışa aktarılan ayarları görüntüle (Görmek için tıklayın)"
+  },
+  "options_import_failed": {
+    "message": "Ayarlar içe aktarılamadı:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "Ayarlar dışa aktarılamadı:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "İçe aktarılacak ayar bulunamadı"
+  },
+  "options_export_nothing": {
+    "message": "Dışa aktarılacak bir şey yok. Tüm ayarlar hâlâ varsayılan değerlerinde."
+  },
+  "options_import_popup_unsupported": {
+    "message": "Bu tarayıcıda, seçenekler açılır penceresinde seçilen dosya okunamıyor. Lütfen bunun yerine bu seçenekler sayfasında yeniden deneyin."
+  },
+  "options_import_skipped_unknown": {
+    "message": "“$NAME$” atlandı: $VALUE$. Bu ayar bir güncellemeden sonra kaldırılmış veya başka bir ada taşınmış olabilir.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "“$NAME$” atlandı: $VALUE$ bir mantıksal değer (boolean) değil.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "“$NAME$” atlandı: $VALUE$ bir sayı değil.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "“$NAME$” aşağı yuvarlandı: $VALUE$ değeri, $MIN$ değerinden başlayan $STEP$ büyüklüğündeki adımlara uymuyor.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "“$NAME$” sınırlandı: $VALUE$ değeri, en düşük değer olan $MIN$ değerinden küçük.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "“$NAME$” sınırlandı: $VALUE$ değeri, en yüksek değer olan $MAX$ değerinden büyük.",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "Otomatik indirme engellendiyse:\n1. Bu bağlantıyı sağ tıklayın\n2. “Bağlantıyı farklı kaydet...” seçeneğini tıklayın"
+  },
+  "options_crash_title": {
+    "message": "Çökme raporları ve gizlilik"
+  },
+  "options_crash_intro": {
+    "message": "Çökme raporları yalnızca anonim veriler içerir ve 30 gün sonra silinir. Yine de anonim veriler de sizin verilerinizdir. Bu nedenle raporların neler içereceğini aşağıdaki ayarlarla kontrol edebilirsiniz."
+  },
+  "options_crash_allowed_title": {
+    "message": "Çökme raporunun içerebilecekleri:"
+  },
+  "options_crash_video": {
+    "message": "Çökme anında izlenen videonun URL'si ve video kimliği"
+  },
+  "options_crash_technical": {
+    "message": "Anonim teknik veriler"
+  },
+  "options_crash_technical_toggle": {
+    "message": "Teknik bilgilerin listesini göster"
+  },
+  "options_crash_technical_browser": {
+    "message": "Tarayıcı sürümü"
+  },
+  "options_crash_technical_os": {
+    "message": "İşletim sistemi sürümü"
+  },
+  "options_crash_technical_display": {
+    "message": "Ekran özellikleri"
+  },
+  "options_crash_technical_player": {
+    "message": "Video oynatıcının durumu <note>(Video kimliğini veya başlığını içermez)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube düzeninin durumu <note>(YouTube hesap verilerinizi içermez)</note>"
+  },
+  "options_crash_state": {
+    "message": "Ortam ışığının durumu ve hata bilgileri"
+  },
+  "options_crash_none": {
+    "message": "Tüm onay kutularının işareti kaldırılırsa hiçbir çökme raporu gönderilmez."
+  },
+  "options_privacy_policy": {
+    "message": "Gizlilik politikası"
+  },
+  "options_crash_changed_too_often": {
+    "message": "Çökme raporu seçenekleri çok fazla kez değiştirildi. Lütfen birkaç saniye bekleyin."
+  },
+  "options_sync_warning": {
+    "message": "Çökme raporu seçeneklerindeki değişiklikler, zaten açık olan YouTube sayfalarıyla senkronize edilemiyor. Bir seçeneği değiştirdikten sonra açık olan YouTube sayfalarını yenilediğinizden emin olun."
+  }
+}

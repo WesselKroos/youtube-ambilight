@@ -1,0 +1,1033 @@
+{
+  "locale": {
+    "message": "ja"
+  },
+  "extension_description": {
+    "message": "アンビエントライトで YouTube™ 動画への没入感を高めましょう！"
+  },
+  "setting_sectionSettingsCollapsed_label": {
+    "message": "設定"
+  },
+  "setting_advancedSettings_label": {
+    "message": "詳細設定"
+  },
+  "setting_sectionStatsCollapsed_label": {
+    "message": "統計情報"
+  },
+  "setting_showFPS_label": {
+    "message": "フレームレート"
+  },
+  "setting_showFrametimes_label": {
+    "message": "フレームタイムのグラフ"
+  },
+  "setting_showFrametimes_description": {
+    "message": "CPU を使用します"
+  },
+  "setting_showFrametimes_help": {
+    "message": "測定されたディスプレイのフレームレートは、実際のパフォーマンスを反映していません。\n測定自体が CPU を余分に使用するためです。\nただし、この統計情報は他の問題のデバッグに役立つことがあります。"
+  },
+  "setting_showResolutions_label": {
+    "message": "解像度と描画時間"
+  },
+  "setting_showBarDetectionStats_label": {
+    "message": "帯の検出"
+  },
+  "setting_sectionQualityPerformanceCollapsed_label": {
+    "message": "品質"
+  },
+  "setting_webGL_label": {
+    "message": "WebGL レンダラー (省電力)"
+  },
+  "setting_webGL_description": {
+    "message": "変更するとウェブページが再読み込みされます"
+  },
+  "setting_resolution_label": {
+    "message": "解像度"
+  },
+  "setting_framerateLimit_label": {
+    "message": "フレームレートを制限 (1 秒あたり)"
+  },
+  "setting_frameSync_label": {
+    "message": "同期"
+  },
+  "setting_frameSync_help": {
+    "message": "アンビエントライトのフレームを動画のフレームと同期させるために、どの程度の電力を使うかを指定します。\n\nデコードのフレームレート: CPU と GPU の使用率が最も低くなります。\nコマ落ちやフレームの遅延が発生することがあります。\n\nディスプレイのフレームレート: CPU と GPU の使用率が最も高くなります。\n高リフレッシュレートのモニター (120 Hz 以上) や 1080p を超える動画では、それでもフレームが遅延することがあります。\n\n動画のフレームレート: CPU と GPU の使用率が最も低くなります。\n最新のブラウザ技術を使用して、フレームを常に同期させます。"
+  },
+  "setting_frameSync_option_0": {
+    "message": "デコード"
+  },
+  "setting_frameSync_option_1": {
+    "message": "ディスプレイ"
+  },
+  "setting_frameSync_option_2": {
+    "message": "動画"
+  },
+  "setting_energySaver_label": {
+    "message": "動きの少ない動画で省電力"
+  },
+  "setting_energySaver_help": {
+    "message": "映像が (ほぼ) 静止している動画でフレームレートを制限します\n\n静止画: 5 秒あたり 1 フレーム\n小さな動き: 1 秒あたり 1 フレーム"
+  },
+  "setting_prioritizePageLoadSpeed_label": {
+    "message": "ページの読み込み速度を優先"
+  },
+  "setting_prioritizePageLoadSpeed_description": {
+    "message": "ページの読み込み後にアンビエントライトを読み込みます"
+  },
+  "setting_layoutPerformanceImprovements_label": {
+    "message": "YouTube の応答性を改善"
+  },
+  "setting_layoutPerformanceImprovements_description": {
+    "message": "ウェブページの応答性を向上させます"
+  },
+  "setting_layoutPerformanceImprovements_help": {
+    "message": "/watch ページでの主な改善点:\n- ウェブページのサイズ変更とスクロールの高速化 (コメントを 100 件以上読み込んだ後に特に効果があります)\n- コメントや関連動画の読み込み時間の短縮\n- 進行状況バーのシーク操作がよりスムーズに (コメントを 100 件以上読み込んだ後や、ライブ配信のチャット ウィンドウを開いているときに特に効果があります)\n- ライブ配信のチャットのスクロールがよりスムーズに (新しいメッセージもより速くチャットに追加されます)\n- 再生リストのスクロールがよりスムーズに (動画が 25 本を超える再生リストで特に効果があります)\n- 再生リスト内の動画のドラッグや並べ替えがよりスムーズに (動画が 25 本を超える再生リストで特に効果があります)"
+  },
+  "setting_debandingBlendMode_label": {
+    "message": "デバンディングの最適化対象"
+  },
+  "setting_debandingBlendMode_help": {
+    "message": "通常のブレンドモードは、LCD で暗い色に発生するバンディングの軽減に役立ちます。\nOLED では、完全な黒を保つために「オーバーレイ」ブレンドモードの使用をおすすめします。"
+  },
+  "setting_debandingBlendMode_option_0": {
+    "message": "LCD (通常)"
+  },
+  "setting_debandingBlendMode_option_1": {
+    "message": "OLED (オーバーレイ)"
+  },
+  "setting_sectionOtherPageHeaderCollapsed_label": {
+    "message": "ページヘッダー"
+  },
+  "setting_headerShadowSize_label": {
+    "message": "影のサイズ"
+  },
+  "setting_headerShadowOpacity_label": {
+    "message": "影の不透明度"
+  },
+  "setting_headerImagesOpacity_label": {
+    "message": "画像の不透明度"
+  },
+  "setting_headerFillOpacity_label": {
+    "message": "背景の不透明度"
+  },
+  "setting_headerFillOpacity_description": {
+    "message": "下にスクロールしたときのみ適用されます"
+  },
+  "setting_sectionOtherPageContentCollapsed_label": {
+    "message": "ページコンテンツ"
+  },
+  "setting_surroundingContentShadowSize_label": {
+    "message": "影のサイズ"
+  },
+  "setting_surroundingContentShadowOpacity_label": {
+    "message": "影の不透明度"
+  },
+  "setting_surroundingContentTextAndBtnOnly_label": {
+    "message": "テキストとボタンのみに影"
+  },
+  "setting_surroundingContentTextAndBtnOnly_description": {
+    "message": "スクロールと動画のカクつきを軽減します"
+  },
+  "setting_surroundingContentImagesOpacity_label": {
+    "message": "画像の不透明度"
+  },
+  "setting_surroundingContentFillOpacity_label": {
+    "message": "ボタンとボックスの背景の不透明度"
+  },
+  "setting_pageBackgroundGreyness_label": {
+    "message": "背景のグレーの濃さ"
+  },
+  "setting_immersiveTheaterView_label": {
+    "message": "シアターモードですべて非表示"
+  },
+  "setting_relatedScrollbar_label": {
+    "message": "関連動画をスクロール可能なリストで表示"
+  },
+  "setting_relatedScrollbar_description": {
+    "message": "コメントのスクロールも改善されます"
+  },
+  "setting_hideScrollbar_label": {
+    "message": "スクロールバーを非表示"
+  },
+  "setting_sectionVideoResizingCollapsed_label": {
+    "message": "動画"
+  },
+  "setting_videoScale_SMALL_label": {
+    "message": "サイズ (小表示)"
+  },
+  "setting_videoScale_THEATER_label": {
+    "message": "サイズ (シアターモード)"
+  },
+  "setting_videoScale_FULLSCREEN_label": {
+    "message": "サイズ (全画面)"
+  },
+  "setting_videoShadowSize_label": {
+    "message": "影のサイズ"
+  },
+  "setting_videoShadowOpacity_label": {
+    "message": "影の不透明度"
+  },
+  "setting_videoDebandingStrength_label": {
+    "message": "デバンディング (ノイズ)"
+  },
+  "setting_videoDebandingStrength_help": {
+    "message": "クリックすると、デバンディング (ノイズ / ディザリング) の詳細が表示されます。\nヒント: OLED ディスプレイで完全な黒を保つには、「品質 > デバンディングの最適化対象」設定を「OLED」に変更してください。"
+  },
+  "setting_videoOverlayEnabled_label": {
+    "message": "動画をアンビエントライトと同期"
+  },
+  "setting_videoOverlayEnabled_help": {
+    "message": "アンビエントライトのフレームタイムに合わせて動画のフレームを遅らせます。\nこれにより、アンビエントライトが動画とずれることはなくなりますが、\nカクつきやコマ落ちが発生することがあります。"
+  },
+  "setting_videoOverlaySyncThreshold_label": {
+    "message": "動画の同期を無効にするしきい値"
+  },
+  "setting_videoOverlaySyncThreshold_description": {
+    "message": "コマ落ちがこの割合 (%) に達すると無効にします"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_label": {
+    "message": "動画のガタつき対策"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_description": {
+    "message": "CPU と GPU を使用します"
+  },
+  "setting_chromiumBugVideoJitterWorkaround_help": {
+    "message": "Chromium には、ディスプレイのフレームレートが 60 Hz より高い場合に\n動画の再生がガタつくバグがあります。この対策では、\nブラウザをディスプレイのフレームレートで動作させることでガタつきを防ぎます。\nChromium ブラウザのこのバグの詳細については、はてなマークをクリックしてください。"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_label": {
+    "message": "動画の表示乱れ対策"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_description": {
+    "message": "NVidia RTX Virtual Super Resolution (VSR) を使用するには、\nこの対策を無効にする必要があります"
+  },
+  "setting_chromiumDirectVideoOverlayWorkaround_help": {
+    "message": "この対策により、動画がハードウェア アクセラレーションによるオーバーレイ (MPO) で\n表示されているときに発生する、さまざまな表示乱れやバグを解消できます。\n例: ランダムな黒や白の四角形、ちらつき、押しつぶされた動画。\n\nこれらの表示乱れやバグに関する詳細と最新情報については、はてなマークをクリックしてください。"
+  },
+  "setting_sectionHorizontalBarsCollapsed_label": {
+    "message": "黒帯と色付きの帯を除去"
+  },
+  "setting_detectHorizontalBarSizeEnabled_label": {
+    "message": "上下の黒帯を除去"
+  },
+  "setting_detectHorizontalBarSizeEnabled_description": {
+    "message": "CPU を使用します"
+  },
+  "setting_detectVerticalBarSizeEnabled_label": {
+    "message": "左右の黒帯を除去"
+  },
+  "setting_detectVerticalBarSizeEnabled_description": {
+    "message": "CPU を使用します"
+  },
+  "setting_detectColoredHorizontalBarSizeEnabled_label": {
+    "message": "検出: 色付きの帯を除去"
+  },
+  "setting_detectHorizontalBarSizeOffsetPercentage_label": {
+    "message": "検出: オフセット"
+  },
+  "setting_barSizeDetectionAverageHistorySize_label": {
+    "message": "検出: フレームの平均"
+  },
+  "setting_barSizeDetectionAverageHistorySize_help": {
+    "message": "帯の平均サイズを検出するために使用する動画フレームの数です。\nフレーム数を少なくすると検出は速くなりますが、\n不正確な検出も増えます。"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_label": {
+    "message": "検出: 確実性のしきい値"
+  },
+  "setting_barSizeDetectionAllowedElementsPercentage_help": {
+    "message": "10% では、はっきりした帯のみが除去されます。\n割合を高くすると、一部に要素を含む帯も除去できます。\nさらに高くすると、中央の正方形の要素に合わせて切り抜かれることがあります。"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_label": {
+    "message": "検出: 不均等のしきい値"
+  },
+  "setting_barSizeDetectionAllowedUnevenBarsPercentage_help": {
+    "message": "割合を高くすると、より不均等な帯も検出されます。\n例: 上の帯が下の帯より小さい場合、帯は不均等です。\nただし、割合を高くすると、まっすぐな物体や線が帯として認識されるおそれも高まります。"
+  },
+  "setting_horizontalBarsClipPercentage_label": {
+    "message": "上下の帯のサイズ"
+  },
+  "setting_verticalBarsClipPercentage_label": {
+    "message": "左右の帯のサイズ"
+  },
+  "setting_horizontalBarsClipPercentageReset_label": {
+    "message": "次の動画で帯をリセット"
+  },
+  "setting_detectVideoFillScaleEnabled_label": {
+    "message": "除去した帯の分だけ動画を拡大"
+  },
+  "setting_sectionImageAdjustmentCollapsed_label": {
+    "message": "フィルタ"
+  },
+  "setting_brightness_label": {
+    "message": "明るさ"
+  },
+  "setting_contrast_label": {
+    "message": "コントラスト"
+  },
+  "setting_vibrance_label": {
+    "message": "色"
+  },
+  "setting_saturation_label": {
+    "message": "彩度"
+  },
+  "setting_sectionHdrImageAdjustmentCollapsed_label": {
+    "message": "HDR フィルタ"
+  },
+  "setting_hdrBrightness_label": {
+    "message": "明るさ"
+  },
+  "setting_hdrContrast_label": {
+    "message": "コントラスト"
+  },
+  "setting_hdrSaturation_label": {
+    "message": "彩度"
+  },
+  "setting_sectionDirectionsCollapsed_label": {
+    "message": "方向"
+  },
+  "setting_directionTopEnabled_label": {
+    "message": "上"
+  },
+  "setting_directionRightEnabled_label": {
+    "message": "右"
+  },
+  "setting_directionBottomEnabled_label": {
+    "message": "下"
+  },
+  "setting_directionLeftEnabled_label": {
+    "message": "左"
+  },
+  "setting_sectionAmbientlightCollapsed_label": {
+    "message": "アンビエントライト"
+  },
+  "setting_blur2_label": {
+    "message": "ぼかし"
+  },
+  "setting_blur2_description": {
+    "message": "GPU メモリを使用します"
+  },
+  "setting_edge_label": {
+    "message": "エッジのサイズ"
+  },
+  "setting_edge_description": {
+    "message": "ぼかしを 0% にすると変化がわかりやすくなります"
+  },
+  "setting_spread_label": {
+    "message": "広がり"
+  },
+  "setting_spread_description": {
+    "message": "GPU を使用します"
+  },
+  "setting_spreadFadeStart_label": {
+    "message": "広がりのフェード開始位置"
+  },
+  "setting_spreadFadeCurve_label": {
+    "message": "広がりのフェードカーブ"
+  },
+  "setting_spreadFadeCurve_description": {
+    "message": "ぼかしを 0% にすると変化がわかりやすくなります"
+  },
+  "setting_debandingStrength_label": {
+    "message": "デバンディング (ノイズ)"
+  },
+  "setting_debandingStrength_help": {
+    "message": "クリックすると、デバンディング (ノイズ / ディザリング) の詳細が表示されます。\nヒント: OLED ディスプレイで完全な黒を保つには、「品質 > デバンディングの最適化対象」設定を「OLED」に変更してください。"
+  },
+  "setting_frameFading_label": {
+    "message": "フェードイン時間"
+  },
+  "setting_frameFading_description": {
+    "message": "GPU メモリを使用します"
+  },
+  "setting_frameFading_help": {
+    "message": "アンビエントライトの変化をフェードでつなぎます"
+  },
+  "setting_flickerReduction_label": {
+    "message": "ちらつきの軽減"
+  },
+  "setting_flickerReduction_help": {
+    "message": "アンビエントライトの明るさが変化する速度を制限して、ちらつきを軽減します"
+  },
+  "setting_frameBlending_label": {
+    "message": "スムーズな動き (フレームブレンディング)"
+  },
+  "setting_frameBlending_description": {
+    "message": "GPU を使用します。「動画をアンビエントライトと同期」とも併用できます"
+  },
+  "setting_frameBlending_help": {
+    "message": "クリックすると、フレームブレンディングの詳細が表示されます"
+  },
+  "setting_frameBlendingSmoothness_label": {
+    "message": "スムーズな動きの強さ"
+  },
+  "setting_fixedPosition_label": {
+    "message": "位置を固定"
+  },
+  "setting_fixedPosition_description": {
+    "message": "ページのスクロール位置を無視します"
+  },
+  "setting_sectionViewsCollapsed_label": {
+    "message": "表示モード"
+  },
+  "setting_enableInViews_label": {
+    "message": "有効にするレイアウト"
+  },
+  "setting_enableInViews_option_0": {
+    "message": "すべて"
+  },
+  "setting_enableInViews_option_1": {
+    "message": "小表示"
+  },
+  "setting_enableInViews_option_2": {
+    "message": "小表示とシアター"
+  },
+  "setting_enableInViews_option_3": {
+    "message": "シアター"
+  },
+  "setting_enableInViews_option_4": {
+    "message": "シアターと全画面"
+  },
+  "setting_enableInViews_option_5": {
+    "message": "全画面"
+  },
+  "setting_enableInPictureInPicture_label": {
+    "message": "ピクチャー イン ピクチャー"
+  },
+  "setting_enableInEmbed_label": {
+    "message": "埋め込み動画"
+  },
+  "setting_enableInVRVideos_label": {
+    "message": "VR/360° 動画"
+  },
+  "setting_enableWhileDischarging_label": {
+    "message": "バッテリー駆動時"
+  },
+  "setting_enableWhileDischarging_description": {
+    "message": "デバイスがバッテリーで動作しているとき"
+  },
+  "setting_sectionGeneralCollapsed_label": {
+    "message": "全般"
+  },
+  "setting_theme_label": {
+    "message": "デザイン (テーマ)"
+  },
+  "setting_theme_option_m1": {
+    "message": "ライト"
+  },
+  "setting_theme_option_0": {
+    "message": "デフォルト"
+  },
+  "setting_theme_option_1": {
+    "message": "ダーク"
+  },
+  "setting_theme_FULLSCREEN_label": {
+    "message": "デザイン (全画面)"
+  },
+  "setting_theme_FULLSCREEN_option_m1": {
+    "message": "ライト"
+  },
+  "setting_theme_FULLSCREEN_option_0": {
+    "message": "デフォルト"
+  },
+  "setting_theme_FULLSCREEN_option_1": {
+    "message": "ダーク"
+  },
+  "setting_enabled_label": {
+    "message": "有効"
+  },
+  "setting_webGL_disabled": {
+    "message": "ブラウザで WebGL が無効になっています。"
+  },
+  "setting_frameSync_value_0": {
+    "message": "デコードのフレームレート"
+  },
+  "setting_frameSync_value_1": {
+    "message": "ディスプレイのフレームレート"
+  },
+  "setting_frameSync_value_2": {
+    "message": "動画のフレームレート"
+  },
+  "value_off": {
+    "message": "オフ"
+  },
+  "value_milliseconds": {
+    "message": "$VALUE$ ms",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_seconds": {
+    "message": "$VALUE$ 秒",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_frame": {
+    "message": "1 フレーム"
+  },
+  "value_frames": {
+    "message": "$VALUE$ フレーム",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "value_fps_max": {
+    "message": "最大 fps"
+  },
+  "value_fps": {
+    "message": "$VALUE$ fps",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badge_new": {
+    "message": "新機能"
+  },
+  "badge_experimental": {
+    "message": "試験運用"
+  },
+  "menu_aria_label": {
+    "message": "アンビエントライトの設定メニュー"
+  },
+  "menu_button_tooltip": {
+    "message": "アンビエントライトの設定"
+  },
+  "menu_button_loading_paused": {
+    "message": "アンビエントライトのメニューの読み込みを一時停止しています。"
+  },
+  "menu_button_loading_paused_enabled": {
+    "message": "アンビエントライトとメニューの読み込みを一時停止しています。"
+  },
+  "menu_button_loading_waiting": {
+    "message": "先に動画とページの読み込みが完了するのを待っています..."
+  },
+  "menu_button_load_failed": {
+    "message": "アンビエントライトを読み込めませんでした:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_button_updated": {
+    "message": "アンビエントライトが更新され、新しい設定が追加されました\nクリックして新機能を確認できます"
+  },
+  "menu_updates_title": {
+    "message": "バージョン $VERSION$ の変更点:",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_updates_dismiss": {
+    "message": "クリックして閉じる"
+  },
+  "menu_warning_close": {
+    "message": "警告を閉じる"
+  },
+  "menu_troubleshoot_link": {
+    "message": "パフォーマンスの問題を解決する"
+  },
+  "menu_import_export_tooltip": {
+    "message": "設定をエクスポートまたはインポートする方法:\n1. 拡張機能のアイコンをクリックしてオプションを開きます。\n2. 「設定のインポート / エクスポート」まで下にスクロールします"
+  },
+  "menu_reset_all": {
+    "message": "すべての設定をリセット"
+  },
+  "menu_reset_confirm": {
+    "message": "すべての設定をリセットして、動画再生ページを再読み込みしてもよろしいですか？"
+  },
+  "menu_feedback_link": {
+    "message": "フィードバックや評価を送る"
+  },
+  "donate_title": {
+    "message": "寄付で開発者を支援する"
+  },
+  "menu_hotkey_tooltip": {
+    "message": "ここをクリックしてキーを押すと、ショートカット キーを変更できます\n(このショートカット キーを無効にするには、Backspace、Delete、Esc のいずれかのキーを押します)"
+  },
+  "menu_more_info": {
+    "message": "クリックして詳細を表示"
+  },
+  "menu_setting_unavailable": {
+    "message": "この設定は使用できません"
+  },
+  "menu_right_click_reset": {
+    "message": "右クリックでリセット"
+  },
+  "menu_option_set_to": {
+    "message": "「$OPTION$」に設定",
+    "placeholders": {
+      "option": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_controlled_by": {
+    "message": "「$SETTING$」設定によって制御されています。\nこの設定を手動で調整すると、「$SETTING$」はオフになります",
+    "placeholders": {
+      "setting": {
+        "content": "$1"
+      }
+    }
+  },
+  "menu_info_still_image": {
+    "message": "動画が静止画であることを検出しました\nフレームレートを次の値に制限しました: 0.2 fps\n\n次の詳細設定によって制限されています:\n品質 > 動きの少ない動画で省電力"
+  },
+  "menu_info_small_movements": {
+    "message": "動画内に小さな動きしか検出されませんでした\nフレームレートを次の値に制限しました: 1 fps\n\n次の詳細設定によって制限されています:\n品質 > 動きの少ない動画で省電力"
+  },
+  "menu_webgl_previously_failed_at": {
+    "message": "また、WebGL レンダラーは以前、$DATE$ $TIME$ に失敗しました",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_failed_to_load_at": {
+    "message": "$DATE$ $TIME$ に読み込みに失敗しました",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "date": {
+        "content": "$2"
+      }
+    }
+  },
+  "menu_webgl_check_settings": {
+    "message": "ブラウザのハードウェア アクセラレーション (グラフィック アクセラレーション) と WebGL の設定を確認するか、このメニュー上部のリンク「パフォーマンスの問題を解決する」をクリックして、この問題のトラブルシューティングを行ってください。"
+  },
+  "menu_webgl_reenable_note": {
+    "message": "注: この設定をもう一度有効にして再試行できます。WebGL レンダラーが再び失敗した場合は、失敗した時刻が更新されます。"
+  },
+  "warning_error_occurred": {
+    "message": "エラーが発生しました:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_failed_to_load": {
+    "message": "読み込めませんでした。\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed": {
+    "message": "以前の設定を読み込めません。ウェブページを再読み込みして、もう一度お試しください。\nこの問題は、拡張機能の更新後に発生することがあります。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_failed_storage_damaged": {
+    "message": "以前の設定を読み込めません。ブラウザの拡張機能ストレージが破損しています。\nブラウザのストレージを復元してから、拡張機能を読み込み直してください。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_settings_load_slow": {
+    "message": "以前の設定の読み込みに 5 秒以上かかっています。\nこの警告が初めて表示され、消えない場合は、拡張機能が更新された可能性があります。\nウェブページを再読み込みすると、更新が完了します。\n\n頻繁に発生する場合は、次のような原因が考えられます:\n- 別の拡張機能が、このウェブページでのコードの実行を長時間ブロックしている。\n  他の拡張機能を一時的に無効にして、原因となっている拡張機能を特定してください。\n- パソコンの動作が非常に遅い、または他のアプリケーションでも頻繁にフリーズする場合は、\n  ハードウェア (おそらくメモリ (DDR)) に問題がある可能性があります。"
+  },
+  "warning_save_failed_too_often": {
+    "message": "設定の変更回数が多すぎるため、変更を保存できませんでした。\n数秒お待ちください..."
+  },
+  "warning_save_failed_extension_updated": {
+    "message": "拡張機能が更新されたため、変更を保存できませんでした。\nウェブページを再読み込みして、更新後の拡張機能を読み込んでください。"
+  },
+  "warning_resource_failed": {
+    "message": "リソースを読み込めませんでした。ウェブページを再読み込みして、もう一度お試しください。\nこの問題は、拡張機能の更新後に発生することがあります。\n\n頻繁に発生する場合は、ブラウザの DevTools の JavaScript コンソール パネルでエラーを確認してください。\nヒント: 次の URL に関するエラーを探してください: $URLS$",
+    "placeholders": {
+      "urls": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_extension_reloaded": {
+    "message": "拡張機能が更新、再読み込み、またはアンインストールされたため、このウェブページで拡張機能を読み込めませんでした。\nウェブページを再読み込みして、拡張機能を読み込み直してください。"
+  },
+  "warning_drm": {
+    "message": "YouTube がこの動画に DRM 保護を適用しているため、アンビエントライトを表示できません"
+  },
+  "warning_vr": {
+    "message": "アンビエントライトは VR 動画に対応していません"
+  },
+  "warning_video_sync_container_missing": {
+    "message": "動画をアンビエントライトと同期できません。ページに html5-video-container 要素が存在しません。YouTube のデザインが更新されたことが原因と考えられます。この問題は、近いうちに新しいバージョンで修正される見込みです。"
+  },
+  "warning_draw_failed_security": {
+    "message": "アンビエントライトを表示できませんでした\n\nページを再読み込みすると解決する場合もありますが、ブラウザがこの YouTube 動画のピクセルの読み取りをアンビエントライトに許可していない可能性が高いです。他の YouTube 動画は、おそらくこの問題なく視聴できます。"
+  },
+  "warning_draw_failed": {
+    "message": "アンビエントライトを表示できませんでした\n\nページを再読み込みすると解決する場合があります。解決しない場合は、この YouTube 動画に固有の問題がある可能性があります。以下のエラー メッセージを検索すると、解決の手がかりが見つかることもあります。\n\nエラー: $NAME$\n理由: $REASON$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "warning_battery_status_failed": {
+    "message": "バッテリー駆動時にアンビエントライトを無効にするために必要な、バッテリーの充電状態を検出できませんでした。\n\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_slow_device": {
+    "message": "ブラウザから、このデバイスは低速であるという警告がありました。グラフィック カードを搭載している場合は、ブラウザでハードウェア アクセラレーション (グラフィック アクセラレーション) が有効になっていることを確認してください。\n(パフォーマンス向上のため、「解像度」設定を 25% に下げました)"
+  },
+  "warning_out_of_memory": {
+    "message": "グラフィック カードのメモリが不足しているため、アンビエントライトの表示または黒帯の検出ができませんでした。グラフィック カードのメモリを解放してからウェブページを再読み込みし、もう一度お試しください。\n\nエラー メッセージの詳細: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_storage_no_space": {
+    "message": "ディスクやドライブに空き容量がないため、設定をブラウザのストレージに保存できませんでした。ディスクやドライブの空き容量を増やしてください。\n\nエラー メッセージの詳細: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_file_no_space": {
+    "message": "ディスクやドライブに空き容量がないため、データをファイルに保存できませんでした。ディスクやドライブの空き容量を増やしてください。\n\nエラー メッセージの詳細: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "warning_renderer_restore_failed": {
+    "message": "GPU のクラッシュからレンダラーを復元できませんでした。"
+  },
+  "warning_renderer_restore_failed_3_times": {
+    "message": "GPU のクラッシュからのレンダラーの復元に 3 回失敗しました。"
+  },
+  "warning_webgl_restore_failed": {
+    "message": "GPU のクラッシュから WebGL レンダラーを復元できませんでした。"
+  },
+  "warning_webgl_restore_failed_3_times": {
+    "message": "GPU のクラッシュからの WebGL レンダラーの復元に 3 回失敗しました。"
+  },
+  "warning_webgl_change_failed": {
+    "message": "GPU のクラッシュにより、WebGL レンダラーを変更できませんでした。"
+  },
+  "warning_webgl_create_failed": {
+    "message": "GPU のクラッシュにより、WebGL レンダラーを作成できませんでした。"
+  },
+  "warning_no_gpu_available": {
+    "message": "ブラウザが GPU を使用できません。GPU またはハードウェア アクセラレーションを無効にしたか、GPU がクラッシュした可能性はありませんか？"
+  },
+  "warning_bar_detection_failed": {
+    "message": "黒帯または色付きの帯を検出できませんでした。"
+  },
+  "warning_crash_tips": {
+    "message": "ウェブページを再読み込みしてもう一度試すか、ブラウザを再起動してください。\n\n考えられる原因:\n- GPU のメモリが別のアプリケーションによって使い切られている。\n- 同時に表示している YouTube のウェブページが多すぎる。GPU が同時にレンダリングできるアンビエントライトの数には限りがあります。\n- GPU と互換性のない値に設定を変更した。最後の変更を元に戻して、ウェブページを再読み込みしてください。または、右上のリセットボタンですべての設定をリセットしてください。"
+  },
+  "warning_crash_tips_webgl": {
+    "message": "別の回避策として、「品質」>「WebGL レンダラー」設定をオフにする方法もあります (これは詳細設定です)。ただし、その場合に使用される従来のレンダラーは、より多くの電力を消費します。"
+  },
+  "warning_theme_toggle_disabled_to_light": {
+    "message": "前回のテーマの切り替えに失敗したため、ページの再読み込みが繰り返されないように、ライトモードへの自動切り替えを 10 秒間無効にしました。"
+  },
+  "warning_theme_toggle_disabled_to_dark": {
+    "message": "前回のテーマの切り替えに失敗したため、ページの再読み込みが繰り返されないように、ダークモードへの自動切り替えを 10 秒間無効にしました。"
+  },
+  "warning_theme_toggle_failed_dark_to_light": {
+    "message": "ページのテーマをダークモードからライトモードに切り替えられませんでした。"
+  },
+  "warning_theme_toggle_failed_light_to_dark": {
+    "message": "ページのテーマをライトモードからダークモードに切り替えられませんでした。"
+  },
+  "warning_theme_toggle_failed_dark_to_dark": {
+    "message": "ページのテーマをダークモードからダークモードに切り替えられませんでした。"
+  },
+  "warning_theme_toggle_failed_light_to_light": {
+    "message": "ページのテーマをライトモードからライトモードに切り替えられませんでした。"
+  },
+  "warning_theme_toggle_tip": {
+    "message": "失敗が続く場合は、「デザイン (テーマ)」設定を「デフォルト」にすると、デザインの自動切り替えを恒久的に無効にできます。\n(また、拡張機能の次のバージョンで修正できるよう、失敗したことをフィードバック フォームからお知らせください)"
+  },
+  "options_title": {
+    "message": "Ambient light for YouTube™ の設定"
+  },
+  "options_settings_location": {
+    "message": "設定は動画プレーヤーから開けます:"
+  },
+  "options_no_button_title": {
+    "message": "設定ボタンが表示されない場合"
+  },
+  "options_no_button_refresh": {
+    "message": "ブラウザでウェブページを再読み込みしてください。"
+  },
+  "options_no_button_report": {
+    "message": "再読み込みしても設定ボタンが表示されない場合は、ブラウザのコンソールを開いて (F12 キーを押します) エラーや警告を探し、次のいずれかの方法で報告してください:\n<issue>Issue を作成する</issue>、または<form>フィードバック フォームに入力する</form>"
+  },
+  "options_performance_title": {
+    "message": "パフォーマンスの問題を解決する"
+  },
+  "options_performance_text": {
+    "message": "パフォーマンスの問題を解決するには、<guide>トラブルシューティング ガイド</guide>の手順に沿って操作してください"
+  },
+  "options_support_title": {
+    "message": "開発者を支援する"
+  },
+  "options_import_export_title": {
+    "message": "設定のインポート / エクスポート"
+  },
+  "options_file_storage_title": {
+    "message": "ファイル ストレージ"
+  },
+  "options_export_file": {
+    "message": "ファイルにエクスポート"
+  },
+  "options_import_file": {
+    "message": "ファイルからインポート"
+  },
+  "options_cloud_storage_title": {
+    "message": "クラウド ストレージ (ブラウザのアカウント)"
+  },
+  "options_export_cloud": {
+    "message": "クラウドにエクスポート"
+  },
+  "options_import_cloud": {
+    "message": "クラウドからインポート"
+  },
+  "options_last_cloud_export": {
+    "message": "クラウド ストレージへの前回のエクスポート: $DATE$ $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_imported_from_file": {
+    "message": "ファイルから $COUNT$ 件の設定をインポートしました。\n(新しい設定を使用するには、開いている YouTube のタブを再読み込みしてください。)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_from_cloud": {
+    "message": "クラウド ストレージから $COUNT$ 件の設定をインポートしました。\n(新しい設定を使用するには、開いている YouTube のタブを再読み込みしてください。)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_imported_warnings": {
+    "message": "$COUNT$ 件の警告があります:",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_file": {
+    "message": "$COUNT$ 件の設定をファイルにエクスポートしました",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_exported_to_cloud": {
+    "message": "$COUNT$ 件の設定をクラウド ストレージにエクスポートしました",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_details_title": {
+    "message": "インポートした設定を表示 (クリックして表示)\n注: blur 設定は内部で blur2 に変換されます"
+  },
+  "options_export_details_title": {
+    "message": "エクスポートした設定を表示 (クリックして表示)"
+  },
+  "options_import_failed": {
+    "message": "設定をインポートできませんでした:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_export_failed": {
+    "message": "設定をエクスポートできませんでした:\n$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "options_import_nothing_found": {
+    "message": "インポートできる設定が見つかりません"
+  },
+  "options_export_nothing": {
+    "message": "エクスポートする設定がありません。すべての設定がデフォルト値のままです。"
+  },
+  "options_import_popup_unsupported": {
+    "message": "このブラウザでは、オプションのポップアップで選択したファイルを読み込めません。代わりにこのオプション ページでもう一度お試しください。"
+  },
+  "options_import_skipped_unknown": {
+    "message": "「$NAME$」: $VALUE$ をスキップしました。この設定は、更新によって削除されたか、別の名前に移行された可能性があります。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_boolean": {
+    "message": "「$NAME$」をスキップしました: $VALUE$ はブール値ではありません。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_skipped_not_number": {
+    "message": "「$NAME$」をスキップしました: $VALUE$ は数値ではありません。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      }
+    }
+  },
+  "options_import_rounded": {
+    "message": "「$NAME$」を切り捨てました: $VALUE$ は $MIN$ から $STEP$ 刻みの値ではありません。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "step": {
+        "content": "$3"
+      },
+      "min": {
+        "content": "$4"
+      }
+    }
+  },
+  "options_import_clipped_min": {
+    "message": "「$NAME$」を範囲内に収めました: $VALUE$ は最小値の $MIN$ を下回っています。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "min": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_import_clipped_max": {
+    "message": "「$NAME$」を範囲内に収めました: $VALUE$ は最大値の $MAX$ を上回っています。",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "value": {
+        "content": "$2"
+      },
+      "max": {
+        "content": "$3"
+      }
+    }
+  },
+  "options_download_blocked_tooltip": {
+    "message": "自動ダウンロードがブロックされた場合:\n1. このリンクを右クリックします\n2. [名前を付けてリンク先を保存...] をクリックします"
+  },
+  "options_crash_title": {
+    "message": "クラッシュ レポートとプライバシー"
+  },
+  "options_crash_intro": {
+    "message": "クラッシュ レポートには匿名のデータのみが含まれ、30 日後に削除されます。ただし、匿名のデータであっても、あなたのデータであることに変わりはありません。そのため、以下の設定でレポートに含める内容を管理できます。"
+  },
+  "options_crash_allowed_title": {
+    "message": "クラッシュ レポートに含めてよい情報:"
+  },
+  "options_crash_video": {
+    "message": "クラッシュ時に視聴していた URL と動画 ID"
+  },
+  "options_crash_technical": {
+    "message": "匿名の技術データ"
+  },
+  "options_crash_technical_toggle": {
+    "message": "技術情報のリストを表示"
+  },
+  "options_crash_technical_browser": {
+    "message": "ブラウザのバージョン"
+  },
+  "options_crash_technical_os": {
+    "message": "オペレーティング システムのバージョン"
+  },
+  "options_crash_technical_display": {
+    "message": "ディスプレイの性能"
+  },
+  "options_crash_technical_player": {
+    "message": "動画プレーヤーの状態 <note>(動画の ID やタイトルは含まれません)</note>"
+  },
+  "options_crash_technical_layout": {
+    "message": "YouTube のレイアウトの状態 <note>(YouTube アカウントのデータは含まれません)</note>"
+  },
+  "options_crash_state": {
+    "message": "アンビエントライトの状態とエラー情報"
+  },
+  "options_crash_none": {
+    "message": "すべてのチェックボックスをオフにすると、クラッシュ レポートは送信されません。"
+  },
+  "options_privacy_policy": {
+    "message": "プライバシー ポリシー"
+  },
+  "options_crash_changed_too_often": {
+    "message": "クラッシュ レポートのオプションの変更回数が多すぎます。数秒お待ちください。"
+  },
+  "options_sync_warning": {
+    "message": "クラッシュ レポートのオプションの変更を、すでに開いている YouTube ページに同期できません。オプションを変更した後は、開いている YouTube ページを必ず再読み込みしてください。"
+  }
+}

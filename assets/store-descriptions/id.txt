@@ -1,0 +1,85 @@
+Ekstensi ini mengelilingi video YouTube dengan cahaya ambient langsung di browser Anda. Tidak perlu hardware tambahan seperti lampu strip atau lampu pintar seperti ambilight, semuanya ada di browser Anda!
+
+
+Persyaratan:
+
+Disarankan memakai kartu grafis dengan skor minimal 5000 poin di benchmark PassMark G3D Mark.
+Cek skor kartu grafis Anda di sini: https://www.videocardbenchmark.net/gpu_list.php
+Dengan skor di bawah 5000, ekstensi tetap berfungsi, tetapi halaman video YouTube kemungkinan akan lambat dan/atau patah-patah.
+
+
+Fitur:
+
+1. Cahaya ambient
+- Blur
+- Sebaran
+
+2. Bar hitam
+- Hapus bar hitam
+- Hapus bar samping hitam
+- Hapus juga bar berwarna
+- Isi layar dengan video
+
+3. Video
+- Ukuran (skala/zoom)
+- Bayangan
+
+4. Konten halaman video
+- Bayangan
+- Sembunyikan saat di-scroll ke paling atas
+- Sembunyikan di mode Bioskop
+- Sembunyikan scrollbar
+
+5. Kualitas
+- Sinkronisasi (Hemat daya, Seimbang, Tinggi, Sempurna)
+
+6. Umum
+- Beralih ke tema terang saat dinonaktifkan
+- Aktif/Nonaktif
+
+
+Fitur lanjutan:
+1. Cahaya ambient
+- Ukuran tepi
+- Awal pudar
+- Kurva pudar
+- Debanding (noise/dithering)
+
+2. Arah
+- Atas, kanan, bawah, kiri
+
+3. Filter
+- Kecerahan
+- Kontras
+- Saturasi
+
+4. Bar hitam
+- Offset deteksi bar hitam
+- Ukuran bar hitam (kontrol manual)
+- Reset bar hitam di video berikutnya
+
+5. Konten halaman video
+- Bayangan hanya di teks & tombol
+- Opasitas gambar
+
+6. Kualitas
+- Tampilkan frame rate
+- Batasi frame rate (per detik)
+- Sinkronkan video dengan cahaya ambient
+- Gerakan halus (frame blending)
+
+7. Umum
+- Aktifkan di layar penuh
+
+
+Berkontribusi
+
+Anda dapat melihat kode sumber dan berkontribusi pada proyek open source ini di https://github.com/WesselKroos/youtube-ambilight
+
+
+Privasi & Keamanan
+
+Ekstensi ini hanya berjalan di tab dengan URL yang diawali https://www.youtube.com. Ekstensi hanya mengaktifkan efek cahaya ambient di halaman /watch YouTube
+
+Satu-satunya permintaan yang dikirim adalah laporan crash ke Sentry.io. Tidak ada permintaan lain yang dikirim ke server web, situs, atau API mana pun.
+Dalam hal ini, ekstensi memperhatikan preferensi Do Not Track Anda. Untuk informasi lebih lanjut tentang Do Not Track, kunjungi https://allaboutdnt.com

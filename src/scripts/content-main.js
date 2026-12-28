@@ -1,5 +1,9 @@
 import { setErrorHandler } from './libs/errors/generic';
-import { setResourceWarning, setStyleProperty } from './libs/generic';
+import {
+  setResourceWarning,
+  setResourceWarningMessages,
+  setStyleProperty,
+} from './libs/generic';
 import { isolatedScript } from './libs/messaging/content-isolated';
 
 let reporting = false; // Prevent infinite loops
@@ -50,6 +54,9 @@ setErrorHandler((ex) => {
     reporting = false;
   }
 });
+
+// This script cannot use chrome.i18n. The isolated script sends the translations
+isolatedScript.addMessageListener('i18n-messages', setResourceWarningMessages);
 
 const isContentJsLoaded = (() => {
   let loaded = false;

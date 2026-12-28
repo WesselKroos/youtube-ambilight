@@ -1,0 +1,69 @@
+name: Translation issue
+description: Report a wrong, awkward or missing translation
+labels: ["S: Todo", "T: Translation"]
+assignees: 
+  - WesselKroos
+body:
+
+ - type : markdown
+   attributes:
+     value: |
+       The translations of the extension are drafts. Thank you for helping to improve them!
+       You do not need to be a developer to fill in this form.
+
+ - type : dropdown
+   id: language
+   attributes:
+     label: Language
+     options:
+       - Dutch
+       - German
+       - Spanish
+       - French
+       - Portuguese (Brazil)
+       - Portuguese (Portugal)
+       - Russian
+       - Japanese
+       - Korean
+       - Chinese (Simplified)
+       - Chinese (Traditional)
+       - Another language (I would like to request or add it)
+   validations:
+     required: true
+
+ - type : dropdown
+   id: location
+   attributes:
+     label: Where is the text shown?
+     options:
+       - Settings menu in the video player
+       - Warning or error message
+       - Options page (popup of the extension icon)
+       - Description in the extension store
+       - Somewhere else
+   validations:
+     required: true
+
+ - type : textarea
+   id: current
+   attributes:
+     label: Current text
+     description: Copy the text as it is shown now. A screenshot is welcome too.
+   validations:
+     required: true
+
+ - type : textarea
+   id: suggested
+   attributes:
+     label: Suggested text
+     description: How should it be written instead?
+   validations:
+     required: true
+
+ - type : textarea
+   id: context
+   attributes:
+     label: Why is this better?
+     description: Optional. For example, the wording that YouTube or your browser uses for the same thing.
+   validations:
+     required: false
