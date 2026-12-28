@@ -1168,7 +1168,9 @@ const getImageDataFromImage = (() => {
       setTimeout(function clientWaitSyncPoll() {
         try {
           if (gl.isContextLost()) {
-            return reject(new Error('WebGL context lost in clientWaitSync'));
+            return reject(
+              new Error('WebGL clientWaitSync WAIT_FAILED context lost'),
+            );
           }
 
           const r = gl.clientWaitSync(sync, 0, 0);
@@ -1216,7 +1218,7 @@ const getImageDataFromImage = (() => {
       gl.deleteSync(sync); // Delete the fence
     }
     if (gl.isContextLost()) {
-      throw new Error('WebGL context lost after clientWaitSync');
+      throw new Error('WebGL clientWaitSync WAIT_FAILED context lost');
     }
 
     const imageData = new ImageData(W, H); // Create new imagedata objects to prevent Firefox from throwing exception. Investigate todo: Could cause a lot of garbage collections that have a negative impact?
@@ -1853,7 +1855,7 @@ export default class BarDetection {
       const isKnownError =
         ex.message?.includes('ImageBitmap construction failed') || // Chromium
         ex.name === 'DataCloneError' || // Firefox
-        ex.message === 'WebGL clientWaitSync WAIT_FAILED';
+        ex.message?.includes('WebGL clientWaitSync WAIT_FAILED');
 
       if (!isKnownError) {
         ex.details = {
