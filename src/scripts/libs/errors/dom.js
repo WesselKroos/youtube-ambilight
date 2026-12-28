@@ -113,7 +113,7 @@ export const getPageElems = (ownElements) => {
     counts: allSelector.split(',').reduce((counts, selector) => {
       selector = selector.trim();
       const elements = Array.from(document.querySelectorAll(selector));
-      if (ownElements[selector]) {
+      if (ownElements?.[selector]) {
         ownTreeIndexes[selector] = elements.findIndex(
           (element) => element === ownElements[selector],
         );
