@@ -287,44 +287,44 @@ But if this happens frequently, here are some possible causes:
     });
     menu.appendChild(focusTrapBefore);
 
-    const addUpdatesListItem = (items) => {
-      const updates = document.createElement('div');
-      updates.className = 'ytp-menuitem ytpa-menuitem--updates';
-      updates.style.display = 'none';
-      updates.title = 'Click to dismiss';
-      menu.appendChild(updates);
+    // const addUpdatesListItem = (items) => {
+    //   const updates = document.createElement('div');
+    //   updates.className = 'ytp-menuitem ytpa-menuitem--updates';
+    //   updates.style.display = 'none';
+    //   updates.title = 'Click to dismiss';
+    //   menu.appendChild(updates);
 
-      const updatesLabel = document.createElement('div');
-      updatesLabel.className = 'ytp-menuitem-label';
-      updatesLabel.rowspan = '2';
-      updates.appendChild(updatesLabel);
+    //   const updatesLabel = document.createElement('div');
+    //   updatesLabel.className = 'ytp-menuitem-label';
+    //   updatesLabel.rowspan = '2';
+    //   updates.appendChild(updatesLabel);
 
-      const updatesSpan = document.createElement('span');
-      updatesSpan.className = 'ytpa-updates';
-      updatesLabel.appendChild(updatesSpan);
+    //   const updatesSpan = document.createElement('span');
+    //   updatesSpan.className = 'ytpa-updates';
+    //   updatesLabel.appendChild(updatesSpan);
 
-      const updatesTitle = document.createElement('b');
-      updatesTitle.textContent = `Changes in version ${version}:`;
-      updatesSpan.appendChild(updatesTitle);
+    //   const updatesTitle = document.createElement('b');
+    //   updatesTitle.textContent = `Changes in version ${version}:`;
+    //   updatesSpan.appendChild(updatesTitle);
 
-      const updatesList = document.createElement('ul');
-      updatesSpan.appendChild(updatesList);
+    //   const updatesList = document.createElement('ul');
+    //   updatesSpan.appendChild(updatesList);
 
-      for (const item of items) {
-        const updatesListItem = document.createElement('li');
-        updatesListItem.textContent = item;
-        updatesList.appendChild(updatesListItem);
-      }
-    };
+    //   for (const item of items) {
+    //     const updatesListItem = document.createElement('li');
+    //     updatesListItem.textContent = item;
+    //     updatesList.appendChild(updatesListItem);
+    //   }
+    // };
 
-    addUpdatesListItem([
-      `Search results are clickable again`,
-      `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
-      `Colored YouTube's new 2026 design`,
-      `Restored VR/360-videos support`,
-      `Performance improvements`,
-      `See the changelog for more fixes.`,
-    ]);
+    // addUpdatesListItem([
+    //   `Search results are clickable again`,
+    //   `Detect vertical bars toggle hotkey changed from 'V' to 'N'`,
+    //   `Colored YouTube's new 2026 design`,
+    //   `Restored VR/360-videos support`,
+    //   `Performance improvements`,
+    //   `See the changelog for more fixes.`,
+    // ]);
 
     const warning = document.createElement('div');
     warning.className = 'ytp-menuitem ytpa-menuitem--warning';
