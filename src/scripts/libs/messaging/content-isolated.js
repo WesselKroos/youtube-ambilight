@@ -1,5 +1,5 @@
 import { wrapErrorHandler } from '../errors/generic';
-import { extensionId, isSameWindowMessage } from './utils';
+import { extensionId } from './utils';
 
 class IsolatedScript {
   globalListener;
@@ -14,12 +14,7 @@ class IsolatedScript {
           if (!event.detail || typeof event.detail !== 'string') return;
           const detail = JSON.parse(event.detail);
           // console.log('received in mainScript', event.detail?.type, event.detail?.isolatedScript, event, '|', event.detail?.mainScript);
-          if (
-            !isSameWindowMessage ||
-            detail?.isolatedScript !== extensionId ||
-            !detail?.type
-          )
-            return;
+          if (detail?.isolatedScript !== extensionId || !detail?.type) return;
 
           for (const listener of this.listeners) {
             listener(detail);
