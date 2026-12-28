@@ -73,11 +73,6 @@ export default class Settings {
     names.push('setting-webGLCrashVersion');
     names.push('setting-surroundingContentImagesTransparency');
 
-    // Migrate old settings
-    names.push('setting-blur');
-    names.push('setting-bloom');
-    names.push('setting-fadeOutEasing');
-
     const warningTimeout = setTimeout(
       () =>
         setWarning(
@@ -101,46 +96,6 @@ But if this happens frequently, here are some possible causes:
     }
     clearTimeout(warningTimeout);
     setWarning();
-
-    // Migrate old settings
-    if (Settings.storedSettingsCached['setting-blur'] != null) {
-      const value =
-        (Math.round(Settings.storedSettingsCached['setting-blur'] + 30) * 10) /
-        10; // Prevent rounding error
-
-      delete Settings.storedSettingsCached['setting-blur'];
-      await storage.set('setting-blur', undefined);
-
-      Settings.storedSettingsCached['setting-blur2'] = value;
-      await storage.set('setting-blur2', value);
-    }
-    if (Settings.storedSettingsCached['setting-bloom'] != null) {
-      const value =
-        Math.round((Settings.storedSettingsCached['setting-bloom'] + 7) * 10) /
-        10; // Prevent rounding error
-      delete Settings.storedSettingsCached['setting-bloom'];
-      await storage.set('setting-bloom', undefined);
-
-      Settings.storedSettingsCached['setting-spreadFadeStart'] = value;
-      await storage.set('setting-spreadFadeStart', value);
-    }
-    if (Settings.storedSettingsCached['setting-fadeOutEasing'] != null) {
-      Settings.storedSettingsCached['setting-spreadFadeCurve'] =
-        Settings.storedSettingsCached['setting-fadeOutEasing'];
-      delete Settings.storedSettingsCached['setting-fadeOutEasing'];
-      await storage.set('setting-fadeOutEasing', undefined);
-    }
-    if (Settings.storedSettingsCached['setting-frameFading'] != null) {
-      const value = Settings.storedSettingsCached['setting-frameFading'];
-      const max = SettingsConfig.find(
-        (setting) => setting.name === 'frameFading',
-      ).max;
-      if (value > max) {
-        const newValue = Math.min(max, Math.round(Math.sqrt(value) * 50) / 50);
-        Settings.storedSettingsCached['setting-frameFading'] = newValue;
-        await storage.set('setting-frameFading', newValue);
-      }
-    }
 
     const webGLEnabled =
       Settings.storedSettingsCached['setting-webGL'] === true ||
@@ -2053,11 +2008,6 @@ But if this happens frequently, here are some possible causes:
     const changed = this[name] !== value;
     this[name] = value;
 
-    // Migrated to blur2
-    if (name === 'blur') value = Math.round((value - 30) * 10) / 10; // Prevent rounding error
-    // Migrated to spreadFadeStart
-    if (name === 'bloom') value = Math.round((value - 7) * 10) / 10; // Prevent rounding error
-
     if (!dontSave && (clear || changed)) {
       this.saveStorageEntry(name, clear ? undefined : value);
     }
@@ -2126,12 +2076,6 @@ But if this happens frequently, here are some possible causes:
         value === true; // storage.local
     } else if (setting.type === 'list') {
       value = parseFloat(value);
-
-      // Migrated to blur2
-      if (name === 'blur') value = Math.round((value + 30) * 10) / 10; // Prevent rounding error
-
-      // Migrated to spreadFadeStart
-      if (name === 'bloom') value = Math.round((value + 7) * 10) / 10; // Prevent rounding error
 
       if (name === 'frameSync' && value >= 50) {
         value = {
