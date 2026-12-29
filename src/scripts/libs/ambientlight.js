@@ -3475,8 +3475,8 @@ Video ready state: ${readyStateToString(videoElem?.readyState)}`);
 
       await this.barDetection.detect(
         this.shouldDrawDirectlyFromVideoElem() ||
-          ((this.projectorBuffer.elem.height < 256 ||
-            this.projectorBuffer.elem.width < 256) &&
+          ((this.projectorBuffer.elem.height <= 256 ||
+            this.projectorBuffer.elem.width <= 256) &&
             this.projectorBuffer.elem.height < this.videoElem.videoHeight)
           ? this.videoElem
           : this.projectorBuffer.elem,
