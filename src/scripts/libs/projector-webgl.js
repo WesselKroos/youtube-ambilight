@@ -1434,7 +1434,20 @@ export default class ProjectorWebGL {
       this.elem.height = height;
     }
 
-    this.blurCanvasScale = settings.blur2 > 1 ? 2 : 1;
+    const blurStart = Math.min(
+      settings.blurStart ?? settings.blur2,
+      settings.blur2,
+    );
+    this.blurCanvasScale =
+      blurStart >= 20
+        ? 4
+        : blurStart >= 10
+          ? 3
+          : blurStart >= 6
+            ? 2
+            : blurStart >= 3
+              ? 1.5
+              : 1;
     const blurPx = settings.blur2 * (this.height / 512) * 1.275;
     const blurRadius = 2.64;
     this.blurBound = Math.max(1, Math.ceil(blurPx * blurRadius));
